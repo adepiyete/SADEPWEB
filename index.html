@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>SADEP ADMIN</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box}body{overflow-x:hidden}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
+.glass-nav{background:rgba(0,0,0,0.25)!important;backdrop-filter:blur(20px) saturate(180%)!important;border-bottom:1px solid rgba(255,255,255,0.15)!important}
+.glass-bottom{background:rgba(0,0,0,0.25)!important;backdrop-filter:blur(20px) saturate(180%)!important;border-top:1px solid rgba(255,255,255,0.15)!important}
+.glass-card{background:rgba(255,255,255,0.08)!important;backdrop-filter:blur(18px)!important;border:1px solid rgba(255,255,255,0.18)!important;box-shadow:0 8px 32px rgba(0,0,0,0.3)!important}
+.logo-ring{border:1.5px solid rgba(255,255,255,0.3)}
+.material-icons{font-family:'Material Icons'!important}
+.btn-fix{font-family:'Fredoka',sans-serif!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+.bottomnav{position:fixed;bottom:0;left:0;width:100%;z-index:1000;display:flex;justify-content:space-around;padding:10px 0 8px;height:62px;background:rgba(0,0,0,0.25)!important;backdrop-filter:blur(20px) saturate(180%)!important;border-top:1px solid rgba(255,255,255,0.15)!important}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;font-size:11px;color:#888;font-family:'Fredoka';display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.bottomnav a.active{color:#fff;font-weight:700}
+.bottomnav a.active .pill{width:20px;height:3px;background:#fff;border-radius:99px;margin-top:2px}
+.bottomnav a .material-icons{font-size:22px}
+.menu-grid a{transition:all .2s}
+.menu-grid a:active{transform:scale(0.96)}
+</style>
+</head>
+<body style="font-family:'Quicksand';background:#050505;color:#e5e5e5;margin:0;font-weight:600">
+<div class="bg-orb" style="width:300px;height:300px;background:#333;top:-80px;left:-80px;opacity:0.8"></div>
+<div class="bg-orb" style="width:250px;height:250px;background:#444;top:40%;right:-100px;opacity:0.6"></div>
+<img src="assets/logosadep.jpeg" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.12;filter:blur(40px);z-index:0;pointer-events:none">
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column">
+
+<nav class="glass-nav" style="position:sticky;top:0;z-index:999;padding:12px 16px">
+<div style="display:flex;align-items:center;gap:10px">
+<img src="assets/logosadep.jpeg" class="logo-ring" style="width:48px;height:48px;border-radius:50%;object-fit:cover">
+<div style="flex:1;line-height:1">
+<h1 style="font-family:'Fredoka';font-size:22px;font-weight:700;margin:0;color:#fff">Sadep<span style="color:#aaa"> ADMIN</span></h1>
+<p style="font-size:10px;color:#888;margin:2px 0 0;letter-spacing:1.5px">CONTROL CENTER • LIVE</p>
+</div>
+<span style="background:#22c55e;color:#000;font-weight:800;padding:6px 10px;border-radius:999px;font-size:11px;font-family:Fredoka;display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;background:#000;border-radius:50%"></span>LIVE</span>
+<a href="store/index.html" style="color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:999px;font-family:Fredoka;font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px"><span class="material-icons" style="font-size:16px">storefront</span>LIAT STORE</a>
+</div>
+</nav>
+
+<div style="flex:1;padding:16px;padding-bottom:80px;max-width:600px;margin:0 auto;width:100%">
+
+<div class="glass-card" style="border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center">
+<div><b style="font-family:'Fredoka';font-size:19px;color:#fff">Halo, Sadep 👋</b><div style="font-size:12px;opacity:.6;font-weight:600;margin-top:2px">Ringkasan toko lu hari ini</div><div id="jamAdmin" style="font-size:11px;color:#4ade80;font-family:Fredoka;margin-top:4px">-</div></div>
+<img src="assets/logosadep.jpeg" class="logo-ring" style="width:52px;height:52px;border-radius:50%;object-fit:cover">
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
+<div class="glass-card" style="border-radius:16px;padding:14px;text-align:center"><div style="font-size:10px;opacity:.6;font-weight:800;letter-spacing:1px">OMSET</div><b id="omsetVal" style="font-family:'Fredoka';font-size:15px;color:#fff">Rp 0</b><div style="font-size:10px;color:#4ade80;margin-top:2px">ACC semua</div></div>
+<div class="glass-card" style="border-radius:16px;padding:14px;text-align:center"><div style="font-size:10px;opacity:.6;font-weight:800;letter-spacing:1px">PESANAN</div><b id="pesananVal" style="font-family:'Fredoka';font-size:15px;color:#fff">0</b><div style="font-size:10px;color:#888;margin-top:2px">Total order</div></div>
+<div class="glass-card" style="border-radius:16px;padding:14px;text-align:center"><div style="font-size:10px;opacity:.6;font-weight:800;letter-spacing:1px">ANTRIAN</div><b id="antrianVal" style="font-family:'Fredoka';font-size:15px;color:#facc15">0</b><div style="font-size:10px;color:#888;margin-top:2px">Perlu ACC</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div class="glass-card" style="border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px"><span class="material-icons" style="background:#fff;color:#000;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center">inventory_2</span><div><b id="produkVal" style="font-family:Fredoka;color:#fff">0</b><div style="font-size:11px;color:#888">Produk / Lagu</div></div></div>
+<div class="glass-card" style="border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px"><span class="material-icons" style="background:#facc15;color:#000;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center">star</span><div><b id="testiVal" style="font-family:Fredoka;color:#fff">0</b><div style="font-size:11px;color:#888">Testi Pending</div></div></div>
+</div>
+
+<div id="alertAntrian" onclick="location.href='pesanan.html'" style="display:none;margin-top:12px;background:#facc15;color:#000;border-radius:16px;padding:14px;cursor:pointer">
+<div style="display:flex;align-items:center;gap:10px"><span class="material-icons">notifications_active</span><div style="flex:1"><b style="font-family:Fredoka">Ada <span id="alertCount">0</span> pesanan perlu ACC!</b><div style="font-size:12px;opacity:.7">Klik buat ACC sekarang, biar langsung ijo di checkout pembeli</div></div><span class="material-icons">chevron_right</span></div>
+</div>
+
+<div class="glass-card" style="border-radius:20px;padding:16px;margin-top:12px">
+<b style="font-family:'Fredoka';font-size:16px;color:#fff;display:flex;align-items:center;gap:6px"><span class="material-icons">grid_view</span> Menu Utama - Yang Guna</b>
+<div class="menu-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+<a href="pesanan.html" style="background:#fff;color:#000;text-decoration:none;padding:16px;border-radius:14px;font-weight:800;text-align:center;font-size:13px;font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="material-icons" style="font-size:24px">receipt_long</span>PESANAN<span id="badgePesanan" style="font-size:10px;background:#ef4444;color:#fff;padding:2px 8px;border-radius:999px;display:none">0 BARU</span></a>
+<a href="produk.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="material-icons" style="font-size:24px">inventory_2</span>PRODUK & LAGU</a>
+<a href="general.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="material-icons" style="font-size:24px">tune</span>GENERAL & HOME</a>
+<a href="tampilan.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="material-icons" style="font-size:24px">palette</span>TAMPILAN</a>
+</div>
+</div>
+
+<div class="glass-card" style="border-radius:20px;padding:16px;margin-top:12px">
+<b style="font-family:'Fredoka';font-size:16px;color:#fff;display:flex;align-items:center;gap:6px"><span class="material-icons">bolt</span> Menu Toko</b>
+<div class="menu-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px">
+<a href="banner.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 8px;border-radius:14px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:20px;margin-bottom:4px">local_offer</span>BANNER<br><span style="font-size:10px;color:#888;font-weight:400">Flash Sale</span></a>
+<a href="testimoni.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 8px;border-radius:14px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:20px;margin-bottom:4px">star</span>TESTIMONI<br><span style="font-size:10px;color:#888;font-weight:400">ACC Ulasan</span></a>
+<a href="qris.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 8px;border-radius:14px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:20px;margin-bottom:4px">qr_code</span>QRIS<br><span style="font-size:10px;color:#888;font-weight:400">Pembayaran</span></a>
+<a href="faq.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 8px;border-radius:14px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:20px;margin-bottom:4px">help</span>FAQ<br><span style="font-size:10px;color:#888;font-weight:400">Bantuan</span></a>
+<a href="about.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 8px;border-radius:14px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.1);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:20px;margin-bottom:4px">info</span>ABOUT<br><span style="font-size:10px;color:#888;font-weight:400">Tentang</span></a>
+<a href="store/index.html" style="background:#fff;color:#000;text-decoration:none;padding:14px 8px;border-radius:14px;font-weight:700;text-align:center;font-size:12px;font-family:Fredoka"><span class="material-icons" style="display:block;font-size:20px;margin-bottom:4px">storefront</span>LIAT STORE<br><span style="font-size:10px;opacity:.6;font-weight:400">Preview</span></a>
+</div>
+</div>
+
+<div class="glass-card" style="border-radius:20px;padding:16px;margin-top:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Fredoka';color:#fff">Pesanan Terbaru</b><a href="pesanan.html" style="color:#fff;font-size:12px;font-family:Fredoka">LIAT SEMUA →</a></div>
+<div id="recentOrders" style="margin-top:10px;font-size:13px;color:#aaa">Loading...</div>
+</div>
+
+</div>
+</div>
+
+<div class="bottomnav">
+<a href="index.html" class="active"><span class="material-icons">home</span>Home<div class="pill"></div></a>
+<a href="pesanan.html"><span class="material-icons">receipt_long</span>Pesanan<div class="pill"></div></a>
+<a href="produk.html"><span class="material-icons">inventory_2</span>Produk<div class="pill"></div></a>
+<a href="tampilan.html"><span class="material-icons">palette</span>Tampilan<div class="pill"></div></a>
+<a href="general.html"><span class="material-icons">settings</span>General<div class="pill"></div></a>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,onSnapshot,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCD011x5LMsSod3rPr09hDTHa5gN1LDY",authDomain:"sadep-xrisya.firebaseapp.com",projectId:"sadep-xrisya",storageBucket:"sadep-xrisya.firebasestorage.app",messagingSenderId:"179131689494",appId:"1:179131689494:web:a20a1d04b9ee6845ada337"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+function fmtJam(){let d=new Date();let h=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let j=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});let el=document.getElementById('jamAdmin');if(el)el.textContent=h+' • '+j+' WIB';}
+fmtJam();setInterval(fmtJam,30000);
+onSnapshot(collection(db,"orders"),snap=>{
+let all=snap.docs.map(d=>d.data());
+let done=all.filter(o=>o.status==='Selesai'||o.status==='ACC'||o.status==='done');
+let omset=done.reduce((a,b)=>a+(b.harga||b.total||0),0);
+document.getElementById('omsetVal').textContent='Rp '+omset.toLocaleString('id-ID');
+document.getElementById('pesananVal').textContent=all.length;
+let antri=all.filter(o=>o.status==='pending'||o.status==='Baru').length;
+document.getElementById('antrianVal').textContent=antri;
+let badge=document.getElementById('badgePesanan');
+if(antri>0){badge.style.display='inline-block';badge.textContent=antri+' BARU';document.getElementById('alertAntrian').style.display='block';document.getElementById('alertCount').textContent=antri;}else{badge.style.display='none';document.getElementById('alertAntrian').style.display='none';}
+// recent
+let sorted=[...snap.docs].map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,3);
+let el=document.getElementById('recentOrders');
+if(!sorted.length) el.innerHTML='<div style="text-align:center;padding:12px;opacity:.6">Belum ada pesanan</div>';
+else el.innerHTML=sorted.map(o=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.1)"><div style="flex:1;min-width:0"><b style="color:#fff;font-size:13px">${o.nama||o.customer||'Tanpa nama'}</b><div style="font-size:11px;opacity:.6">${o.produk||o.productName||''} • Rp ${(o.harga||o.total||0).toLocaleString('id-ID')}</div></div><span style="font-size:10px;padding:4px 8px;border-radius:999px;font-weight:800;background:${o.status==='pending'?'#facc15':'#22c55e'};color:#000;height:fit-content">${o.status||'pending'}</span></div>`).join('');
+});
+onSnapshot(collection(db,"products"),snap=>{
+document.getElementById('produkVal').textContent=snap.docs.length;
+});
+onSnapshot(collection(db,"testimoni"),snap=>{
+let pending=snap.docs.filter(d=>{let dt=d.data();return dt.acc!==true && dt.status!=='acc'}).length;
+document.getElementById('testiVal').textContent=pending;
+});
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pesanan - SADEP ADMIN</title>
+<link rel="stylesheet" href="../theme/theme.css">
+</head>
+<body>
+<div class="topnav">
+<img src="assets/logosadep.jpeg" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.2)">
+<div style="line-height:1">
+<div class="brand-name">SADEP ADMIN</div>
+<div class="brand-sub">CONTROL CENTER • LIVE</div>
+</div>
+<div style="flex:1"></div>
+<span style="background:#22c55e;color:#000;font-weight:800;padding:5px 10px;border-radius:999px;font-size:11px">LIVE</span>
+</div>
+
+<div class="wrap">
+<div style="display:flex;gap:10px">
+<div class="card" style="flex:1;text-align:center;padding:12px"><div style="font-size:10px;opacity:.6;font-weight:800;letter-spacing:1px">OMSET DONE</div><b class="font-display" id="statOmset">Rp 0</b></div>
+<div class="card" style="flex:1;text-align:center;padding:12px"><div style="font-size:10px;opacity:.6;font-weight:800;letter-spacing:1px">ANTRIAN</div><b class="font-display" id="statPending">0</b></div>
+<div class="card" style="flex:1;text-align:center;padding:12px"><div style="font-size:10px;opacity:.6;font-weight:800;letter-spacing:1px">SELESAI</div><b class="font-display" id="statDone">0</b></div>
+</div>
+
+<div style="display:flex;gap:10px;margin:12px 0">
+<button id="btnBagPending" class="bagBtn active" onclick="setBag('pending')">PERLU PERSETUJUAN <span id="countPending">0</span></button>
+<button id="btnBagDone" class="bagBtn" onclick="setBag('done')">RIWAYAT KUMPLIT <span id="countDone">0</span></button>
+</div>
+
+<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px">
+<button class="chip active" data-f="all" onclick="setFilter('all',this)">Semua</button>
+<button class="chip" data-f="pending" onclick="setFilter('pending',this)">Perlu Setuju</button>
+<button class="chip" data-f="done" onclick="setFilter('done',this)">Selesai</button>
+<button class="chip" data-f="rejected" onclick="setFilter('rejected',this)">Ditolak</button>
+</div>
+
+<input id="searchOrder" oninput="renderOrders2Bagian()" placeholder="Cari nama, WA, produk..." class="input" style="margin-bottom:12px">
+
+<div id="orders2Bagian" style="touch-action:pan-y"></div>
+
+<div style="display:flex;justify-content:center;gap:6px;margin:14px 0"><div id="dotPending" style="width:28px;height:5px;border-radius:999px;background:#fff"></div><div id="dotDone" style="width:16px;height:5px;border-radius:999px;background:#333"></div></div>
+<div style="text-align:center;font-size:11px;opacity:.5">Swipe kiri-kanan untuk pindah Perlu Persetujuan / Riwayat</div>
+<button onclick="tesNotif()" class="btn" style="margin-top:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.1)">TES NOTIF + GETAR</button>
+</div>
+
+<div id="zoomModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:#000000e6;z-index:100;align-items:center;justify-content:center;padding:20px"><img id="zoomImg" style="max-width:100%;max-height:90%;border-radius:12px"></div>
+
+<div class="bottomnav">
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home<div class="pill"></div></a>
+<a href="pesanan.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Pesanan<div class="pill"></div></a>
+<a href="produk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Produk<div class="pill"></div></a>
+<a href="tampilan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Tampilan<div class="pill"></div></a>
+<a href="general.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>General<div class="pill"></div></a>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,onSnapshot,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCD011x5LMsSod3rPr09hDTHa5gN1LDY",authDomain:"sadep-xrisya.firebaseapp.com",projectId:"sadep-xrisya",storageBucket:"sadep-xrisya.firebasestorage.app",messagingSenderId:"179131689494",appId:"1:179131689494:web:a20a1d04b9ee6845ada337"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+let allOrders=[];let curBag='pending';let curFilter='all';
+window.setBag=function(b){curBag=b;curFilter='all';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));document.querySelector('.chip[data-f="all"]').classList.add('active');let isP=b==='pending';document.getElementById('btnBagPending').className='bagBtn '+(isP?'active':'');document.getElementById('btnBagDone').className='bagBtn '+(!isP?'active':'');document.getElementById('dotPending').style.background=isP?'#fff':'#333';document.getElementById('dotDone').style.background=isP?'#333':'#fff';document.getElementById('dotPending').style.width=isP?'28px':'16px';document.getElementById('dotDone').style.width=isP?'16px':'28px';renderOrders2Bagian();}
+window.setFilter=function(f,el){curFilter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderOrders2Bagian();}
+window.renderOrders2Bagian=function(){
+let pending=allOrders.filter(o=>o.status==='pending');let done=allOrders.filter(o=>o.status!=='pending');
+let omset=allOrders.filter(o=>o.status==='done').reduce((a,b)=>a+(b.harga||0),0);
+document.getElementById('countPending').textContent=pending.length;document.getElementById('countDone').textContent=done.length;
+document.getElementById('statOmset').textContent='Rp '+omset.toLocaleString('id-ID');document.getElementById('statPending').textContent=pending.length;document.getElementById('statDone').textContent=done.length;
+let q=(document.getElementById('searchOrder').value||'').toLowerCase();
+let list=curBag==='pending'?pending:done;
+if(curFilter!=='all') list=list.filter(o=>o.status===curFilter);
+if(q) list=list.filter(o=>((o.nama||'')+(o.wa||'')+(o.produk||'')).toLowerCase().includes(q));
+let el=document.getElementById('orders2Bagian');
+if(!list.length){el.innerHTML='<div class="card" style="text-align:center;padding:28px">Belum ada pesanan di '+(curBag==='pending'?'Perlu Persetujuan':'Riwayat Kumplit')+'</div>';return;}
+el.innerHTML=list.map(o=>{let color=o.status==='pending'?'#facc15':o.status==='done'?'#22c55e':'#ef4444';return `<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b class="font-display" style="font-size:15px">${o.produk||'Produk'}</b><span style="font-size:10px;background:${color};color:#000;padding:4px 8px;border-radius:999px;font-weight:800">${(o.status||'pending').toUpperCase()}</span></div><div style="font-size:13px;opacity:.8;margin:8px 0">Pembeli: <b>${o.nama||'-'}</b> • ${o.wa||'-'}<br>Harga: <b>Rp ${(o.harga||0).toLocaleString('id-ID')}</b> • ${o.tanggal||''}</div>${o.bukti?`<img src="${o.bukti}" onclick="zoomBukti('${o.bukti}')" style="width:100%;border-radius:12px;margin:6px 0">`:''}<div style="display:flex;gap:6px;flex-wrap:wrap">${o.status==='pending'?`<button onclick="setujuOrder('${o.id}')" style="flex:1;padding:11px;border-radius:11px;background:#22c55e;color:#000;font-weight:800;border:0">SETUJU</button><button onclick="tolakOrder('${o.id}')" style="flex:1;padding:11px;border-radius:11px;background:#ef4444;color:#fff;font-weight:800;border:0">TOLAK</button>`:''}${o.status!=='pending'?`<button onclick="balikinPending('${o.id}')" style="flex:1;padding:11px;border-radius:11px;background:rgba(255,255,255,.06);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.1)">BALIKIN KE ANTRIAN</button>`:''}<button onclick="chatOrder('${o.wa}')" style="flex:1;padding:11px;border-radius:11px;background:#fff;color:#000;font-weight:800;border:0">CHAT WA</button><button onclick="hapusOrder('${o.id}')" style="padding:11px 14px;border-radius:11px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.1)">HAPUS</button></div></div>`}).join('');
+};
+window.setujuOrder=async(id)=>{await updateDoc(doc(db,"orders",id),{status:"done"});};
+window.tolakOrder=async(id)=>{await updateDoc(doc(db,"orders",id),{status:"rejected"});};
+window.balikinPending=async(id)=>{await updateDoc(doc(db,"orders",id),{status:"pending"});};
+window.hapusOrder=async(id)=>{if(confirm('Hapus?')) await deleteDoc(doc(db,"orders",id));};
+window.chatOrder=(wa)=>{window.open('https://wa.me/'+wa,'_blank');};
+window.zoomBukti=(src)=>{document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').style.display='flex';};
+window.tesNotif=()=>{if(navigator.vibrate) navigator.vibrate([200,100,200]);alert('Getar OK');};
+onSnapshot(collection(db,"orders"),snap=>{let before=allOrders.length;allOrders=snap.docs.map(d=>({id:d.id,...d.data()}));if(allOrders.length>before && navigator.vibrate) navigator.vibrate([200,100,200]);renderOrders2Bagian();});
+let sx=0;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70) setBag(dx<0?'done':'pending');},{passive:true});
+</script>
+</body></html>
