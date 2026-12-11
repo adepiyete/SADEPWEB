@@ -53,14 +53,14 @@
 <div style="display:flex;align-items:center;margin-top:10px">
 <button id="btnMic" onclick="toggleMic()" style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:8px 11px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer">
 <span style="display:flex;align-items:flex-end;gap:2px;height:14px"><span class="bar-mic" style="width:3px;height:4px;background:#888;border-radius:99px;display:block"></span><span class="bar-mic" style="width:3px;height:8px;background:#888;border-radius:99px;display:block"></span><span class="bar-mic" style="width:3px;height:12px;background:#888;border-radius:99px;display:block"></span><span class="bar-mic" style="width:3px;height:8px;background:#888;border-radius:99px;display:block"></span><span class="bar-mic" style="width:3px;height:4px;background:#888;border-radius:99px;display:block"></span></span>
-<span id="teksMic" style="font-size:11px;color:#888">Mic: OFF - Pencet dulu, baru ngomong</span>
+<span id="teksMic" style="font-size:11px;color:#888">Mic: OFF - Tekan dulu, baru berbicara</span>
 </button>
 </div>
 </nav>
 <div style="flex:1;padding:16px;padding-bottom:150px;max-width:600px;margin:0 auto;width:100%">
 <div class="glass-card" style="border-radius:22px;padding:16px;display:flex;align-items:center;gap:12px">
 <div style="width:56px;height:56px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:30px">face</span></div>
-<div style="flex:1"><b style="font-family:Fredoka;color:#fff;font-size:16px;display:block">Halo Bos, aku <span id="namaAriCard">Ari</span></b><span style="font-size:12px;color:#aaa">Suara gua udah soft. Pencet Mic dulu, baru ngomong.</span></div>
+<div style="flex:1"><b style="font-family:Fredoka;color:#fff;font-size:16px;display:block">Selamat datang, saya <span id="namaAriCard">Ari</span></b><span style="font-size:12px;color:#aaa">Saya berbicara dengan sopan dan lembut. Silakan tekan Mic, lalu berbicara.</span></div>
 <button onclick="tesAriNgomong()" style="background:#fff;color:#000;border:none;padding:8px 12px;border-radius:999px;font-family:Fredoka;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0">TES SUARA</button>
 </div>
 <div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px">
@@ -71,19 +71,19 @@
 </div>
 <div id="panelChat">
 <div id="ariChat" style="margin-top:14px;display:flex;flex-direction:column;gap:10px"></div>
-<div class="glass-card" style="border-radius:16px;padding:12px;margin-top:12px"><b style="font-family:Fredoka;font-size:13px;color:#fff">CONTOH YANG BISA LU BILANG:</b><div style="font-size:12px;color:#aaa;margin-top:6px;line-height:1.7">- Ari, omset berapa<br>- Ari, ubah nama lu jadi Budi<br>- Ari, tolong inget ya, harga lagu X itu 15 ribu<br>- Ari, kalo gua bilang gas artinya mulai jualan<br>- Ari, tambahin produk baru, Lagu Baru Judul X</div></div>
+<div class="glass-card" style="border-radius:16px;padding:12px;margin-top:12px"><b style="font-family:Fredoka;font-size:13px;color:#fff">CONTOH YANG DAPAT ANDA KATAKAN:</b><div style="font-size:12px;color:#aaa;margin-top:6px;line-height:1.7">- Ari, omset berapa<br>- Ari, ubah nama kamu menjadi Budi<br>- Ari, tolong ingat ya, harga lagu X itu 15 ribu<br>- Ari, kalau saya bilang gas artinya mulai jualan<br>- Ari, tambahkan produk baru, Lagu Baru Judul X</div></div>
 </div>
 <div id="panelRiwayat" style="display:none;margin-top:14px"><div id="listRiwayat" style="display:flex;flex-direction:column;gap:8px"></div></div>
-<div id="panelOtak" style="display:none;margin-top:14px"><div id="listOtak" style="display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:8px;margin-top:12px"><input id="inputAjarKata" placeholder="Kata, misal: gas" style="flex:1;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;outline:none;font-family:Quicksand"><input id="inputAjarArti" placeholder="Artinya apa?" style="flex:1;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;outline:none;font-family:Quicksand"><button onclick="ajarinManual()" style="background:#fff;color:#000;border:none;padding:11px 14px;border-radius:12px;font-family:Fredoka;font-weight:700;cursor:pointer">AJARIN</button></div></div>
+<div id="panelOtak" style="display:none;margin-top:14px"><div id="listOtak" style="display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:8px;margin-top:12px"><input id="inputAjarKata" placeholder="Kata, misal: gas" style="flex:1;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;outline:none;font-family:Quicksand"><input id="inputAjarArti" placeholder="Artinya apa?" style="flex:1;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;outline:none;font-family:Quicksand"><button onclick="ajarinManual()" style="background:#fff;color:#000;border:none;padding:11px 14px;border-radius:12px;font-family:Fredoka;font-weight:700;cursor:pointer">AJARI</button></div></div>
 </div>
 <div style="position:fixed;bottom:64px;left:0;right:0;background:#0a0a0a;border-top:1px solid rgba(255,255,255,.12);padding:12px;max-width:600px;margin:0 auto;z-index:999">
 <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:10px">
 <button onclick="tanyaCepat('omset berapa')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Omset berapa?</button>
-<button onclick="tanyaCepat('ada pesanan baru gak')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Pesanan baru?</button>
-<button onclick="tanyaCepat('ada yang mau daftar sidik jari gak')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Sidik jari?</button>
-<button onclick="tanyaCepat('ada yang nyoba bobol gak')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Nyoba bobol?</button>
+<button onclick="tanyaCepat('ada pesanan baru tidak')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Pesanan baru?</button>
+<button onclick="tanyaCepat('ada yang mau daftar sidik jari tidak')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Sidik jari?</button>
+<button onclick="tanyaCepat('ada yang mencoba bobol tidak')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka;cursor:pointer">Mencoba bobol?</button>
 </div>
-<div style="display:flex;gap:8px"><input id="ariInput" placeholder="Tanya / ajarin Ari..." onkeydown="if(event.key==='Enter')kirimKeAri()" style="flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;outline:none;font-family:Quicksand"><button onclick="kirimKeAri()" style="background:#fff;color:#000;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;flex-shrink:0"><span class="material-icons">send</span></button></div>
+<div style="display:flex;gap:8px"><input id="ariInput" placeholder="Tanya / ajari Ari..." onkeydown="if(event.key==='Enter')kirimKeAri()" style="flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;outline:none;font-family:Quicksand"><button onclick="kirimKeAri()" style="background:#fff;color:#000;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;flex-shrink:0"><span class="material-icons">send</span></button></div>
 </div>
 </div>
 <div class="bottomnav">
@@ -121,27 +121,25 @@ function gantiTab(tab){
 function loadRiwayat(){
   let h=window.AriBrain.getHistory().slice(-100).reverse();
   let el=document.getElementById('listRiwayat');
-  if(!h.length){ el.innerHTML='<div style="font-size:12px;color:#888;text-align:center;padding:14px">Belum ada riwayat, chat dulu sama Ari</div>'; return; }
+  if(!h.length){ el.innerHTML='<div style="font-size:12px;color:#888;text-align:center;padding:14px">Belum ada riwayat, silakan chat dulu dengan Ari</div>'; return; }
   el.innerHTML=h.map(x=>`<div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px"><b style="font-size:11px;color:${x.role==='user'?'#fff':x.role==='ari'?'#4ade80':'#facc15'}">${x.role.toUpperCase()}</b> <span style="font-size:10px;color:#888">${x.jam}</span><div style="font-size:12px;color:#ddd;margin-top:3px;line-height:1.5">${x.teks}</div></div>`).join('');
 }
 function loadOtak(){
   let m=window.AriBrain.getMemory();
   let el=document.getElementById('listOtak');
-  let kata=m.kata||{};
-  let fakta=m.fakta||[];
-  let produk=JSON.parse(localStorage.getItem('ari_produk_tambahan')||'[]');
+  let kata=m.kata||{}; let fakta=m.fakta||[]; let produk=JSON.parse(localStorage.getItem('ari_produk_tambahan')||'[]');
   let html='';
   html+='<div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px"><b style="font-family:Fredoka">Nama Ari:</b> '+window.AriBrain.getNama()+'</div>';
-  html+='<div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px"><b style="font-family:Fredoka">Kata yang lu ajarin ('+Object.keys(kata).length+'):</b><div style="font-size:12px;color:#ddd;margin-top:4px">'+(Object.keys(kata).length?Object.keys(kata).map(k=>k+' = '+kata[k]).join('<br>'):'Belum ada, ajarin di bawah')+'</div></div>';
-  html+='<div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px"><b style="font-family:Fredoka">Fakta yang lu suruh inget ('+fakta.length+'):</b><div style="font-size:12px;color:#ddd;margin-top:4px">'+(fakta.length?fakta.map(f=>f.teks+' <span style="color:#888">('+f.jam+')</span>').join('<br>'):'Belum ada')+'</div></div>';
+  html+='<div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px"><b style="font-family:Fredoka">Kata yang Anda ajarkan ('+Object.keys(kata).length+'):</b><div style="font-size:12px;color:#ddd;margin-top:4px">'+(Object.keys(kata).length?Object.keys(kata).map(k=>k+' = '+kata[k]).join('<br>'):'Belum ada, silakan ajari di bawah')+'</div></div>';
+  html+='<div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px"><b style="font-family:Fredoka">Fakta yang Anda suruh ingat ('+fakta.length+'):</b><div style="font-size:12px;color:#ddd;margin-top:4px">'+(fakta.length?fakta.map(f=>f.teks+' <span style="color:#888">('+f.jam+')</span>').join('<br>'):'Belum ada')+'</div></div>';
   html+='<div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px"><b style="font-family:Fredoka">Produk tambahan titipan ('+produk.length+'):</b><div style="font-size:12px;color:#ddd;margin-top:4px">'+(produk.length?produk.map(p=>p.nama).join('<br>'):'Belum ada')+'</div></div>';
   el.innerHTML=html;
 }
-function hapusRiwayat(){ if(confirm('Hapus semua riwayat chat Ari? Otak yang diajarin gak kehapus, cuma riwayat chat aja.')){ localStorage.setItem('ari_history','[]'); loadRiwayat(); toast('Riwayat udah dihapus'); } }
+function hapusRiwayat(){ if(confirm('Hapus semua riwayat chat Ari? Otak yang diajarkan tidak terhapus, hanya riwayat chat saja.')){ localStorage.setItem('ari_history','[]'); loadRiwayat(); toast('Riwayat sudah dihapus'); } }
 function ajarinManual(){
   let k=document.getElementById('inputAjarKata').value.trim();
   let a=document.getElementById('inputAjarArti').value.trim();
-  if(!k||!a){ toast('Isi kata + artinya dulu'); return; }
+  if(!k||!a){ toast('Silakan isi kata dan artinya dulu'); return; }
   let j=window.AriBrain.ajarin(k,a);
   document.getElementById('inputAjarKata').value=''; document.getElementById('inputAjarArti').value='';
   tambahChat(j,'ari'); ariNgomong(j); loadOtak();
@@ -150,16 +148,38 @@ let micOn=false, recognition=null, audioCtx=null, analyser=null, micStream=null,
 function setMicUI(mode){
   let bars=document.querySelectorAll('.bar-mic'); let teks=document.getElementById('teksMic');
   bars.forEach(b=>{b.classList.remove('mic-on','ari-ngomong')});
-  if(mode==='kamu'){ bars.forEach(b=>b.classList.add('mic-on')); teks.innerText='Kamu sedang berbicara...'; teks.style.color='#4ade80'; }
+  if(mode==='kamu'){ bars.forEach(b=>b.classList.add('mic-on')); teks.innerText='Anda sedang berbicara...'; teks.style.color='#4ade80'; }
   else if(mode==='ari'){ bars.forEach(b=>b.classList.add('ari-ngomong')); teks.innerText='Ari sedang berbicara...'; teks.style.color='#facc15'; }
-  else if(mode==='siaga'){ teks.innerText='Mic: ON - Lagi dengerin...'; teks.style.color='#4ade80'; }
-  else { teks.innerText='Mic: OFF - Pencet dulu, baru ngomong'; teks.style.color='#888'; }
+  else if(mode==='siaga'){ teks.innerText='Mic: ON - Sedang mendengarkan...'; teks.style.color='#4ade80'; }
+  else { teks.innerText='Mic: OFF - Tekan dulu, baru berbicara'; teks.style.color='#888'; }
 }
 window.setMicUI=setMicUI;
+function mulaiDengerin(){
+  try{
+    let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR) return;
+    recognition=new SR();
+    recognition.lang='id-ID'; recognition.continuous=false; recognition.interimResults=false;
+    recognition.onresult=(e)=>{
+      let hasil=e.results[0][0].transcript;
+      tambahChat(hasil,'user');
+      let jawaban=window.AriBrain.jawab(hasil);
+      setTimeout(()=>{ tambahChat(jawaban,'ari'); ariNgomong(jawaban); refreshNama(); },300);
+    };
+    recognition.onend=()=>{
+      // INI KUNCINYA: KALO MIC MASIH ON, NYALAIN LAGI OTOMATIS, BIAR JAWAB TERUS
+      if(micOn){ setTimeout(()=>{ try{ recognition.start(); }catch(err){} }, 300); }
+    };
+    recognition.onerror=()=>{
+      if(micOn){ setTimeout(()=>{ try{ recognition.start(); }catch(err){} }, 500); }
+    };
+    recognition.start();
+  }catch(e){}
+}
 async function toggleMic(){
   micOn=!micOn;
   if(micOn){
-    setMicUI('siaga'); toast('Mic ON - Coba ngomong');
+    setMicUI('siaga'); toast('Mic sudah menyala. Silakan berbicara.');
     try{
       micStream=await navigator.mediaDevices.getUserMedia({audio:true});
       audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -167,30 +187,27 @@ async function toggleMic(){
       let data=new Uint8Array(analyser.frequencyBinCount);
       function cekSuara(){ if(!micOn) return; analyser.getByteFrequencyData(data); let vol=data.reduce((a,b)=>a+b,0)/data.length; if(vol>22){ if(!lagiNgomong){lagiNgomong=true; setMicUI('kamu');} clearTimeout(timerDiem); timerDiem=setTimeout(()=>{lagiNgomong=false; if(micOn) setMicUI('siaga');},800);} rafId=requestAnimationFrame(cekSuara); }
       cekSuara();
-      let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(SR){ recognition=new SR(); recognition.lang='id-ID'; recognition.continuous=true; recognition.interimResults=false; recognition.onresult=(e)=>{ let hasil=e.results[e.results.length-1][0].transcript; tambahChat(hasil,'user'); let jawaban=window.AriBrain.jawab(hasil); setTimeout(()=>{ tambahChat(jawaban,'ari'); ariNgomong(jawaban); refreshNama(); },300); }; recognition.start(); }
-    }catch(e){ toast('Gagal nyalain Mic, izinin Mic dulu'); setMicUI('siaga'); }
+      mulaiDengerin();
+    }catch(e){ toast('Gagal menyalakan Mic, silakan izinkan Mic dulu'); setMicUI('siaga'); mulaiDengerin(); }
   } else {
     setMicUI('off');
     try{ if(recognition) recognition.stop(); }catch(e){}
     try{ if(rafId) cancelAnimationFrame(rafId); }catch(e){}
     try{ if(micStream) micStream.getTracks().forEach(t=>t.stop()); }catch(e){}
     try{ if(audioCtx) audioCtx.close(); }catch(e){}
-    toast('Mic OFF');
+    toast('Mic sudah dimatikan');
   }
 }
 function ariNgomong(teks){
   setMicUI('ari');
-  try{
-    window.speechSynthesis.cancel();
-    let u=new SpeechSynthesisUtterance(teks);
-    u.lang='id-ID'; u.rate=0.92; u.pitch=1.05; u.volume=1;
-    if(window.suaraAriSoft) u.voice=window.suaraAriSoft;
-    u.onend=()=>{ if(micOn) setMicUI('siaga'); else setMicUI('off'); };
-    window.speechSynthesis.speak(u);
-  }catch(e){ setTimeout(()=>{ if(micOn) setMicUI('siaga'); },1500); }
+  if(window.ngomongSoft){
+    window.ngomongSoft(teks, ()=>{ if(micOn) setMicUI('siaga'); else setMicUI('off'); });
+  } else {
+    let url='https://translate.google.com/translate_tts?ie=UTF-8&q='+encodeURIComponent(teks)+'&tl=id&client=tw-ob';
+    let audio=new Audio(url); audio.onended=()=>{ if(micOn) setMicUI('siaga'); else setMicUI('off'); }; audio.play();
+  }
 }
-function tesAriNgomong(){ let t='Halo Bos, ini '+window.AriBrain.getNama()+'. Toko lagi aman, semua pesanan udah gua pantau.'; tambahChat(t,'ari'); ariNgomong(t); }
+function tesAriNgomong(){ let t='Selamat datang, saya '+window.AriBrain.getNama()+'. Toko dalam keadaan aman, semua pesanan sudah saya pantau.'; tambahChat(t,'ari'); ariNgomong(t); }
 function tambahChat(t,s){
   let c=document.getElementById('ariChat'); let d=document.createElement('div'); d.className='msg'; d.style.alignSelf=s==='user'?'flex-end':'flex-start'; d.style.background=s==='user'?'#fff':'rgba(255,255,255,.1)'; d.style.color=s==='user'?'#000':'#fff'; d.innerText=t; c.appendChild(d); window.scrollTo(0,document.body.scrollHeight);
 }
@@ -203,7 +220,7 @@ function kirimKeAri(){
 function tanyaCepat(t){ document.getElementById('ariInput').value=t; kirimKeAri(); }
 (function(){
   let h=window.AriBrain.getHistory().slice(-20);
-  if(!h.length){ tambahChat('Halo Bos, aku '+window.AriBrain.getNama()+'. Pencet Mic dulu, baru ngomong. Atau ketik di bawah.', 'ari'); }
+  if(!h.length){ tambahChat('Selamat datang, saya '+window.AriBrain.getNama()+'. Silakan tekan Mic, lalu berbicara dengan sopan. Atau ketik di bawah.', 'ari'); }
   else { h.forEach(x=>{ if(x.role==='user'||x.role==='ari') tambahChat(x.teks, x.role); }); }
 })();
 </script>
