@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SADEP LOGIN - ARI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{overflow-x:hidden}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.glass-card{background:linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04))!important;backdrop-filter:blur(20px)!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:0 10px 30px rgba(0,0,0,0.35)!important}
+.logo-ring{border:2px solid rgba(255,255,255,0.35);box-shadow:0 0 0 4px rgba(255,255,255,0.06)}
+.material-icons{font-family:'Material Icons'!important}
+.shine{position:relative;overflow:hidden}
+.shine:after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%{left:-80%}60%,100%{left:130%}}
+#ari{width:178px;height:178px;border-radius:50%;position:relative;margin:0 auto;background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 32%,rgba(0,0,0,.48));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.38);box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 8px 18px rgba(255,255,255,.5), inset 0 -12px 22px rgba(0,0,0,.35);animation:loncat 2.2s infinite}
+#ari::before{content:'';position:absolute;top:14px;left:28px;width:68px;height:36px;background:rgba(255,255,255,.6);border-radius:50%;transform:rotate(-18deg);filter:blur(3px)}
+#ari::after{content:'';position:absolute;top:28px;right:34px;width:17px;height:17px;background:rgba(255,255,255,.95);border-radius:50%}
+@keyframes loncat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+#ari.ngomong{animation:loncat .45s infinite, goyang .35s infinite}
+@keyframes goyang{0%,100%{transform:translateY(-5px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.mata{position:absolute;top:62px;width:33px;height:40px;background:#fff;border-radius:50%;overflow:hidden}
+.mata::after{content:'';position:absolute;left:8px;top:10px;width:17px;height:19px;background:#000;border-radius:50%;animation:kedip 3.2s infinite}
+.mata::before{content:'';position:absolute;left:12px;top:13px;width:7px;height:7px;background:#fff;border-radius:50%;z-index:2}
+@keyframes kedip{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.mata.kiri{left:39px}.mata.kanan{right:39px}
+.mulut{position:absolute;left:50%;top:111px;transform:translateX(-50%);width:20px;height:7px;background:#000;border-radius:0 0 20px 20px;transition:.15s}
+#ari.ngomong .mulut{height:20px;width:25px;border-radius:50%}
+.pipi{position:absolute;top:102px;width:30px;height:17px;background:rgba(255,120,180,.55);border-radius:50%;filter:blur(2px)}
+.pipi.kiri{left:18px}.pipi.kanan{right:18px}
+.gelombang{display:flex;gap:5px;justify-content:center;margin:16px 0;height:20px;align-items:end}
+.gelombang span{width:5px;background:#fff;border-radius:5px;height:7px}
+#ariWrap.mendengarkan .gelombang span{animation:naik .5s infinite alternate}
+.gelombang span:nth-child(2){animation-delay:.1s}.gelombang span:nth-child(3){animation-delay:.2s}.gelombang span:nth-child(4){animation-delay:.1s}
+@keyframes naik{from{height:7px}to{height:20px}}
+#ariWrap.mini #ari{width:72px;height:72px}
+#ariWrap.mini .mata{top:22px;width:14px;height:17px}
+#ariWrap.mini .mata::after{left:3px;top:4px;width:8px;height:9px}
+#ariWrap.mini .mata::before{left:5px;top:5px;width:3px;height:3px}
+#ariWrap.mini .mata.kiri{left:16px}#ariWrap.mini .mata.kanan{right:16px}
+#ariWrap.mini .mulut{top:44px;width:10px;height:4px}
+#ariWrap.mini #ari.ngomong .mulut{height:9px;width:11px}
+#ariWrap.mini .pipi{top:40px;width:13px;height:8px}
+#ariWrap.mini .pipi.kiri{left:7px}#ariWrap.mini .pipi.kanan{right:7px}
+#ariWrap.mini #ari::before{top:6px;left:11px;width:28px;height:14px}
+#ariWrap.mini #ari::after{top:11px;right:13px;width:7px;height:7px}
+#ariWrap.mini .gelombang{margin:8px 0;height:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(20,20,35,.95);border:1px solid rgba(255,255,255,.3);padding:11px 18px;border-radius:20px;font-size:12px;font-family:Quicksand;opacity:0;transition:.3s;z-index:99;max-width:90%}
+#toast.muncul{opacity:1;transform:translateX(-50%) translateY(0)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body style="font-family:'Quicksand';background:#050505;color:#e5e5e5;margin:0;font-weight:600">
+<div class="bg-orb" style="width:320px;height:320px;background:#3b3b3b;top:-90px;left:-90px;opacity:0.85"></div>
+<div class="bg-orb" style="width:260px;height:260px;background:#555;top:45%;right:-110px;opacity:0.55"></div>
+<img src="assets/logosadep.jpeg" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.10;filter:blur(45px);z-index:0;pointer-events:none">
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">
+<img src="assets/logosadep.jpeg" class="logo-ring" style="width:92px;height:92px;border-radius:50%;object-fit:cover">
+<h1 style="font-family:'Fredoka';font-size:26px;color:#fff;margin:14px 0 0">Sadep <span style="color:#aaa">LOGIN</span></h1>
+<p style="font-size:11px;color:#888;margin:6px 0 0;letter-spacing:1.5px">PRIVATE • CUMA LU YANG BISA MASUK</p>
+<div class="glass-card shine" style="width:100%;max-width:360px;border-radius:22px;padding:20px;margin-top:18px;text-align:center">
+<div id="ariWrap" style="cursor:pointer"><div id="ari"><div class="mata kiri"></div><div class="mata kanan"></div><div class="pipi kiri"></div><div class="pipi kanan"></div><div class="mulut"></div></div><div class="gelombang"><span></span><span></span><span></span><span></span><span></span></div></div>
+<div id="teksAri" style="font-family:Fredoka;font-size:17px;color:#fff;min-height:24px">Halo, aku Ari</div>
+<div id="status" style="font-size:12px;color:#aaa;min-height:18px;margin-top:4px">Tap Ari-nya sekali buat mulai</div>
+<div id="tapHint" style="font-size:11px;color:#666;margin-top:4px">Tap Ari-nya</div>
+<div id="boxVerif" style="display:none;margin-top:14px;text-align:left">
+<div style="display:flex;align-items:center;gap:8px"><span class="material-icons" style="background:#fff;color:#000;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center">lock</span><b style="font-family:Fredoka;color:#fff">Verifikasi Terlebih Dahulu</b></div>
+<button id="btnBio" onclick="loginBio()" style="width:100%;margin-top:14px;background:#fff;color:#000;border:none;padding:14px;border-radius:999px;font-family:Fredoka;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="material-icons" id="ikonBio">fingerprint</span><span id="teksBio">LOGIN BIOMETRIK</span></button>
+<input id="inputPw" type="password" placeholder="Password..." onkeydown="if(event.key==='Enter') loginPw()" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.20);background:rgba(0,0,0,.4);color:#fff;outline:none;margin-top:10px;font-size:15px;font-family:Quicksand;font-weight:600">
+<div id="pesanPw" style="display:none;color:#ef4444;font-size:12px;margin-top:8px">Password salah, coba lagi</div>
+<button onclick="loginPw()" style="width:100%;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:13px;border-radius:999px;font-family:Fredoka;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="material-icons">login</span> LOGIN PAKAI PW</button>
+</div>
+</div>
+<button onclick="mulaiTahap1()" style="margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:11px 16px;border-radius:999px;font-family:Fredoka;font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer"><span class="material-icons" style="font-size:17px">refresh</span> ULANG DARI AWAL</button>
+<button onclick="tesSuaraAri()" style="margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:11px 16px;border-radius:999px;font-family:Fredoka;font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer"><span class="material-icons" style="font-size:17px">volume_up</span> TES SUARA ARI</button>
+<p style="font-size:11px;color:#555;margin-top:16px;text-align:center">Sadep Xrisya • Login Ari • © 2026</p>
+</div>
+<div id="toast"></div>
+<script>
+// NANTI NYAMBUNG KE HALAMAN ARI - settingAri
+let settingAri = JSON.parse(localStorage.getItem('settingAri') || 'null') || {
+  kalimatTahap1: ["Apakah mau buka web, Tuan?!"],
+  kalimatTahap2: ["Untuk membuka web, mohon verifikasi terlebih dahulu, Tuan"],
+  kalimatMasuk: ["Selamat datang kembali, Tuan!"],
+  passwords: ['sidik','jadi','tes suara']
+};
+function acak(a){return a[Math.floor(Math.random()*a.length)]}
+function toast(t){let e=document.getElementById('toast');e.innerText=t;e.classList.add('muncul');setTimeout(()=>e.classList.remove('muncul'),2600)}
+function ariNgomong(teks,selesai){
+  document.getElementById('teksAri').innerText=teks;
+  let ari=document.getElementById('ari');ari.classList.add('ngomong');
+  try{
+    let u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=1;u.pitch=1;
+    u.onend=()=>{ari.classList.remove('ngomong');if(selesai)selesai()};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){if(selesai)selesai()}
+  setTimeout(()=>ari.classList.remove('ngomong'),4000);
+}
+function tesSuaraAri(){ariNgomong('Tes suara berhasil bos. Ini Ari, asisten Sadep. Suara gua udah jalan.')}
+function dengerinLu(cb){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){cb('');return}
+  let rec=new SR();rec.lang='id-ID';rec.continuous=false;rec.interimResults=false;
+  document.getElementById('ariWrap').classList.add('mendengarkan');
+  document.getElementById('status').innerText='Ari lagi dengerin... ngomong dong';
+  rec.onresult=(e)=>{let h=e.results[0][0].transcript.toLowerCase();document.getElementById('status').innerText='Kamu bilang: "'+h+'"';document.getElementById('ariWrap').classList.remove('mendengarkan');cb(h)};
+  rec.onerror=()=>{document.getElementById('ariWrap').classList.remove('mendengarkan');cb('')};
+  try{rec.start()}catch(e){cb('')}
+}
+let sudahMulai=false;
+document.getElementById('ariWrap').onclick=()=>{if(!sudahMulai){sudahMulai=true;mulaiTahap1()}};
+function mulaiTahap1(){
+  document.getElementById('ariWrap').classList.remove('mini');
+  document.getElementById('boxVerif').style.display='none';
+  document.getElementById('tapHint').style.display='none';
+  ariNgomong(acak(settingAri.kalimatTahap1),()=>{
+    dengerinLu((hasil)=>{
+      if(hasil.includes('buka')||hasil.includes('iya')||hasil.includes('halo ari')) mulaiTahap2();
+      else if(hasil===''){document.getElementById('status').innerText='Ari gak denger, coba tap Ari-nya lagi';sudahMulai=false;document.getElementById('tapHint').style.display='block'}
+      else ariNgomong('Oke Tuan, jadi mau buka web?',()=>{dengerinLu((h2)=>{if(h2.includes('buka')||h2.includes('iya')) mulaiTahap2();else{document.getElementById('status').innerText='Tap Ari-nya lagi buat coba lagi';sudahMulai=false}})});
+    });
+  });
+}
+function mulaiTahap2(){
+  document.getElementById('ariWrap').classList.add('mini');
+  document.getElementById('tapHint').style.display='none';
+  aturTombolBio();
+  ariNgomong(acak(settingAri.kalimatTahap2),()=>{
+    document.getElementById('boxVerif').style.display='block';
+    document.getElementById('status').innerText='Silakan verifikasi, Tuan';
+  });
+}
+function loginPw(){
+  let pw=(document.getElementById('inputPw').value||'').trim().toLowerCase();
+  if(settingAri.passwords.includes(pw)){sessionStorage.setItem('sadepAdminLogin','ok');masukBerhasil(pw)}
+  else{
+    let b=document.getElementById('boxVerif');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+    document.getElementById('pesanPw').style.display='block';document.getElementById('inputPw').value='';
+    if(navigator.vibrate) navigator.vibrate(200);
+    ariNgomong('Password salah, Tuan. Coba lagi ya.');
+  }
+}
+// OTOMATIS NYESUAIN HP - IPHONE / ANDROID / LAINNYA
+function aturTombolBio(){
+  let btn=document.getElementById('btnBio'),ikon=document.getElementById('ikonBio'),teks=document.getElementById('teksBio');
+  if(!window.PublicKeyCredential){btn.style.display='none';return}
+  let ua=navigator.userAgent.toLowerCase();
+  if(/iphone|ipad|ipod/.test(ua)){ikon.innerText='face';teks.innerText='LOGIN FACE ID'}
+  else if(/android/.test(ua)){ikon.innerText='fingerprint';teks.innerText='LOGIN SIDIK JARI'}
+  else{ikon.innerText='fingerprint';teks.innerText='LOGIN BIOMETRIK'}
+}
+aturTombolBio();
+async function loginBio(){
+  if(!window.PublicKeyCredential){toast('HP ini belum support biometrik. Pakai PW dulu ya, Tuan.');return}
+  try{
+    document.getElementById('status').innerText='Verifikasi biometrik ya, Tuan...';
+    let credId=localStorage.getItem('ariCredId');
+    if(!credId){
+      let ch=new Uint8Array(32);crypto.getRandomValues(ch);
+      let cred=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:"Sadep Ari",id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:"tuan",displayName:"Tuan"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});
+      localStorage.setItem('ariCredId',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
+      sessionStorage.setItem('sadepAdminLogin','ok');masukBerhasil('bio');
+    }else{
+      let ch=new Uint8Array(32);crypto.getRandomValues(ch);
+      let rawId=Uint8Array.from(atob(credId),c=>c.charCodeAt(0));
+      await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{id:rawId,type:"public-key"}],userVerification:"required",timeout:60000}});
+      sessionStorage.setItem('sadepAdminLogin','ok');masukBerhasil('bio');
+    }
+  }catch(e){document.getElementById('status').innerText='Biometrik gagal / dibatalin. Coba lagi atau pakai PW.';toast('Biometrik dibatalin, coba lagi atau pakai PW')}
+}
+function masukBerhasil(pw){
+  document.getElementById('boxVerif').style.display='none';
+  let kalimat=pw==='tes suara'?'Tes suara berhasil bos. Ini Ari, asisten Sadep.':pw==='sidik'?'Selamat datang bos Sadep. Admin kebuka.':pw==='jadi'?'Siap bos, admin udah jadi, bisa dipake sekarang.':acak(settingAri.kalimatMasuk);
+  ariNgomong(kalimat,()=>{window.location.href='index.html'});
+}
+</script>
+</body>
+</html>
