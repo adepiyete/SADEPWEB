@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Update - Sadep Xrisya</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box}body{overflow-x:hidden}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
+.glass-nav{background:rgba(0,0,0,0.25)!important;backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;border-bottom:1px solid rgba(255,255,255,0.15)!important}
+.glass-bottom{background:rgba(0,0,0,0.25)!important;backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;border-top:1px solid rgba(255,255,255,0.15)!important}
+.glass-card{background:rgba(255,255,255,0.08)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;border:1px solid rgba(255,255,255,0.18)!important;box-shadow:0 8px 32px rgba(0,0,0,0.3)!important}
+.logo-ring{border:1.5px solid rgba(255,255,255,0.3)}
+.material-icons{vertical-align:middle}
+#mobile-menu{transition:all .35s cubic-bezier(.4,0,.2,1);overflow:hidden;max-height:0;opacity:0}
+#mobile-menu.show{max-height:75vh;opacity:1;overflow-y:auto;padding-bottom:8px;scrollbar-width:none}
+.menu-item-new{display:flex!important;align-items:center!important;gap:12px!important;padding:13px 14px!important;text-decoration:none!important;border-radius:14px!important;font-family:'Fredoka'!important;font-size:14px!important;font-weight:600!important;line-height:1!important;flex-shrink:0!important}
+.menu-item-new.active{background:#fff!important;color:#000!important;font-weight:700!important;box-shadow:0 4px 15px rgba(255,255,255,.2)!important}
+.menu-item-new:not(.active){color:#ccc!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important}
+.menu-item-new .material-icons{font-size:20px!important;width:24px!important;text-align:center!important;flex-shrink:0!important}
+.cat-btn{padding:8px 14px;border-radius:999px;font-family:'Fredoka';font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#aaa;cursor:pointer;white-space:nowrap;transition:all .2s}
+.cat-btn.active{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.cat-btn:active{transform:scale(.92)}
+.img-item{width:100%!important;height:auto!important;max-height:320px!important;object-fit:contain!important;object-position:center!important;background:rgba(0,0,0,.4);border-radius:12px;display:block}
+.badge{font-family:Fredoka;font-size:10px;padding:4px 8px;border-radius:999px;font-weight:700;line-height:1;display:inline-flex;align-items:center;gap:3px}
+.badge-NEW{background:#fff;color:#000}
+.badge-PROMO{background:#4ade80;color:#000}
+.badge-EVENT{background:#facc15;color:#000}
+.badge-HOT{background:#ef4444;color:#fff}
+.badge-INFO{background:rgba(255,255,255,.2);color:#fff}
+.btn-same{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:999px;font-family:'Fredoka';font-weight:700;font-size:14px;line-height:1;cursor:pointer}
+details{background:rgba(255,255,255,0.06);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.12);border-radius:16px;overflow:hidden}
+details summary{cursor:pointer;font-family:'Fredoka';color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;padding:14px}
+details summary::-webkit-details-marker{display:none}
+details summary .arrow{transition:transform .25s}
+details[open] summary .arrow{transform:rotate(180deg)}
+</style>
+</head>
+<body style="font-family:'Quicksand';background:#050505;color:#e5e5e5;margin:0;font-weight:600">
+<div class="bg-orb" style="width:300px;height:300px;background:#333;top:-80px;left:-80px;opacity:0.8"></div>
+<div class="bg-orb" style="width:250px;height:250px;background:#444;top:40%;right:-100px;opacity:0.6"></div>
+<div class="bg-orb" style="width:280px;height:280px;background:#222;bottom:10%;left:20%;opacity:0.7"></div>
+<img src="assets/logosadep.jpeg" id="bgBlurUpdate" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.12;filter:blur(40px);z-index:0;pointer-events:none">
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column">
+<div style="flex:1">
+
+<!-- NAVBAR -->
+<nav class="glass-nav" style="position:sticky;top:0;z-index:999;padding:12px 16px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:10px">
+<img src="assets/logosadep.jpeg" id="navLogoUpdate" class="logo-ring" style="width:48px;height:48px;border-radius:50%;object-fit:cover;display:block">
+<div>
+<h1 style="font-family:'Fredoka';font-size:22px;font-weight:700;margin:0;color:#fff;line-height:1">Sadep<span style="color:#aaa">XS</span></h1>
+<p style="font-size:10px;color:#888;margin:2px 0 0;letter-spacing:0.5px">REMIXER X EDITOR</p>
+</div>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<a href="checkout.html" style="position:relative;color:#fff;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:20px">shopping_cart</span><span id="cart-count" style="position:absolute;top:-3px;right:-3px;background:#4ade80;color:#000;font-size:10px;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Fredoka;border:2px solid #050505">0</span></a>
+<button onclick="toggleMenu()" id="btnMenuUpdate" style="color:#fff;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center"><span class="material-icons" id="iconMenuUpdate">menu</span></button>
+</div>
+</div>
+<div id="mobile-menu">
+<div style="border-top:1px solid rgba(255,255,255,0.12);margin-top:12px;padding-top:12px;display:grid;gap:8px;padding-bottom:4px">
+<a href="index.html" class="menu-item-new"><span class="material-icons">home</span> Home <span style="margin-left:auto;font-size:11px;color:#888">→</span></a>
+<a href="products.html" class="menu-item-new"><span class="material-icons">inventory_2</span> Semua Produk <span style="margin-left:auto;font-size:10px;background:#4ade80;color:#000;padding:2px 6px;border-radius:999px;font-weight:700">100+ LAGU</span></a>
+<a href="update.html" class="menu-item-new active"><span class="material-icons">campaign</span> Update <span style="margin-left:auto;font-size:11px">●</span></a>
+<a href="about.html" class="menu-item-new"><span class="material-icons">info</span> Tentang Sadep Xrisya <span style="margin-left:auto;font-size:11px;color:#888">→</span></a>
+<a href="faq.html" class="menu-item-new"><span class="material-icons">help</span> Bantuan <span style="margin-left:auto;font-size:11px;color:#888">→</span></a>
+<a href="checkout.html" class="menu-item-new"><span class="material-icons">shopping_cart_checkout</span> Checkout / Download Saya <span id="dotMenuCheckout" style="margin-left:auto;width:8px;height:8px;background:#4ade80;border-radius:50%;display:none"></span></a>
+<div style="display:flex;gap:8px;margin-top:4px">
+<a href="https://wa.me/6283195660663" class="link-wa-admin" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-family:Fredoka;font-size:12px"><span class="material-icons" style="font-size:16px">chat</span> CHAT ADMIN</a>
+<a href="products.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-family:Fredoka;font-size:12px"><span class="material-icons" style="font-size:16px">storefront</span> PRODUK</a>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- HEADER -->
+<section style="padding:26px 16px 10px;max-width:600px;margin:0 auto;text-align:center">
+<div style="position:relative;width:80px;height:80px;margin:0 auto">
+<img src="assets/logosadep.jpeg" id="updateLogoImg" class="logo-ring" style="width:80px;height:80px;border-radius:50%;object-fit:cover;display:block">
+<span style="position:absolute;bottom:0;right:0;width:24px;height:24px;background:#ef4444;border:3px solid #050505;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:13px;color:#fff">!</span>
+</div>
+<h2 id="updateJudul" style="font-family:'Fredoka';font-size:clamp(26px,8vw,32px);font-weight:700;color:#fff;margin:14px 0 0">Update Terbaru</h2>
+<p id="updateSub" style="color:#888;font-size:13px;margin:6px 0 0;line-height:1.5">Apa yang baru dari SadepXS hari ini?</p>
+<p style="font-size:11px;color:#666;margin:8px 0 0"><span id="updateCount">0</span> update • Update otomatis dari admin</p>
+</section>
+
+<!-- SEARCH + KATEGORI -->
+<section style="padding:10px 16px 0;max-width:600px;margin:0 auto">
+<div style="display:flex;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 4px 4px 14px;align-items:center">
+<span class="material-icons" style="color:#888;font-size:20px">search</span>
+<input id="searchUpdate" oninput="filterUpdate()" placeholder="Cari update... misal: promo, event, lagu baru" style="flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:13px;padding:10px 0;font-family:Quicksand;font-weight:600">
+<button onclick="document.getElementById('searchUpdate').value='';filterUpdate()" style="background:#fff;color:#000;border:none;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;font-weight:700">RESET</button>
+</div>
+<div id="updateCatsStore" style="display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none">
+<button onclick="filterUpdateCat('semua',this)" class="cat-btn active">Semua</button>
+<button onclick="filterUpdateCat('update',this)" class="cat-btn">Update</button>
+<button onclick="filterUpdateCat('promo',this)" class="cat-btn">Promo</button>
+<button onclick="filterUpdateCat('event',this)" class="cat-btn">Event</button>
+<button onclick="filterUpdateCat('info',this)" class="cat-btn">Info</button>
+</div>
+</section>
+
+<!-- LIST UPDATE -->
+<section style="padding:12px 16px 0;max-width:600px;margin:0 auto;padding-bottom:20px">
+<div id="updateWrap" style="display:flex;flex-direction:column;gap:10px">
+<!-- Bawaan, kalo admin belum isi, ini yang muncul -->
+<div data-cat="promo" class="glass-card" style="border-radius:20px;padding:16px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#fff;color:#000;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:20px">local_offer</span></span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="badge badge-PROMO">💸 PROMO</span></div><b style="font-family:Fredoka;color:#fff;font-size:14px;display:block;margin-top:6px">DISKON 50% FLM - Cuma Hari Ini!</b></div></div>
+<p style="font-size:13px;color:#ccc;line-height:1.6;padding:0;margin:8px 0 0">FLM Mod unlock semua pack cuma 7.500 hari ini! Chat WA sekarang, jangan sampe kehabisan.</p>
+<p style="margin:10px 0 0"><a href="https://wa.me/6283195660663" target="_blank" class="link-wa-admin" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;text-decoration:none">Claim Promo</a></p>
+</div>
+<div data-cat="update" class="glass-card" style="border-radius:20px;padding:16px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#fff;color:#000;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:20px">music_note</span></span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="badge badge-NEW">🔥 NEW</span></div><b style="font-family:Fredoka;color:#fff;font-size:14px;display:block;margin-top:6px">Update Lagu Baru: Negri Sakura Remix</b></div></div>
+<p style="font-size:13px;color:#ccc;line-height:1.6;padding:0;margin:8px 0 0">Baru rilis! Negri Sakura versi SadepXS, udah HQ + no iklan. Cek di Semua Produk.</p>
+<p style="margin:10px 0 0"><a href="products.html" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;text-decoration:none">Cek Produk</a></p>
+</div>
+<div data-cat="event" class="glass-card" style="border-radius:20px;padding:16px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#fff;color:#000;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:20px">celebration</span></span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="badge badge-EVENT">🎉 EVENT</span></div><b style="font-family:Fredoka;color:#fff;font-size:14px;display:block;margin-top:6px">Event: Giveaway Logo Gratis!</b></div></div>
+<p style="font-size:13px;color:#ccc;line-height:1.6;padding:0;margin:8px 0 0">Ikutin giveaway, 3 orang beruntung dapet logo kawaii gratis. Syarat: follow IG + share postingan ini.</p>
+<p style="margin:10px 0 0"><a href="https://wa.me/6283195660663" target="_blank" class="link-wa-admin" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;text-decoration:none">Ikutan</a></p>
+</div>
+</div>
+<p id="updateEmpty" style="display:none;text-align:center;color:#888;font-size:13px;padding:20px">Belum ada update, cek lagi nanti ya.</p>
+
+<div class="glass-card" style="border-radius:20px;padding:20px;margin-top:16px;text-align:center">
+<span style="width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;margin:0 auto"><span class="material-icons" style="font-size:26px">support_agent</span></span>
+<h3 style="font-family:'Fredoka';color:#fff;margin:10px 0 4px;font-size:16px">Mau update / promo khusus?</h3>
+<p style="font-size:12px;color:#aaa;line-height:1.6;margin:0">Chat admin langsung, fast respon!</p>
+<div style="display:flex;gap:8px;margin-top:14px">
+<a href="https://wa.me/6283195660663?text=Halo%20admin%20SadepXS%20mau%20nanya%20update%20dong" target="_blank" class="btn-same link-wa-admin" style="background:#fff;color:#000;text-decoration:none"><span class="material-icons" style="font-size:18px;line-height:1">chat</span><span style="line-height:1">CHAT ADMIN</span></a>
+<a href="products.html" class="btn-same" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none"><span class="material-icons" style="font-size:18px;line-height:1">storefront</span><span style="line-height:1">LIAT PRODUK</span></a>
+</div>
+</div>
+<div style="height:90px"></div>
+</section>
+</div>
+
+<footer style="border-top:1px solid rgba(255,255,255,0.1);padding:30px 16px;text-align:center">
+<h2 style="font-family:'Fredoka';font-size:28px;font-weight:700;color:#fff;margin:0">Sadep<span style="color:#aaa">XS</span></h2>
+<p style="max-width:500px;margin:12px auto;font-size:13px;color:#888;line-height:1.6">The #1 digital marketplace remixer x editor in Indonesia <span class="material-icons" style="color:#fff;font-size:16px">favorite</span></p>
+<p style="font-size:12px;color:#666">© 2026 Sadep Xrisya</p>
+</footer>
+</div>
+
+<nav class="glass-bottom" style="position:fixed;bottom:0;left:0;width:100%;z-index:1001;display:flex;justify-content:space-around;padding:10px 0;height:60px">
+<a href="index.html" style="text-align:center;text-decoration:none;font-size:12px;color:#888"><span class="material-icons">home</span><br>Home</a>
+<a href="products.html" style="text-align:center;text-decoration:none;font-size:12px;color:#888"><span class="material-icons">inventory_2</span><br>Products</a>
+<a href="update.html" style="text-align:center;text-decoration:none;font-size:12px;color:#fff"><span class="material-icons">campaign</span><br>Update</a>
+<a href="checkout.html" style="text-align:center;text-decoration:none;font-size:12px;color:#888"><span class="material-icons">shopping_cart</span><br>Order</a>
+</nav>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,onSnapshot,collection} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCD011x5LMsSod3rPr09hDTHa5gN1LDY",authDomain:"sadep-xrisya.firebaseapp.com",projectId:"sadep-xrisya",storageBucket:"sadep-xrisya.firebasestorage.app",messagingSenderId:"179131689494",appId:"1:179131689494:web:a20a1d04b9ee6845ada337"};
+const app=initializeApp(firebaseConfig); const db=getFirestore(app);
+onSnapshot(doc(db,"settings","general"),(snap)=>{ if(!snap.exists()) return; let g=snap.data(); localStorage.setItem('sadepGeneral', JSON.stringify(g)); if(typeof loadUpdateFromAdmin==='function') loadUpdateFromAdmin(); });
+onSnapshot(collection(db,"products"),(snap)=>{ let list=snap.docs.map(d=>({id:d.id,...d.data()})); if(list.length>0){ localStorage.setItem('sadepProduk',JSON.stringify(list)); }});
+</script>
+<script>
+let cart = JSON.parse(localStorage.getItem('sadepCart') || localStorage.getItem('sadepCheckout') || '[]');
+function updateCartCount(){ let total=0; for(let i=0;i<cart.length;i++){ total+=cart[i].qty||0; } let el=document.getElementById('cart-count'); if(el) el.innerText=total; }
+updateCartCount();
+function toggleMenu(){
+  let menu=document.getElementById('mobile-menu');
+  let icon=document.getElementById('iconMenuUpdate');
+  let isOpen=menu.classList.contains('show');
+  if(isOpen){ menu.classList.remove('show'); icon.innerText='menu'; }
+  else { menu.classList.add('show'); icon.innerText='close'; }
+  let riwayat=JSON.parse(localStorage.getItem('sadepRiwayat')||'[]');
+  let aktif=riwayat.filter(r=>r.expireAt>Date.now() && r.verifiedAcc===true);
+  let dot=document.getElementById('dotMenuCheckout'); if(dot) dot.style.display=aktif.length>0?'block':'none';
+}
+document.addEventListener('click', function(e){
+  let menu=document.getElementById('mobile-menu');
+  if(menu && menu.classList.contains('show') && !e.target.closest('#btnMenuUpdate') && !e.target.closest('#mobile-menu')){
+    menu.classList.remove('show'); document.getElementById('iconMenuUpdate').innerText='menu';
+  }
+});
+let activeUpdateCat='semua';
+function filterUpdateCat(cat, btn){
+  activeUpdateCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  filterUpdate();
+}
+function filterUpdate(){
+  let q=(document.getElementById('searchUpdate').value||'').toLowerCase().trim();
+  let items=document.querySelectorAll('#updateWrap > *');
+  let shown=0;
+  items.forEach(d=>{
+    let text=d.innerText.toLowerCase();
+    let cat=d.getAttribute('data-cat')||'semua';
+    let matchQ = !q || text.includes(q);
+    let matchCat = activeUpdateCat==='semua' || cat===activeUpdateCat;
+    if(matchQ && matchCat){ d.style.display='block'; shown++; }
+    else d.style.display='none';
+  });
+  document.getElementById('updateEmpty').style.display=shown===0?'block':'none';
+  let cnt=document.getElementById('updateCount'); if(cnt) cnt.innerText=shown;
+}
+function loadUpdateFromAdmin(){
+  try{
+    let g=JSON.parse(localStorage.getItem('sadepGeneral')||'{}');
+    let u=g.update||{};
+    if(u.judul){ let el=document.getElementById('updateJudul'); if(el) el.innerText=u.judul; }
+    if(u.sub||u.desc){ let el=document.getElementById('updateSub'); if(el) el.innerText=u.sub||u.desc; }
+    if(g.wa){ let waNum=g.wa.replace(/[^0-9]/g,''); document.querySelectorAll('.link-wa-admin').forEach(a=>{ a.href='https://wa.me/'+waNum+'?text=Halo%20admin%20SadepXS%20mau%20nanya%20update%20dong'; }); }
+    if(g.logo){ let bg=document.getElementById('bgBlurUpdate'); if(bg) bg.src=g.logo; let nav=document.getElementById('navLogoUpdate'); if(nav) nav.src=g.logo; let bl=document.getElementById('updateLogoImg'); if(bl) bl.src=g.logo; }
+    let cats=u.cats||[];
+    if(typeof cats[0]==='string') cats=cats.map(c=>({id:c.toLowerCase().replace(/[^a-z0-9]/g,''),label:c}));
+    if(cats.length>0){
+      let wrapCat=document.getElementById('updateCatsStore');
+      if(wrapCat) wrapCat.innerHTML='<button onclick="filterUpdateCat(\'semua\', this)" class="cat-btn '+(activeUpdateCat==='semua'?'active':'')+'">Semua</button>'+cats.map(c=>`<button onclick="filterUpdateCat('${c.id}', this)" class="cat-btn ${activeUpdateCat===c.id?'active':''}">${c.label}</button>`).join('');
+    }
+    let list=u.items||u.list||[];
+    if(list.length>0){
+      let bobot={atas:0,tengah:1,bawah:2,pinggir:3};
+      list=[...list].sort((a,b)=>(bobot[a.pos||'tengah']-bobot[b.pos||'tengah']));
+      let wrap=document.getElementById('updateWrap');
+      if(wrap){
+        wrap.innerHTML=list.map(item=>{
+          let cat=item.cat||item.kategori||'semua';
+          let q=item.q||item.judul||'';
+          let a=item.a||item.isi||'';
+          let icon=item.icon||'campaign';
+          let ukuran=item.ukuran||'sedang';
+          let fs=ukuran==='kecil'?'12px':ukuran==='besar'?'15px':'13px';
+          let badge=item.badge?`<span class="badge badge-${item.badge}">${item.badge==='NEW'?'🔥 NEW':item.badge==='PROMO'?'💸 PROMO':item.badge==='EVENT'?'🎉 EVENT':item.badge==='HOT'?'⚡ HOT':'ℹ INFO'}</span>`:'';
+          let tgl=item.tanggal?`<span style="font-size:11px;color:#888;display:flex;align-items:center;gap:4px"><span class="material-icons" style="font-size:14px">event</span>${item.tanggal}</span>`:'';
+          let extra='';
+          if(item.img) extra+=`<img src="${item.img}" class="img-item" style="margin-top:10px">`;
+          if(item.kontak) extra+=`<p style="font-size:12px;color:#fff;padding:0 14px 6px;margin:8px 0 0">Kontak: ${item.kontak}</p>`;
+          if(item.link) extra+=`<p style="padding:0 14px 14px;margin:8px 0 0"><a href="${item.link}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;text-decoration:none">${item.linkTeks||'Cek Sekarang'}</a></p>`;
+          let isiHtml=`<p style="font-size:${fs};color:#ccc;line-height:1.6;padding:0 14px 10px;margin:8px 0 0">${a}</p>${extra}`;
+          if(item.layout==='accordion'){
+            return `<details data-cat="${cat}"><summary><span style="display:flex;align-items:center;gap:8px"><span class="material-icons" style="font-size:18px">${icon}</span>${q} ${badge}</span> <span class="material-icons arrow">expand_more</span></summary><div style="padding:0 0 6px">${tgl?`<p style="padding:0 14px;margin:0">${tgl}</p>`:''}${isiHtml}</div></details>`;
+          }
+          if(item.layout==='list'){
+            return `<div data-cat="${cat}" style="display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)"><span class="material-icons" style="color:#fff;font-size:20px">${icon}</span><div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${badge}${tgl}</div><b style="font-family:Fredoka;color:#fff;font-size:${fs};display:block;margin-top:4px">${q}</b><div style="font-size:${fs};color:#aaa;line-height:1.6;margin-top:4px">${a}</div>${extra}</div></div>`;
+          }
+          return `<div data-cat="${cat}" class="glass-card" style="border-radius:20px;padding:16px"><div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#fff;color:#000;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:20px">${icon}</span></span><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${badge}${tgl}</div><b style="font-family:Fredoka;color:#fff;font-size:${fs};display:block;margin-top:6px">${q}</b></div></div><div style="margin-top:8px">${isiHtml}</div></div>`;
+        }).join('');
+        filterUpdate();
+      }
+    } else {
+      filterUpdate();
+    }
+  }catch(e){}
+}
+loadUpdateFromAdmin();
+</script>
+</body>
+</html>

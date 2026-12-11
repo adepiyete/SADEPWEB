@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GENERAL - Sadep Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// CONFIG ASLI LU - UDAH GUA SAMBUNGIN LANGSUNG, JANGAN DIGANTI LAGI
+const firebaseConfig = {
+  apiKey: "AIzaSyC5D11x5LMs5odBr3Pr009hDtHa5pN1LDY",
+  authDomain: "sadep-xrisya.firebaseapp.com",
+  projectId: "sadep-xrisya",
+  storageBucket: "sadep-xrisya.firebasestorage.app",
+  messagingSenderId: "179131689494",
+  appId: "1:179131689494:web:a20a1d04b9ee6845ada337",
+  measurementId: "G-Q1M89M27KM"
+};
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  window._db = db;
+  window._doc = doc;
+  window._getDoc = getDoc;
+  window._setDoc = setDoc;
+  window._onSnapshot = onSnapshot;
+  window._fbOk = true;
+  console.log("SADEP: Firebase nyambung ke", firebaseConfig.projectId);
+} catch (e) {
+  console.log("SADEP Firebase gagal init:", e);
+  window._fbOk = false;
+}
+</script>
+<style>
+* { box-sizing: border-box; }
+body { overflow-x: hidden; }
+.bg-orb { position: fixed; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none; }
+.glass-nav { background: rgba(0,0,0,0.25) !important; backdrop-filter: blur(20px) !important; border-bottom: 1px solid rgba(255,255,255,0.15) !important; }
+.glass-card { background: rgba(255,255,255,0.08) !important; backdrop-filter: blur(18px) !important; border: 1px solid rgba(255,255,255,0.18) !important; }
+.logo-ring { border: 1.5px solid rgba(255,255,255,0.3); }
+input, textarea { outline: none; max-width: 100%; min-width: 0; }
+input:focus, textarea:focus { border-color: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.2); }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,.2); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #000; cursor: pointer; }
+input[type=color] { -webkit-appearance: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3); background: transparent; padding: 2px; cursor: pointer; flex-shrink: 0; }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 2px; }
+input[type=color]::-webkit-color-swatch { border-radius: 8px; border: none; }
+.bottomnav { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-around; padding: 10px 0 8px; height: 62px; background: rgba(0,0,0,0.25) !important; backdrop-filter: blur(20px) !important; border-top: 1px solid rgba(255,255,255,0.15) !important; }
+.bottomnav a { flex: 1; text-align: center; text-decoration: none; font-size: 11px; color: #888; font-family: 'Fredoka'; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1; }
+.bottomnav a.active { color: #fff; font-weight: 700; }
+.bottomnav a.active .pill { width: 20px; height: 3px; background: #fff; border-radius: 99px; margin-top: 2px; }
+.bottomnav a .material-icons { font-size: 22px; }
+.tab-btn { flex: 1; padding: 10px; border-radius: 999px; font-family: Fredoka; font-size: 12px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; line-height: 1; white-space: nowrap; background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important; color: #aaa; }
+.tab-btn.active { background: #fff !important; color: #000 !important; font-weight: 700; }
+.tab-btn .material-icons { font-size: 16px; }
+.toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; font-family: Fredoka; font-size: 13px; padding: 10px 16px; border-radius: 999px; z-index: 10001; opacity: 0; pointer-events: none; transition: .3s; white-space: nowrap; max-width: 90%; }
+.toast.show { opacity: 1; }
+.toast.error { background: #ef4444; color: #fff; }
+.btn-back { width: 38px !important; height: 38px !important; min-width: 38px !important; border-radius: 50% !important; background: #111 !important; background-color: #111 !important; color: #fff !important; border: 1px solid rgba(255,255,255,.25) !important; display: flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; text-decoration: none !important; box-shadow: none !important; outline: none !important; overflow: hidden; }
+.btn-back .material-icons { font-size: 22px !important; color: #fff !important; line-height: 1 !important; text-shadow: none !important; }
+.nav-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nav-icon-btn .material-icons { font-size: 20px; }
+#navMenu { position: absolute; top: 52px; right: 12px; width: 230px; background: #111; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 8px; z-index: 10000; display: none; }
+#navMenu.show { display: block; }
+.nav-menu-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 12px; border: none; background: transparent; color: #fff; font-family: Fredoka; font-size: 13px; text-align: left; cursor: pointer; }
+.nav-menu-item .material-icons { font-size: 19px; }
+.nav-menu-item small { display: block; color: #888; font-family: Quicksand; font-size: 11px; margin-top: 3px; }
+.field label { font-size: 11px; color: #888; font-family: Fredoka; display: block; overflow-wrap: break-word; }
+.field input, .field textarea { width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.4); color: #fff; font-size: 14px; }
+.field textarea { resize: none; }
+.sect { display: none; }
+.sect.show { display: block; }
+.mini-btn { padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; font-family: Fredoka; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 4px; line-height: 1; flex-shrink: 0; }
+.mini-btn.danger { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); color: #ff6b6b; }
+.mini-btn .material-icons { font-size: 14px; }
+.stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.icon-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; margin-top: 8px; max-height: 150px; overflow-y: auto; padding: 2px; }
+.icon-item { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 8px 2px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.icon-item.active { background: #fff; color: #000; }
+.icon-item.active .material-icons { color: #000; }
+.icon-item .material-icons { font-size: 20px; }
+.icon-item small { font-size: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+#modalCustom { position: fixed; inset: 0; background: rgba(0,0,0,.6) !important; backdrop-filter: blur(12px) !important; z-index: 9999; display: none; align-items: flex-end; justify-content: center; }
+#modalCustom.show { display: flex; }
+.modal-box { width: 100%; max-width: 520px; background: rgba(20,20,20,.9) !important; border: 1px solid rgba(255,255,255,.25) !important; border-radius: 28px 28px 0 0 !important; animation: naik .3s; max-height: 90vh; overflow-y: auto; padding: 20px 16px 24px; }
+@keyframes naik { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-box:before { content: ''; display: block; width: 40px; height: 5px; background: rgba(255,255,255,.3); border-radius: 99px; margin: 0 auto 14px; }
+.img-item { width: 100%; height: auto; max-height: 320px; object-fit: contain !important; object-position: center !important; background: rgba(0,0,0,.4); border-radius: 12px; display: block; }
+.picker-btn { width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.4); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; font-family: 'Quicksand'; font-weight: 600; }
+.color-box { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); cursor: pointer; flex-shrink: 0; }
+#sheetPicker { position: fixed; inset: 0; background: rgba(0,0,0,.6) !important; backdrop-filter: blur(12px) !important; z-index: 10002; display: none; align-items: flex-end; justify-content: center; }
+#sheetPicker.show { display: flex; }
+.sheet-box { width: 100%; max-width: 520px; background: rgba(20,20,20,.95) !important; border: 1px solid rgba(255,255,255,.25) !important; border-radius: 28px 28px 0 0 !important; animation: naik .3s; max-height: 75vh; overflow-y: auto; padding: 20px 16px 24px; }
+.sheet-box:before { content: ''; display: block; width: 40px; height: 5px; background: rgba(255,255,255,.3); border-radius: 99px; margin: 0 auto 14px; }
+.sheet-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color: #fff; font-family: Fredoka; font-size: 14px; text-align: left; cursor: pointer; margin-top: 8px; }
+.sheet-item.active { background: #fff !important; color: #000 !important; font-weight: 700; }
+.sheet-item.active .material-icons { color: #000; }
+.sheet-item .material-icons { font-size: 20px; }
+.sheet-item small { display: block; color: #888; font-size: 11px; font-family: Quicksand; }
+.banner-preview { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 14px; text-align: center; transition: all .2s; }
+.banner-preview img { width: 100%; height: 110px; object-fit: contain; display: block; }
+.picker-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.picker-row input[type=text] { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.4); color: #fff; font-size: 14px; }
+.color-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); cursor: pointer; flex-shrink: 0; }
+.toggle-glass { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.4); margin-top: 6px; }
+.switch { width: 46px; height: 26px; border-radius: 999px; background: rgba(255,255,255,.2); position: relative; cursor: pointer; flex-shrink: 0; transition: .2s; }
+.switch.on { background: #4ade80; }
+.switch:after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: .2s; }
+.switch.on:after { left: 23px; }
+.big-save { width: 100%; margin-top: 14px; background: #fff !important; color: #000 !important; border: none !important; padding: 14px !important; border-radius: 999px !important; font-family: Fredoka !important; font-weight: 700 !important; cursor: pointer !important; position: relative; z-index: 5; }
+</style>
+</head>
+<body style="font-family:'Quicksand';background:#050505;color:#e5e5e5;margin:0;font-weight:600">
+<div class="bg-orb" style="width:300px;height:300px;background:#333;top:-80px;left:-80px;opacity:0.8"></div>
+<div class="bg-orb" style="width:250px;height:250px;background:#444;top:40%;right:-100px;opacity:0.6"></div>
+<img src="logosadep.jpeg" onerror="this.src='assets/logosadep.jpeg';this.onerror=null" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.12;filter:blur(40px);z-index:0;pointer-events:none">
+<div id="toast" class="toast"></div>
+<div id="sheetPicker" onclick="if(event.target===this)tutupSheetPicker()">
+  <div class="sheet-box">
+    <div id="sheetPickerTitle" style="font-family:Fredoka;font-size:16px;font-weight:700;text-align:center">Pilih</div>
+    <div id="sheetPickerList"></div>
+    <button type="button" onclick="tutupSheetPicker()" style="width:100%;margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:12px;border-radius:999px;font-family:Fredoka">BATAL</button>
+  </div>
+</div>
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column">
+<nav class="glass-nav" style="position:sticky;top:0;z-index:999;padding:12px 16px">
+  <div style="display:flex;align-items:center;gap:10px;position:relative">
+    <a href="index.html" class="btn-back"><span class="material-icons">arrow_back</span></a>
+    <img id="navLogo" src="logosadep.jpeg" onerror="this.src='assets/logosadep.jpeg';this.onerror=null" style="width:38px;height:38px;object-fit:contain;border-radius:10px;background:#111" class="logo-ring">
+    <div style="flex:1;min-width:0">
+      <div style="font-family:Fredoka;font-size:18px;font-weight:700;letter-spacing:1px;line-height:1">GENERAL</div>
+      <div style="font-size:11px;color:#888;line-height:1;margin-top:3px">Pengaturan Toko</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+      <span id="statusSave" style="background:rgba(74,222,128,.15);color:#4ade80;font-family:Fredoka;font-size:11px;padding:6px 10px;border-radius:999px;font-weight:700">ONLINE</span>
+      <button type="button" onclick="toggleNavMenu(event)" class="nav-icon-btn" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff"><span class="material-icons">more_vert</span></button>
+    </div>
+    <div id="navMenu">
+      <button type="button" class="nav-menu-item" onclick="tutupNavMenu();simpanSemua()"><span class="material-icons" style="color:#fff">save</span><span>Simpan Semua<small>Paksa simpan semua</small></span></button>
+      <button type="button" class="nav-menu-item" onclick="tutupNavMenu();refreshGeneral()"><span class="material-icons" style="color:#fff">refresh</span><span>Refresh<small>Tarik ulang dari Store</small></span></button>
+      <button type="button" class="nav-menu-item" onclick="tutupNavMenu();bukaStore()"><span class="material-icons" style="color:#fff">open_in_new</span><span>Lihat Store<small>Buka Store</small></span></button>
+      <button type="button" class="nav-menu-item" onclick="tutupNavMenu();bukaModalConfirm('Reset General ke bawaan? Semua FAQ + About + Update + Banner balik ke bawaan.',()=>resetGeneralDo())"><span class="material-icons" style="color:#ff6b6b">restart_alt</span><span>Reset General<small>Balik ke bawaan</small></span></button>
+    </div>
+  </div>
+</nav>
+<div style="flex:1;padding:16px;padding-bottom:90px;max-width:600px;margin:0 auto;width:100%;min-width:0">
+<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none">
+  <button type="button" onclick="pindahTab('general',this)" class="tab-btn active"><span class="material-icons">settings</span>General</button>
+  <button type="button" onclick="pindahTab('home',this)" class="tab-btn"><span class="material-icons">home</span>Home</button>
+  <button type="button" onclick="pindahTab('order',this)" class="tab-btn"><span class="material-icons">receipt_long</span>Order</button>
+  <button type="button" onclick="pindahTab('banner',this)" class="tab-btn"><span class="material-icons">campaign</span>Banner</button>
+  <button type="button" onclick="pindahTab('faq',this)" class="tab-btn"><span class="material-icons">help</span>FAQ</button>
+  <button type="button" onclick="pindahTab('about',this)" class="tab-btn"><span class="material-icons">info</span>About</button>
+  <button type="button" onclick="pindahTab('update',this)" class="tab-btn"><span class="material-icons">campaign</span>Update</button>
+</div>
+<p id="infoAutoSave" style="font-size:11px;color:#4ade80;text-align:center;margin:8px 0 0">Auto-save ON - tambah / edit / hapus / pindah langsung ke store - JANGAN klik Simpan pas baru buka, tunggu item ke-load dulu</p>
+<!-- SECT GENERAL -->
+<div id="sect-general" class="sect show">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px;min-width:0">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">Logo Utama</b>
+    <img id="previewLogo" src="logosadep.jpeg" onerror="this.src='assets/logosadep.jpeg'" style="width:100%;height:160px;object-fit:contain;border-radius:12px;margin-top:12px;border:1px solid rgba(255,255,255,.2)">
+    <img id="bgBlur" src="logosadep.jpeg" onerror="this.src='assets/logosadep.jpeg'" style="display:none">
+    <div style="display:flex;gap:8px;margin-top:10px;min-width:0">
+      <label for="fLogoFile" style="flex:1;min-width:0;border:1.5px dashed rgba(255,255,255,.3);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:12px">
+        <span id="labelLogo" style="display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Pilih Logo Baru</span>
+      </label>
+      <input type="file" id="fLogoFile" accept="image/*" style="display:none">
+      <button type="button" onclick="pakaiLogoBawaan()" style="padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:Fredoka;font-size:12px;flex-shrink:0">Bawaan</button>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ATAU URL LOGO</label>
+      <input id="fLogoUrl" placeholder="https://.../logo.png">
+    </div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px;min-width:0">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">Info Toko</b>
+    <div class="field" style="margin-top:14px">
+      <label>NAMA TOKO</label>
+      <input id="gNama" placeholder="Sadep XS">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>DESKRIPSI TOKO</label>
+      <textarea id="gDesc" rows="3" placeholder="Toko remix..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>NOMOR WA ADMIN</label>
+      <input id="gWa" placeholder="62812...">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>INSTAGRAM / SOSMED</label>
+      <input id="gSosmed" placeholder="@sadepxs">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>FOOTER TOKO</label>
+      <input id="gFooter" placeholder="Sadep XS - All rights reserved">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <label style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.05);padding:12px;border-radius:12px;font-size:12px">Toko Buka<input type="checkbox" id="gTokoBuka" checked style="width:20px;height:20px"></label>
+      <label style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.05);padding:12px;border-radius:12px;font-size:12px">Show Banner<input type="checkbox" id="gShowBanner" checked style="width:20px;height:20px"></label>
+    </div>
+    <button type="button" onclick="simpanSemua()" class="big-save">SIMPAN INFO TOKO</button>
+  </div>
+</div>
+
+<!-- SECT HOME -->
+<div id="sect-home" class="sect">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">Home - Nyambung Store</b>
+    <div class="field" style="margin-top:14px">
+      <label>JUDUL HOME</label>
+      <input id="hJudul" placeholder="Sadep XS">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>SUB JUDUL HOME</label>
+      <input id="hSubJudul" placeholder="Remixer x Editor">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>DESKRIPSI HOME</label>
+      <textarea id="hDesc" rows="3" placeholder="Deskripsi home store..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JUDUL TRENDING</label>
+      <input id="hTrendingTitle" placeholder="Trending Hari Ini">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>SUB HOME LAMA - BIAR DATA LAMA GAK HILANG</label>
+      <input id="hSub" placeholder="Sub lama">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TEKS TOMBOL CTA</label>
+      <input id="hCta" placeholder="Lihat Produk">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>BANNER TEKS HOME</label>
+      <input id="hBanner" placeholder="Promo hari ini...">
+    </div>
+    <button type="button" onclick="simpanSemua()" class="big-save">SIMPAN HOME</button>
+  </div>
+</div>
+
+<!-- SECT ORDER -->
+<div id="sect-order" class="sect">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">Order - Nyambung Store</b>
+    <div class="field" style="margin-top:14px">
+      <label>JUDUL ORDER</label>
+      <input id="oJudul" placeholder="Cara Order">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>SUB JUDUL ORDER</label>
+      <input id="oSubJudul" placeholder="Gampang, 3 langkah aja">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TEKS TOMBOL ORDER</label>
+      <input id="oBtnText" placeholder="Chat Admin Buat Order">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>CARA ORDER</label>
+      <textarea id="oCara" rows="4" placeholder="1. Pilih produk..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JUDUL BANTUAN</label>
+      <input id="oBantuanJudul" placeholder="Butuh Bantuan?">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>DESKRIPSI BANTUAN</label>
+      <textarea id="oBantuanDesc" rows="2" placeholder="Chat admin kalo bingung..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>CATATAN LAMA</label>
+      <input id="oNote" placeholder="Note lama">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>FOOTER ORDER</label>
+      <input id="oFooterText" placeholder="Footer order...">
+    </div>
+    <button type="button" onclick="simpanSemua()" class="big-save">SIMPAN ORDER</button>
+  </div>
+</div>
+
+<!-- SECT BANNER -->
+< id="sect-banner" class="sect">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">Banner - Semua Halaman Store</b>
+    <p style="font-size:11px;color:#888;margin-top:6px">1 wadah kosong, isi 100% dari sini. Kalo Banner dimatiin, ilang total di store, gak double.</p>
+    <div id="bannerPreview" class="banner-preview" style="margin-top:12px;background:rgba(255,255,255,.08)">
+      <div id="bannerPreviewJudul" style="font-family:Fredoka;font-size:18px;font-weight:700">Judul Banner</div>
+      <div id="bannerPreviewDesc" style="font-size:12px;color:#ccc;margin-top:4px">Deskripsi banner...</div>
+      <div id="bannerPreviewDiskon" style="font-family:Fredoka;font-size:13px;color:#4ade80;margin-top:6px">DISKON 50%</div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label>JUDUL BANNER</label>
+      <input id="bannerJudul" placeholder="Promo Spesial" oninput="updateBannerPreview()">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>DESKRIPSI BANNER</label>
+      <textarea id="bannerDesc" rows="2" placeholder="Deskripsi..." oninput="updateBannerPreview()"></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>DISKON</label>
+      <input id="bannerDiskon" placeholder="DISKON 50%" oninput="updateBannerPreview()">
+    </div>
+    <div style="display:flex;gap:8px">
+  <div class="field" style="flex:1;margin-top:12px">
+    <label>MULAI - JAM (WIB)</label>
+    <input id="bannerMulai" type="time" value="08:00" onchange="updateBannerPreview()">
+  </div>
+  <div class="field" style="flex:1;margin-top:12px">
+    <label>AKHIR - JAM (WIB)</label>
+    <input id="bannerAkhir" type="time" value="23:59" onchange="updateBannerPreview()">
+  </div>
+</div>
+    <div class="field" style="margin-top:12px">
+      <label>LINK BANNER</label>
+      <input id="bannerLink" placeholder="https://... atau order.html">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>GAMBAR BANNER - URL</label>
+      <input id="bannerImgUrl" placeholder="https://.../banner.png" oninput="updateBannerPreview()">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <label for="bannerImgFile" style="flex:1;border:1.5px dashed rgba(255,255,255,.3);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:12px"><span id="bannerLabelImg">Pilih Gambar Banner</span></label>
+      <input type="file" id="bannerImgFile" accept="image/*" style="display:none">
+    </div>
+    <img id="bannerPreviewImg" class="img-item" style="margin-top:10px;display:none">
+    <div class="field" style="margin-top:12px">
+      <label>ICON BANNER</label>
+      <input id="bannerIcon" placeholder="Ketik: campaign / discount / star" oninput="renderBannerIconPicker()">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <span id="bannerIconPreview" class="material-icons" style="font-size:26px">campaign</span>
+        <span id="bannerIconNama" style="font-size:12px;color:#888">campaign</span>
+      </div>
+      <div id="bannerIconGrid" class="icon-grid"></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>WARNA BANNER - KOTAK / BULAT / GESER</label>
+      <div class="picker-row">
+        <input type="color" id="bannerWarna" value="#ffffff" oninput="document.getElementById('bannerWarnaHex').value=this.value;updateBannerPreview()">
+        <input type="text" id="bannerWarnaHex" value="#ffffff" oninput="document.getElementById('bannerWarna').value=this.value;updateBannerPreview()">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <span class="color-dot" style="background:#ffffff" onclick="pilihWarnaBanner('#ffffff')"></span>
+        <span class="color-dot" style="background:#000000" onclick="pilihWarnaBanner('#000000')"></span>
+        <span class="color-dot" style="background:#ef4444" onclick="pilihWarnaBanner('#ef4444')"></span>
+        <span class="color-dot" style="background:#facc15" onclick="pilihWarnaBanner('#facc15')"></span>
+        <span class="color-dot" style="background:#4ade80" onclick="pilihWarnaBanner('#4ade80')"></span>
+        <span class="color-dot" style="background:#60a5fa" onclick="pilihWarnaBanner('#60a5fa')"></span>
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>WARNA TEKS BANNER</label>
+      <div class="picker-row">
+        <input type="color" id="bannerWarnaTeks" value="#ffffff" oninput="document.getElementById('bannerWarnaTeksHex').value=this.value;updateBannerPreview()">
+        <input type="text" id="bannerWarnaTeksHex" value="#ffffff" oninput="document.getElementById('bannerWarnaTeks').value=this.value;updateBannerPreview()">
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TRANSPARANSI GLASS - <span id="labelTransparansi">80%</span></label>
+      <input type="range" id="bannerTransparansi" min="0" max="100" value="80" oninput="document.getElementById('labelTransparansi').innerText=this.value+'%';updateBannerPreview()">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#888"><span>0% = Transparan Banget</span><span>100% = Solid</span></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>BLUR GLASS - <span id="labelBlur">12</span></label>
+      <input type="range" id="bannerBlur" min="0" max="30" value="12" oninput="document.getElementById('labelBlur').innerText=this.value;updateBannerPreview()">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#888"><span>0 = Tajam</span><span>30 = Buram Banget</span></div>
+    </div>
+    <div class="toggle-glass">
+      <span style="font-size:13px;display:flex;align-items:center;gap:8px"><span class="material-icons" style="font-size:18px">blur_on</span>Efek Glass ON / OFF</span>
+      <div id="bannerGlassToggle" class="switch on" onclick="toggleBannerGlass()"></div>
+    </div>
+    <div class="toggle-glass">
+      <span style="font-size:13px;display:flex;align-items:center;gap:8px"><span class="material-icons" style="font-size:18px">visibility</span>Banner Aktif</span>
+      <div id="bannerAktifToggle" class="switch on" onclick="toggleBannerAktif()"></div>
+    </div>
+    <button type="button" id="btnSimpanBanner" onclick="window.simpanBanner()" class="big-save">SIMPAN BANNER KE STORE - KLIK INI</button>
+    <button type="button" onclick="window.location.href='../store/index.html'" style="width:100%;margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:12px;border-radius:999px;font-family:Fredoka">LIHAT BANNER DI STORE</button>
+  </div>
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:15px">List Banner Tersimpan</b>
+    <div id="bannerList" class="stack" style="margin-top:12px"><p style="font-size:12px;color:#888">Banner kesimpen di sini - 1 banner buat semua halaman</p></div>
+  </div>
+</div>
+<!-- SECT FAQ -->
+<div id="sect-faq" class="sect">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">FAQ - Judul</b>
+    <div class="field" style="margin-top:14px">
+      <label>JUDUL FAQ</label>
+      <input id="faqJudul" placeholder="Bantuan">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>SUB FAQ</label>
+      <input id="faqSub" placeholder="Yang sering ditanyain...">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onclick="tambahKategori('faq')" style="flex:1;background:#fff;color:#000;border:none;padding:11px;border-radius:999px;font-family:Fredoka;font-size:12px;font-weight:700">TAMBAH KATEGORI</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="faqCatIdBaru" placeholder="id: beli" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+      <input id="faqCatLabelBaru" placeholder="Label: Cara Beli" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+    </div>
+    <div id="faqCats" class="stack" style="margin-top:12px"></div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px" id="faqFormJudul">Tambah Item FAQ</b>
+    <div class="field" style="margin-top:14px">
+      <label>KATEGORI ITEM INI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('faqItemCat','KATEGORI FAQ')"><span id="faqItemCatLabel">Pilih Kategori</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="faqItemCat">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JUDUL</label>
+      <input id="faqItemJudul" placeholder="Judul FAQ">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ISI / JAWABAN</label>
+      <textarea id="faqItemIsi" rows="3" placeholder="Jawaban..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>PERTANYAAN (Q) - BIAR NYAMBUNG STORE LAMA</label>
+      <input id="faqItemQ" placeholder="Sama kaya judul, auto keisi">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JAWABAN PENDEK (A) - BIAR NYAMBUNG STORE LAMA</label>
+      <input id="faqItemA" placeholder="Jawaban pendek">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ICON - KETIK ATAU PILIH</label>
+      <input id="faqItemIcon" placeholder="Ketik: help / info / star" oninput="renderIconPicker('faq')">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <span id="faqIconPreview" class="material-icons" style="font-size:24px">help</span>
+        <span id="faqIconNama" style="font-size:12px;color:#888">help</span>
+      </div>
+      <div id="faqIconGrid" class="icon-grid"></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>KONTAK - OPSIONAL</label>
+      <input id="faqItemKontak" placeholder="WA: 0831-9566-0663">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>LINK - OPSIONAL</label>
+      <input id="faqItemLink" placeholder="https://wa.me/...">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TEKS LINK - OPSIONAL</label>
+      <input id="faqItemLinkTeks" placeholder="Chat WA">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>POSISI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('faqItemPos','POSISI')"><span id="faqItemPosLabel">Tengah</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="faqItemPos" value="tengah">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TAMPILAN</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('faqItemLayout','TAMPILAN')"><span id="faqItemLayoutLabel">Accordion</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="faqItemLayout" value="accordion">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>UKURAN</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('faqItemUkuran','UKURAN')"><span id="faqItemUkuranLabel">Sedang</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="faqItemUkuran" value="sedang">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>GAMBAR - URL</label>
+      <input id="faqItemImgUrl" placeholder="https://.../gambar.png">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <label for="faqItemImgFile" style="flex:1;border:1.5px dashed rgba(255,255,255,.3);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:12px"><span id="faqLabelImg">Pilih Gambar</span></label>
+      <input type="file" id="faqItemImgFile" accept="image/*" style="display:none">
+    </div>
+    <div id="faqImgWrap" style="display:none;margin-top:10px">
+      <img id="faqPreviewImg" class="img-item">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" onclick="gantiGambarMode('faq')" id="faqModeBtn" class="mini-btn"><span class="material-icons">aspect_ratio</span>Mode: PAS / FULL</button>
+        <button type="button" onclick="hapusGambar('faq')" class="mini-btn danger"><span class="material-icons">delete</span>Hapus Gambar</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onclick="simpanItem('faq')" style="flex:1;background:#fff;color:#000;border:none;padding:12px;border-radius:999px;font-family:Fredoka;font-weight:700">SIMPAN ITEM - KE SEMUA HALAMAN</button>
+      <button type="button" onclick="batalEditItem('faq')" style="padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:Fredoka">BATAL</button>
+    </div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:15px">List FAQ - DI BAWAH INI SEMUA MENU YANG UDAH ADA</b>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <input id="faqSearch" oninput="renderItems('faq')" placeholder="Cari FAQ..." style="flex:1;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('faqFilterCat','FILTER KATEGORI')" style="width:auto;margin-top:0"><span id="faqFilterCatLabel">Semua</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="faqFilterCat" value="semua">
+    </div>
+    <div id="faqItems" class="stack" style="margin-top:12px"></div>
+    <div id="faqList" class="stack" style="margin-top:12px;display:none"></div>
+  </div>
+</div>
+
+<!-- SECT ABOUT -->
+<div id="sect-about" class="sect">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">About - Judul</b>
+    <div class="field" style="margin-top:14px">
+      <label>JUDUL ABOUT</label>
+      <input id="aboutJudul" placeholder="Tentang Sadep XS">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>SUB ABOUT</label>
+      <input id="aboutSub" placeholder="Remixer x Editor">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TAGLINE</label>
+      <input id="aboutTagline" placeholder="The #1 digital marketplace...">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ISI 1</label>
+      <textarea id="aboutIsi1" rows="3"></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ISI 2</label>
+      <textarea id="aboutIsi2" rows="2"></textarea>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="field" style="flex:1;margin-top:12px">
+        <label>STAT 1</label>
+        <input id="aboutStat1" placeholder="100+ Lagu">
+      </div>
+      <div class="field" style="flex:1;margin-top:12px">
+        <label>STAT 2</label>
+        <input id="aboutStat2" placeholder="100% Legal">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="field" style="flex:1;margin-top:12px">
+        <label>STAT 3</label>
+        <input id="aboutStat3" placeholder="Instant Delivery">
+      </div>
+      <div class="field" style="flex:1;margin-top:12px">
+        <label>STAT 4</label>
+        <input id="aboutStat4" placeholder="Trusted">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onclick="tambahKategori('about')" style="flex:1;background:#fff;color:#000;border:none;padding:11px;border-radius:999px;font-family:Fredoka;font-size:12px;font-weight:700">TAMBAH KATEGORI</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="aboutCatIdBaru" placeholder="id: tentang" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+      <input id="aboutCatLabelBaru" placeholder="Label: Tentang" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+    </div>
+    <div id="aboutCats" class="stack" style="margin-top:12px"></div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px" id="aboutFormJudul">Tambah Item About</b>
+    <div class="field" style="margin-top:14px">
+      <label>KATEGORI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('aboutItemCat','KATEGORI ABOUT')"><span id="aboutItemCatLabel">Pilih Kategori</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="aboutItemCat">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JUDUL</label>
+      <input id="aboutItemJudul" placeholder="Judul About">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ISI</label>
+      <textarea id="aboutItemIsi" rows="3" placeholder="Isi..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>PERTANYAAN (Q)</label>
+      <input id="aboutItemQ" placeholder="Sama kaya judul">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JAWABAN PENDEK (A)</label>
+      <input id="aboutItemA" placeholder="Jawaban pendek">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ICON</label>
+      <input id="aboutItemIcon" placeholder="Ketik: info / star" oninput="renderIconPicker('about')">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <span id="aboutIconPreview" class="material-icons" style="font-size:24px">info</span>
+        <span id="aboutIconNama" style="font-size:12px;color:#888">info</span>
+      </div>
+      <div id="aboutIconGrid" class="icon-grid"></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>KONTAK - OPSIONAL</label>
+      <input id="aboutItemKontak" placeholder="WA: 0831-9566-0663">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>LINK - OPSIONAL</label>
+      <input id="aboutItemLink" placeholder="https://wa.me/...">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TEKS LINK - OPSIONAL</label>
+      <input id="aboutItemLinkTeks" placeholder="Chat WA">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>POSISI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('aboutItemPos','POSISI')"><span id="aboutItemPosLabel">Tengah</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="aboutItemPos" value="tengah">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TAMPILAN</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('aboutItemLayout','TAMPILAN')"><span id="aboutItemLayoutLabel">Card</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="aboutItemLayout" value="card">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>UKURAN</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('aboutItemUkuran','UKURAN')"><span id="aboutItemUkuranLabel">Sedang</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="aboutItemUkuran" value="sedang">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>GAMBAR - URL</label>
+      <input id="aboutItemImgUrl" placeholder="https://...">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <label for="aboutItemImgFile" style="flex:1;border:1.5px dashed rgba(255,255,255,.3);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:12px"><span id="aboutLabelImg">Pilih Gambar</span></label>
+      <input type="file" id="aboutItemImgFile" accept="image/*" style="display:none">
+    </div>
+    <div id="aboutImgWrap" style="display:none;margin-top:10px">
+      <img id="aboutPreviewImg" class="img-item">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" onclick="gantiGambarMode('about')" id="aboutModeBtn" class="mini-btn"><span class="material-icons">aspect_ratio</span>Mode: PAS / FULL</button>
+        <button type="button" onclick="hapusGambar('about')" class="mini-btn danger"><span class="material-icons">delete</span>Hapus Gambar</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onclick="simpanItem('about')" style="flex:1;background:#fff;color:#000;border:none;padding:12px;border-radius:999px;font-family:Fredoka;font-weight:700">SIMPAN ITEM - KE SEMUA HALAMAN</button>
+      <button type="button" onclick="batalEditItem('about')" style="padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:Fredoka">BATAL</button>
+    </div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:15px">List About - DI BAWAH INI SEMUA MENU YANG UDAH ADA</b>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <input id="aboutSearch" oninput="renderItems('about')" placeholder="Cari About..." style="flex:1;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('aboutFilterCat','FILTER KATEGORI')" style="width:auto;margin-top:0"><span id="aboutFilterCatLabel">Semua</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="aboutFilterCat" value="semua">
+    </div>
+    <div id="aboutItems" class="stack" style="margin-top:12px"></div>
+    <div id="aboutList" class="stack" style="margin-top:12px;display:none"></div>
+  </div>
+</div>
+
+<!-- SECT UPDATE -->
+<div id="sect-update" class="sect">
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px">Update - Judul</b>
+    <div class="field" style="margin-top:14px">
+      <label>JUDUL UPDATE</label>
+      <input id="updateJudul" placeholder="Update Terbaru">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>SUB UPDATE</label>
+      <input id="updateSub" placeholder="Apa yang baru...">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onclick="tambahKategori('update')" style="flex:1;background:#fff;color:#000;border:none;padding:11px;border-radius:999px;font-family:Fredoka;font-size:12px;font-weight:700">TAMBAH KATEGORI</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="updateCatIdBaru" placeholder="id: promo" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+      <input id="updateCatLabelBaru" placeholder="Label: Promo" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+    </div>
+    <div id="updateCats" class="stack" style="margin-top:12px"></div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:16px" id="updateFormJudul">Tambah Item Update</b>
+    <div class="field" style="margin-top:14px">
+      <label>KATEGORI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('updateItemCat','KATEGORI UPDATE')"><span id="updateItemCatLabel">Pilih Kategori</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="updateItemCat">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JUDUL</label>
+      <input id="updateItemJudul" placeholder="Judul Update">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ISI</label>
+      <textarea id="updateItemIsi" rows="3" placeholder="Isi..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>PERTANYAAN (Q)</label>
+      <input id="updateItemQ" placeholder="Sama kaya judul">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>JAWABAN PENDEK (A)</label>
+      <input id="updateItemA" placeholder="Jawaban pendek">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TANGGAL</label>
+      <input id="updateItemTanggal" type="date">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>ICON</label>
+      <input id="updateItemIcon" placeholder="Ketik: campaign / star" oninput="renderIconPicker('update')">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <span id="updateIconPreview" class="material-icons" style="font-size:24px">campaign</span>
+        <span id="updateIconNama" style="font-size:12px;color:#888">campaign</span>
+      </div>
+      <div id="updateIconGrid" class="icon-grid"></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>KONTAK - OPSIONAL</label>
+      <input id="updateItemKontak" placeholder="WA: 0831-9566-0663">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>LINK - OPSIONAL</label>
+      <input id="updateItemLink" placeholder="https://wa.me/...">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TEKS LINK - OPSIONAL</label>
+      <input id="updateItemLinkTeks" placeholder="Claim Promo">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>BADGE - BIAR KECE - TANPA EMOJI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('updateItemBadge','BADGE')"><span id="updateItemBadgeLabel">NEW</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="updateItemBadge" value="NEW">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>POSISI</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('updateItemPos','POSISI')"><span id="updateItemPosLabel">Tengah</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="updateItemPos" value="tengah">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>TAMPILAN</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('updateItemLayout','TAMPILAN')"><span id="updateItemLayoutLabel">Card</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="updateItemLayout" value="card">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>UKURAN</label>
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('updateItemUkuran','UKURAN')"><span id="updateItemUkuranLabel">Sedang</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="updateItemUkuran" value="sedang">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>GAMBAR - URL</label>
+      <input id="updateItemImgUrl" placeholder="https://...">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <label for="updateItemImgFile" style="flex:1;border:1.5px dashed rgba(255,255,255,.3);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:12px"><span id="updateLabelImg">Pilih Gambar</span></label>
+      <input type="file" id="updateItemImgFile" accept="image/*" style="display:none">
+    </div>
+    <div id="updateImgWrap" style="display:none;margin-top:10px">
+      <img id="updatePreviewImg" class="img-item">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" onclick="gantiGambarMode('update')" id="updateModeBtn" class="mini-btn"><span class="material-icons">aspect_ratio</span>Mode: PAS / FULL</button>
+        <button type="button" onclick="hapusGambar('update')" class="mini-btn danger"><span class="material-icons">delete</span>Hapus Gambar</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onclick="simpanItem('update')" style="flex:1;background:#fff;color:#000;border:none;padding:12px;border-radius:999px;font-family:Fredoka;font-weight:700">SIMPAN ITEM - KE SEMUA HALAMAN</button>
+      <button type="button" onclick="batalEditItem('update')" style="padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:Fredoka">BATAL</button>
+    </div>
+  </div>
+
+  <div class="glass-card" style="border-radius:20px;padding:18px;margin-top:12px">
+    <b style="font-family:Fredoka;color:#fff;font-size:15px">List Update - DI BAWAH INI SEMUA MENU YANG UDAH ADA</b>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <input id="updateSearch" oninput="renderItems('update')" placeholder="Cari Update..." style="flex:1;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:13px">
+      <button type="button" class="picker-btn" onclick="bukaSheetPicker('updateFilterCat','FILTER KATEGORI')" style="width:auto;margin-top:0"><span id="updateFilterCatLabel">Semua</span><span class="material-icons">expand_more</span></button>
+      <input type="hidden" id="updateFilterCat" value="semua">
+    </div>
+    <div id="updateItems" class="stack" style="margin-top:12px"></div>
+    <div id="updateList" class="stack" style="margin-top:12px;display:none"></div>
+  </div>
+</div>
+
+</div>
+<div id="modalCustom" onclick="if(event.target===this)tutupModalCustom()">
+  <div class="modal-box">
+    <div id="modalCustomTeks" style="font-family:Fredoka;font-size:15px;text-align:center;line-height:1.4">Yakin?</div>
+    <div id="modalCustomInputWrap" style="display:none;margin-top:14px">
+      <input id="modalCustomInput" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:14px">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button type="button" onclick="tutupModalCustom()" style="flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:12px;border-radius:999px;font-family:Fredoka">BATAL</button>
+      <button type="button" id="modalCustomYa" style="flex:1;background:#fff;color:#000;border:none;padding:12px;border-radius:999px;font-family:Fredoka;font-weight:700">YA, GAS</button>
+    </div>
+  </div>
+</div>
+<div class="bottomnav">
+  <a href="index.html"><span class="material-icons">home</span>Home<div class="pill"></div></a>
+  <a href="pesanan.html"><span class="material-icons">receipt_long</span>Pesanan<div class="pill"></div></a>
+  <a href="produk.html"><span class="material-icons">inventory_2</span>Produk<div class="pill"></div></a>
+  <a href="tampilan.html"><span class="material-icons">palette</span>Tampilan<div class="pill"></div></a>
+  <a href="general.html" class="active"><span class="material-icons">settings</span>General<div class="pill"></div></a>
+</div>
+<script>
+function showToast(m, e) {
+  let t = document.getElementById('toast');
+  t.innerText = m;
+  t.className = 'toast show' + (e ? ' error' : '');
+  setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+function toggleNavMenu(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('navMenu').classList.toggle('show');
+}
+
+function tutupNavMenu() {
+  document.getElementById('navMenu').classList.remove('show');
+}
+
+document.addEventListener('click', function(e) {
+  let m = document.getElementById('navMenu');
+  if (m && !m.contains(e.target)) m.classList.remove('show');
+});
+
+function pindahTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.sect').forEach(s => s.classList.remove('show'));
+  document.getElementById('sect-' + tab).classList.add('show');
+}
+
+let modalCb = null;
+
+function bukaModalConfirm(teks, cb, inputAwal, placeholder) {
+  document.getElementById('modalCustomTeks').innerText = teks;
+  let w = document.getElementById('modalCustomInputWrap');
+  let inp = document.getElementById('modalCustomInput');
+  if (inputAwal !== undefined) {
+    w.style.display = 'block';
+    inp.value = inputAwal || '';
+    inp.placeholder = placeholder || '';
+    setTimeout(() => inp.focus(), 100);
+  } else {
+    w.style.display = 'none';
+    inp.value = '';
+  }
+  modalCb = cb;
+  document.getElementById('modalCustom').classList.add('show');
+}
+
+function tutupModalCustom() {
+  document.getElementById('modalCustom').classList.remove('show');
+  modalCb = null;
+}
+
+document.getElementById('modalCustomYa').onclick = function() {
+  let inp = document.getElementById('modalCustomInput');
+  let v = document.getElementById('modalCustomInputWrap').style.display === 'block' ? inp.value : undefined;
+  let cb = modalCb;
+  tutupModalCustom();
+  if (cb) cb(v);
+};
+
+let sheetTarget = null;
+
+function getSheetOptions(id) {
+  if (id === 'faqItemPos' || id === 'aboutItemPos' || id === 'updateItemPos') {
+    return [
+      { v: 'atas', l: 'Atas', i: 'arrow_upward', d: 'Paling atas' },
+      { v: 'tengah', l: 'Tengah', i: 'horizontal_rule', d: 'Tengah' },
+      { v: 'bawah', l: 'Bawah', i: 'arrow_downward', d: 'Paling bawah' },
+      { v: 'pinggir', l: 'Pinggir', i: 'more_horiz', d: 'Di pinggir' }
+    ];
+  }
+  if (id === 'faqItemLayout' || id === 'aboutItemLayout' || id === 'updateItemLayout') {
+    return [
+      { v: 'accordion', l: 'Accordion', i: 'expand_more', d: 'Bisa dibuka tutup' },
+      { v: 'card', l: 'Card', i: 'crop_square', d: 'Kotak kece' },
+      { v: 'list', l: 'List', i: 'list', d: 'Polos' }
+    ];
+  }
+  if (id === 'faqItemUkuran' || id === 'aboutItemUkuran' || id === 'updateItemUkuran') {
+    return [
+      { v: 'kecil', l: 'Kecil', i: 'text_fields', d: 'Kecil' },
+      { v: 'sedang', l: 'Sedang', i: 'format_size', d: 'Sedang' },
+      { v: 'besar', l: 'Besar', i: 'title', d: 'Besar' }
+    ];
+  }
+  if (id === 'updateItemBadge') {
+    return [
+      { v: 'NEW', l: 'NEW', i: 'fiber_new', d: 'Baru' },
+      { v: 'PROMO', l: 'PROMO', i: 'local_offer', d: 'Promo' },
+      { v: 'EVENT', l: 'EVENT', i: 'event', d: 'Event' },
+      { v: 'HOT', l: 'HOT', i: 'whatshot', d: 'Lagi panas' },
+      { v: 'INFO', l: 'INFO', i: 'info', d: 'Info' },
+      { v: '', l: 'Tanpa Badge', i: 'block', d: 'Gak pake badge' }
+    ];
+  }
+  if (id.endsWith('FilterCat')) {
+    let j = id.replace('FilterCat', '');
+    let d = getData(j);
+    return [{ v: 'semua', l: 'Semua', i: 'apps', d: 'Tampil semua item' }].concat((d.cats || []).map(c => ({ v: c.id, l: c.label, i: 'label', d: 'Kategori' })));
+  }
+  if (id.endsWith('ItemCat')) {
+    let j = id.replace('ItemCat', '');
+    let d = getData(j);
+    return (d.cats || []).map(c => ({ v: c.id, l: c.label, i: 'label', d: 'Kategori' }));
+  }
+  return [];
+}
+
+function bukaSheetPicker(targetId, judul) {
+  sheetTarget = targetId;
+  let opts = getSheetOptions(targetId);
+  let cur = document.getElementById(targetId) ? document.getElementById(targetId).value : '';
+  document.getElementById('sheetPickerTitle').innerText = judul || 'Pilih';
+  document.getElementById('sheetPickerList').innerHTML = opts.map(o => `<button type="button" class="sheet-item ${o.v === cur ? 'active' : ''}" onclick="pilihSheet('${o.v}','${o.l.replace(/'/g, '')}')"><span class="material-icons">${o.i}</span><span style="flex:1;text-align:left">${o.l}<small>${o.d}</small></span>${o.v === cur ? '<span class="material-icons">check</span>' : ''}</button>`).join('') || '<p style="text-align:center;color:#888">Belum ada kategori, tambah dulu</p>';
+  document.getElementById('sheetPicker').classList.add('show');
+}
+
+function pilihSheet(v, label) {
+  if (!sheetTarget) return;
+  let el = document.getElementById(sheetTarget);
+  if (el) el.value = v;
+  let lab = document.getElementById(sheetTarget + 'Label');
+  if (lab) lab.innerText = label || v;
+  if (sheetTarget.endsWith('FilterCat')) {
+    let j = sheetTarget.replace('FilterCat', '');
+    let lb = document.getElementById(j + 'FilterCatLabel');
+    if (lb) lb.innerText = label;
+    renderItems(j);
+  }
+  tutupSheetPicker();
+}
+
+function tutupSheetPicker() {
+  document.getElementById('sheetPicker').classList.remove('show');
+  sheetTarget = null;
+}
+
+function hapusGambar(jenis) {
+  let inp = document.getElementById(jenis + 'ItemImgUrl');
+  if (inp) inp.value = '';
+  let file = document.getElementById(jenis + 'ItemImgFile');
+  if (file) file.value = '';
+  let wrap = document.getElementById(jenis + 'ImgWrap');
+  if (wrap) wrap.style.display = 'none';
+  let prev = document.getElementById(jenis + 'PreviewImg');
+  if (prev) prev.src = '';
+  let label = document.getElementById(jenis + 'LabelImg');
+  if (label) label.innerText = 'Pilih Gambar';
+  window.dispatchEvent(new CustomEvent('hapusGambarEvent', { detail: { jenis } }));
+  showToast('Gambar dihapus - item jadi tanpa gambar');
+}
+
+function gantiGambarMode(jenis) {
+  let img = document.getElementById(jenis + 'PreviewImg');
+  if (!img) return;
+  let baru = (img.style.objectFit || 'contain') === 'contain' ? 'cover' : 'contain';
+  img.style.objectFit = baru;
+  let btn = document.getElementById(jenis + 'ModeBtn');
+  if (btn) btn.innerText = 'Mode: ' + (baru === 'contain' ? 'PAS / FULL' : 'FULL / PAS');
+}
+
+const ICON_LIST = ['help', 'priority_high', 'warning', 'error', 'info', 'check', 'check_circle', 'close', 'add', 'edit', 'delete', 'search', 'home', 'settings', 'person', 'people', 'phone', 'chat', 'message', 'mail', 'send', 'link', 'share', 'photo', 'image', 'campaign', 'star', 'favorite', 'local_offer', 'event', 'new_releases', 'shopping_cart', 'store', 'receipt_long', 'inventory_2', 'palette', 'visibility', 'blur_on', 'arrow_upward', 'arrow_downward', 'expand_more', 'smartphone', 'face', 'local_shipping', 'auto_awesome', 'play_circle', 'phone_android', 'verified', 'music_note', 'celebration'];
+
+const ICON_ALIAS = {
+  bantuan: 'help', tanya: 'help', promo: 'local_offer', diskon: 'local_offer',
+  event: 'event', acara: 'event', baru: 'new_releases', update: 'campaign',
+  info: 'info', tentang: 'info', kontak: 'phone', wa: 'chat', chat: 'chat',
+  toko: 'store', produk: 'inventory_2', order: 'receipt_long', pesan: 'receipt_long',
+  banner: 'campaign', gambar: 'image', foto: 'photo', bintang: 'star',
+  hati: 'favorite', suka: 'favorite', cari: 'search', pengaturan: 'settings',
+  rumah: 'home', hp: 'smartphone', logo: 'palette', kirim: 'local_shipping',
+  preset: 'auto_awesome', ye: 'play_circle', premium: 'smartphone', legal: 'verified', lagu: 'music_note'
+};
+
+function iconDariTeks(t) {
+  t = (t || '').toLowerCase().trim().replace(/\s+/g, '_');
+  if (ICON_ALIAS[t]) return ICON_ALIAS[t];
+  if (ICON_LIST.includes(t)) return t;
+  let c = ICON_LIST.filter(x => x.includes(t) || t.includes(x));
+  if (c.length) return c[0];
+  return 'help';
+}
+
+function renderIconPicker(jenis) {
+  let val = document.getElementById(jenis + 'ItemIcon') ? document.getElementById(jenis + 'ItemIcon').value : 'help';
+  let icon = iconDariTeks(val);
+  let prev = document.getElementById(jenis + 'IconPreview');
+  if (prev) prev.innerText = icon;
+  let nama = document.getElementById(jenis + 'IconNama');
+  if (nama) nama.innerText = icon;
+  let grid = document.getElementById(jenis + 'IconGrid');
+  if (!grid) return;
+  let q = (val || '').toLowerCase();
+  let list = ICON_LIST.filter(x => !q || x.includes(q) || q.includes(x));
+  if (list.length === 0) list = ICON_LIST.slice(0, 24);
+  grid.innerHTML = list.slice(0, 30).map(n => `<div class="icon-item ${n === icon ? 'active' : ''}" onclick="pilihIcon('${jenis}','${n}')"><span class="material-icons">${n}</span><small>${n}</small></div>`).join('');
+}
+
+function pilihIcon(jenis, n) {
+  document.getElementById(jenis + 'ItemIcon').value = n;
+  renderIconPicker(jenis);
+}
+
+let bannerGlass = true;
+let currentBanner = null;
+
+function pilihWarnaBanner(hex) {
+  document.getElementById('bannerWarna').value = hex;
+  document.getElementById('bannerWarnaHex').value = hex;
+  updateBannerPreview();
+}
+
+function toggleBannerGlass() {
+  bannerGlass = !bannerGlass;
+  document.getElementById('bannerGlassToggle').classList.toggle('on');
+  updateBannerPreview();
+}
+
+// YANG BARU - CUMA 1, GAK DOBEL LAGI
+window.bannerAktif = true;
+function toggleBannerAktif(){
+  let t = document.getElementById('bannerAktifToggle');
+  t.classList.toggle('on');
+  window.bannerAktif = t.classList.contains('on');
+  // langsung simpen, biar gak perlu pencet SIMPAN lagi
+  window.simpanBanner();
+}
+
+function updateBannerPreview() {
+  try {
+    let j = document.getElementById('bannerJudul').value || 'Judul Banner';
+    let d = document.getElementById('bannerDesc').value || 'Deskripsi banner...';
+    let dis = document.getElementById('bannerDiskon').value || '';
+    let warna = document.getElementById('bannerWarna').value || '#ffffff';
+    let warnaTeks = document.getElementById('bannerWarnaTeks').value || '#ffffff';
+    let trans = parseInt(document.getElementById('bannerTransparansi').value || 80);
+    let blur = parseInt(document.getElementById('bannerBlur').value || 12);
+    let prev = document.getElementById('bannerPreview');
+    if (!prev) return;
+    document.getElementById('bannerPreviewJudul').innerText = j;
+    document.getElementById('bannerPreviewDesc').innerText = d;
+    document.getElementById('bannerPreviewDiskon').innerText = dis;
+    let img = document.getElementById('bannerImgUrl').value;
+    let imgEl = document.getElementById('bannerPreviewImg');
+    if (img) {
+      imgEl.src = img;
+      imgEl.style.display = 'block';
+      imgEl.style.objectFit = 'contain';
+    } else {
+      imgEl.style.display = 'none';
+    }
+    let op = trans / 100;
+    let r = parseInt(warna.slice(1, 3), 16), g = parseInt(warna.slice(3, 5), 16), b = parseInt(warna.slice(5, 7), 16);
+    if (bannerGlass) {
+      prev.style.background = `rgba(${r},${g},${b},${op})`;
+      prev.style.backdropFilter = `blur(${blur}px)`;
+      prev.style.webkitBackdropFilter = `blur(${blur}px)`;
+    } else {
+      prev.style.background = warna;
+      prev.style.backdropFilter = 'none';
+      prev.style.webkitBackdropFilter = 'none';
+    }
+    prev.style.color = warnaTeks;
+  } catch (e) {}
+}
+
+function renderBannerIconPicker() {
+  let val = document.getElementById('bannerIcon').value || 'campaign';
+  let icon = iconDariTeks(val);
+  document.getElementById('bannerIconPreview').innerText = icon;
+  document.getElementById('bannerIconNama').innerText = icon;
+  let grid = document.getElementById('bannerIconGrid');
+  if (!grid) return;
+  let q = val.toLowerCase();
+  let list = ICON_LIST.filter(x => !q || x.includes(q));
+  if (list.length === 0) list = ICON_LIST.slice(0, 24);
+  grid.innerHTML = list.slice(0, 24).map(n => `<div class="icon-item ${n === icon ? 'active' : ''}" onclick="document.getElementById('bannerIcon').value='${n}';renderBannerIconPicker()"><span class="material-icons">${n}</span><small>${n}</small></div>`).join('');
+}
+
+let _bannerImgFile = document.getElementById('bannerImgFile');
+if (_bannerImgFile) {
+  _bannerImgFile.addEventListener('change', e => {
+    let f = e.target.files[0];
+    if (!f) return;
+    let r = new FileReader();
+    r.onload = ev => {
+      document.getElementById('bannerImgUrl').value = ev.target.result;
+      document.getElementById('bannerLabelImg').innerText = f.name;
+      updateBannerPreview();
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+// SAMBUNGIN DOANG - BANNER KE SEMUA HALAMAN
+function getBannerDataFromForm() {
+  return {
+    judul: document.getElementById('bannerJudul').value || '',
+    desc: document.getElementById('bannerDesc').value || '',
+    diskon: document.getElementById('bannerDiskon').value || '',
+    mulai: document.getElementById('bannerMulai').value || '',
+    akhir: document.getElementById('bannerAkhir').value || '',
+    link: document.getElementById('bannerLink').value || '',
+    img: document.getElementById('bannerImgUrl').value || '',
+    icon: document.getElementById('bannerIcon').value || 'campaign',
+    warna: document.getElementById('bannerWarna').value || '#ffffff',
+    warnaTeks: document.getElementById('bannerWarnaTeks').value || '#ffffff',
+    transparansi: parseInt(document.getElementById('bannerTransparansi').value || 80),
+    blur: parseInt(document.getElementById('bannerBlur').value || 12),
+    glass: bannerGlass,
+    aktif: window.bannerAktif,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function isiBannerForm(b) {
+  if (!b) return;
+  document.getElementById('bannerJudul').value = b.judul || '';
+  document.getElementById('bannerDesc').value = b.desc || '';
+  document.getElementById('bannerDiskon').value = b.diskon || '';
+  document.getElementById('bannerMulai').value = b.mulai || '';
+  document.getElementById('bannerAkhir').value = b.akhir || '';
+  document.getElementById('bannerLink').value = b.link || '';
+  document.getElementById('bannerImgUrl').value = b.img || '';
+  document.getElementById('bannerIcon').value = b.icon || 'campaign';
+  document.getElementById('bannerWarna').value = b.warna || '#ffffff';
+  document.getElementById('bannerWarnaHex').value = b.warna || '#ffffff';
+  document.getElementById('bannerWarnaTeks').value = b.warnaTeks || '#ffffff';
+  document.getElementById('bannerWarnaTeksHex').value = b.warnaTeks || '#ffffff';
+  document.getElementById('bannerTransparansi').value = b.transparansi ?? 80;
+  document.getElementById('labelTransparansi').innerText = (b.transparansi ?? 80) + '%';
+  document.getElementById('bannerBlur').value = b.blur ?? 12;
+  document.getElementById('labelBlur').innerText = b.blur ?? 12;
+  bannerGlass = b.glass !== false;
+  window.bannerAktif = b.aktif !== false;
+  document.getElementById('bannerGlassToggle').classList.toggle('on', bannerGlass);
+  document.getElementById('bannerAktifToggle').classList.toggle('on', bannerAktif);
+  renderBannerIconPicker();
+  updateBannerPreview();
+  let bl = document.getElementById('bannerList');
+  if (bl && b.judul) {
+    bl.innerHTML = '<div style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;font-size:13px"><b>' + b.judul + '</b><br>' + (b.desc || '') + '<br><span style="color:#4ade80">' + (b.diskon || '') + '</span></div>';
+  }
+}
+
+window.simpanBanner = async function() {
+  let btn = document.getElementById('btnSimpanBanner');
+  if (btn) btn.innerText = 'NYIMPEN...';
+  let data = getBannerDataFromForm();
+data.aktif = window.bannerAktif;
+data.showBanner = window.bannerAktif;
+data.isActive = window.bannerAktif;
+data.show = window.bannerAktif;
+currentBanner = data;
+  try { localStorage.setItem('sadepBanner', JSON.stringify(data)); } catch (e) {}
+  try {
+    let g = {};
+    try { g = JSON.parse(localStorage.getItem('sadepGeneral') || '{}'); } catch (e) {}
+    g.banner = data;
+    g.showBanner = window.bannerAktif;
+    localStorage.setItem('sadepGeneral', JSON.stringify(g));
+  } catch (e) {}
+  let okFB = false;
+  try {
+    if (window._fbOk && window._db) {
+      await window._setDoc(window._doc(window._db, "settings", "banner"), data, { merge: true });
+      await window._setDoc(window._doc(window._db, "settings", "general"), { banner: data }, { merge: true });
+      await window._setDoc(window._doc(window._db, "settings", "content"), { banner: data }, { merge: true });
+      okFB = true;
+    }
+  } catch (e) {}
+  if (btn) btn.innerText = 'SIMPAN BANNER KE STORE - KLIK INI';
+  isiBannerForm(data);
+  if (okFB) showToast('Banner KESIMPEN - ke semua halaman');
+  else showToast('Banner kesimpen lokal - cek internet');
+};
+
+function bukaStoreBanner() {
+  window.location.href = '../store/index.html';
+}
+
+async function loadBanner() {
+  try {
+    let b = null;
+    if (window._fbOk && window._db) {
+      try {
+        let s = await window._getDoc(window._doc(window._db, "settings", "banner"));
+        if (s.exists() && s.data().judul) b = s.data();
+      } catch (e) {}
+      if (!b || !b.judul) {
+        try {
+          let g = await window._getDoc(window._doc(window._db, "settings", "general"));
+          if (g.exists() && g.data().banner && g.data().banner.judul) b = g.data().banner;
+        } catch (e) {}
+      }
+    }
+    if (!b || !b.judul) {
+      try { b = JSON.parse(localStorage.getItem('sadepBanner') || '{}'); } catch (e) { b = {}; }
+    }
+    if (!b || !b.judul) {
+      try {
+        let g = JSON.parse(localStorage.getItem('sadepGeneral') || '{}');
+        if (g.banner && g.banner.judul) b = g.banner;
+      } catch (e) {}
+    }
+    if (!b || !b.judul) return;
+    currentBanner = b;
+    isiBannerForm(b);
+  } catch (e) {}
+}
+
+function defaultFAQItems() {
+  return [
+    { cat: 'beli', kategori: 'beli', judul: 'Cara beli gimana?', isi: 'Klik tombol BELI / keranjang, terus checkout otomatis ke WhatsApp admin. Nanti dikasih QRIS, bayar, langsung dikirim file-nya. Gampang banget.', q: 'Cara beli gimana?', a: 'Klik tombol BELI / keranjang, terus checkout otomatis ke WhatsApp admin. Nanti dikasih QRIS, bayar, langsung dikirim file-nya. Gampang banget.', icon: 'help', iconRaw: 'help', kontak: '', link: '', linkTeks: '', img: '', pos: 'atas', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'legal', kategori: 'legal', judul: 'Apakah lagu-nya legal?', isi: '100% legal bray. Semua remix original buatan Sadep Xrisya sendiri, high-resolution, no iklan, bukan re-upload.', q: 'Apakah lagu-nya legal?', a: '100% legal bray. Semua remix original buatan Sadep Xrisya sendiri, high-resolution, no iklan, bukan re-upload.', icon: 'verified', iconRaw: 'legal', kontak: '', link: '', linkTeks: '', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'app', kategori: 'app', judul: 'FLM Mod nya work di HP apa?', isi: 'Work di semua Android, unlock semua pack + plugin. Nanti dikasih tutorial installnya juga sampe bisa.', q: 'FLM Mod nya work di HP apa?', a: 'Work di semua Android, unlock semua pack + plugin. Nanti dikasih tutorial installnya juga sampe bisa.', icon: 'phone_android', iconRaw: 'app', kontak: '', link: '', linkTeks: '', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'app', kategori: 'app', judul: 'Bisa revisi logo?', isi: 'Bisa 2x revisi gratis untuk Paket Logo Kawaii. 3 konsep awal dikasih dulu, tinggal pilih.', q: 'Bisa revisi logo?', a: 'Bisa 2x revisi gratis untuk Paket Logo Kawaii. 3 konsep awal dikasih dulu, tinggal pilih.', icon: 'palette', iconRaw: 'logo', kontak: '', link: '', linkTeks: '', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'beli', kategori: 'beli', judul: 'Bayar pake apa?', isi: 'QRIS (DANA, GoPay, OVO, BCA, dll semua bisa). Chat admin aja di 0831-9566-0663.', q: 'Bayar pake apa?', a: 'QRIS (DANA, GoPay, OVO, BCA, dll semua bisa). Chat admin aja di 0831-9566-0663.', icon: 'help', iconRaw: 'help', kontak: 'WA: 0831-9566-0663', link: 'https://wa.me/6283195660663', linkTeks: 'Chat WA', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'kirim', kategori: 'kirim', judul: 'Berapa lama dikirim?', isi: 'Langsung dikirim setelah bayar, instant delivery. Kalo rame paling lama 1x24 jam.', q: 'Berapa lama dikirim?', a: 'Langsung dikirim setelah bayar, instant delivery. Kalo rame paling lama 1x24 jam.', icon: 'local_shipping', iconRaw: 'kirim', kontak: '', link: '', linkTeks: '', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'app', kategori: 'app', judul: 'Preset nya buat apa?', isi: 'Preset buat FLM / editing lu, tinggal import langsung jadi.', q: 'Preset nya buat apa?', a: 'Preset buat FLM / editing lu, tinggal import langsung jadi.', icon: 'auto_awesome', iconRaw: 'preset', kontak: '', link: '', linkTeks: '', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' },
+    { cat: 'app', kategori: 'app', judul: 'App Premium nya apa aja?', isi: 'App premium yang ada di store, semua legal dan full fitur. Cek di Products.', q: 'App Premium nya apa aja?', a: 'App premium yang ada di store, semua legal dan full fitur. Cek di Products.', icon: 'smartphone', iconRaw: 'premium', kontak: '', link: '', linkTeks: '', img: '', pos: 'tengah', layout: 'accordion', ukuran: 'sedang' }
+  ];
+}
+
+function defaultAboutItems() {
+  return [
+    { cat: 'tentang', kategori: 'tentang', judul: 'Tentang Sadep XS', isi: 'Sadep XS adalah marketplace digital buat remixer & editor Indonesia. Jual lagu remix legal, preset, FLM, logo kawaii, dan app premium.', q: 'Tentang Sadep XS', a: 'Sadep XS adalah marketplace digital buat remixer & editor Indonesia.', icon: 'info', iconRaw: 'info', kontak: '', link: '', linkTeks: '', img: '', pos: 'atas', layout: 'card', ukuran: 'sedang' },
+    { cat: 'cara', kategori: 'cara', judul: 'Cara Order', isi: '1. Pilih produk 2. Checkout 3. Bayar via QRIS 4. Kirim bukti ke WA 5. File dikirim max 1x24 jam', q: 'Cara Order', a: '1. Pilih produk 2. Checkout 3. Bayar via QRIS 4. Kirim bukti ke WA 5. File dikirim max 1x24 jam', icon: 'receipt_long', iconRaw: 'order', kontak: 'WA: 0831-9566-0663', link: 'https://wa.me/6283195660663', linkTeks: 'Chat WA', img: '', pos: 'tengah', layout: 'card', ukuran: 'sedang' },
+    { cat: 'kontak', kategori: 'kontak', judul: 'Kontak & Sosmed', isi: 'WA: 0831-9566-0663 | IG: @sadepxs | TikTok: @sadepxs', q: 'Kontak & Sosmed', a: 'WA: 0831-9566-0663 | IG: @sadepxs', icon: 'chat', iconRaw: 'chat', kontak: 'WA: 0831-9566-0663', link: 'https://wa.me/6283195660663', linkTeks: 'Chat WA', img: '', pos: 'tengah', layout: 'card', ukuran: 'sedang' },
+    { cat: 'kebijakan', kategori: 'kebijakan', judul: 'Kebijakan / Garansi', isi: 'Logo bisa revisi 2x gratis. File dikirim setelah pembayaran dikonfirmasi. Garansi kalo file rusak / gak bisa dibuka.', q: 'Kebijakan / Garansi', a: 'Logo bisa revisi 2x gratis. File dikirim setelah pembayaran dikonfirmasi.', icon: 'verified', iconRaw: 'legal', kontak: '', link: '', linkTeks: '', img: '', pos: 'bawah', layout: 'card', ukuran: 'sedang' }
+  ];
+}
+
+function defaultUpdateItems() {
+  return [
+    { cat: 'promo', kategori: 'promo', judul: 'DISKON 50% FLM - Cuma Hari Ini!', isi: 'FLM Mod unlock semua pack cuma 7.500 hari ini! Chat WA sekarang, jangan sampe kehabisan.', q: 'DISKON 50% FLM - Cuma Hari Ini!', a: 'FLM Mod unlock semua pack cuma 7.500 hari ini!', icon: 'local_offer', iconRaw: 'promo', kontak: 'WA: 0831-9566-0663', link: 'https://wa.me/6283195660663', linkTeks: 'Claim Promo', img: '', pos: 'atas', layout: 'card', ukuran: 'besar', tanggal: new Date().toISOString().slice(0, 10), badge: 'PROMO' },
+    { cat: 'update', kategori: 'update', judul: 'Update Lagu Baru: Negri Sakura Remix', isi: 'Baru rilis! Negri Sakura versi SadepXS, udah HQ + no iklan. Cek di Semua Produk.', q: 'Update Lagu Baru', a: 'Baru rilis Negri Sakura Remix', icon: 'music_note', iconRaw: 'lagu', kontak: '', link: 'products.html', linkTeks: 'Cek Produk', img: '', pos: 'tengah', layout: 'card', ukuran: 'sedang', tanggal: new Date().toISOString().slice(0, 10), badge: 'NEW' },
+    { cat: 'event', kategori: 'event', judul: 'Event: Giveaway Logo Gratis!', isi: 'Ikutin giveaway, 3 orang beruntung dapet logo kawaii gratis. Syarat: follow IG + share postingan ini.', q: 'Event Giveaway', a: 'Giveaway logo gratis', icon: 'celebration', iconRaw: 'event', kontak: '', link: 'https://wa.me/6283195660663', linkTeks: 'Ikutan', img: '', pos: 'tengah', layout: 'card', ukuran: 'sedang', tanggal: new Date().toISOString().slice(0, 10), badge: 'EVENT' }
+  ];
+}
+
+let dataFAQ = {
+  judul: 'Bantuan',
+  sub: 'Yang sering ditanyain soal SadepXS, cari aja di sini',
+  cats: [{ id: 'beli', label: 'Cara Beli' }, { id: 'legal', label: 'Legal & Kualitas' }, { id: 'kirim', label: 'Pengiriman' }, { id: 'app', label: 'App & Logo' }],
+  items: defaultFAQItems()
+};
+
+let dataAbout = {
+  judul: 'Tentang Sadep XS',
+  sub: 'Remixer x Editor',
+  tagline: 'The #1 digital marketplace remixer x editor in Indonesia',
+  isi1: 'Sadep Xrisya nyediain lagu remix legal, preset, FLM, logo kawaii, dan app premium dengan kualitas high-resolution, ad-free, dan legal 100%.',
+  isi2: 'Semua produk dibuat langsung oleh Sadep Xrisya, bukan re-upload.',
+  stat1: '100+ Lagu',
+  stat2: '100% Legal',
+  stat3: 'Instant Delivery',
+  stat4: 'Trusted',
+  cats: [{ id: 'tentang', label: 'Tentang' }, { id: 'cara', label: 'Cara Order' }, { id: 'kontak', label: 'Kontak' }, { id: 'kebijakan', label: 'Kebijakan' }],
+  items: defaultAboutItems()
+};
+
+let dataUpdate = {
+  judul: 'Update Terbaru',
+  sub: 'Apa yang baru dari SadepXS hari ini?',
+  cats: [{ id: 'update', label: 'Update' }, { id: 'promo', label: 'Promo' }, { id: 'event', label: 'Event' }, { id: 'info', label: 'Info' }],
+  items: defaultUpdateItems()
+};
+
+function getData(jenis) {
+  return jenis === 'faq' ? dataFAQ : jenis === 'about' ? dataAbout : dataUpdate;
+}
+
+let editId = { faq: null, about: null, update: null };
+let imgTemp = { faq: '', about: '', update: '' };
+
+function getVal(id) {
+  let el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function setVal(id, v) {
+  let el = document.getElementById(id);
+  if (el) el.value = v || '';
+}
+
+function normalCats(cats) {
+  if (!cats || cats.length === 0) return [];
+  return cats.map(c => typeof c === 'string' ? { id: c.toLowerCase().replace(/[^a-z0-9]/g, '') || c, label: c } : c);
+}
+
+function buildData() {
+  dataFAQ.judul = getVal('faqJudul') || 'Bantuan';
+  dataFAQ.sub = getVal('faqSub') || '';
+  dataAbout.judul = getVal('aboutJudul') || 'Tentang Sadep XS';
+  dataAbout.sub = getVal('aboutSub') || '';
+  dataAbout.tagline = getVal('aboutTagline') || '';
+  dataAbout.isi1 = getVal('aboutIsi1') || '';
+  dataAbout.isi2 = getVal('aboutIsi2') || '';
+  dataAbout.stat1 = getVal('aboutStat1') || '';
+  dataAbout.stat2 = getVal('aboutStat2') || '';
+  dataAbout.stat3 = getVal('aboutStat3') || '';
+  dataAbout.stat4 = getVal('aboutStat4') || '';
+  dataUpdate.judul = getVal('updateJudul') || 'Update Terbaru';
+  dataUpdate.sub = getVal('updateSub') || '';
+  let b = currentBanner || getBannerDataFromForm();
+if (!b || !b.judul) {
+  try { b = JSON.parse(localStorage.getItem('sadepBanner') || '{}'); } catch (e) { b = {}; }
+}
+// INI YANG KURANG - PAKSA b NGIKUTIN TOGGLE
+if (b) {
+  b.aktif = window.bannerAktif;
+  b.showBanner = window.bannerAktif;
+  b.isActive = window.bannerAktif;
+  b.show = window.bannerAktif;
+}
+return {
+    logo: logoBaru || getVal('fLogoUrl') || 'assets/logosadep.jpeg',
+    nama: getVal('gNama') || 'Sadep XS',
+    namaToko: getVal('gNama') || 'Sadep XS',
+    desc: getVal('gDesc'),
+    tagline: getVal('gDesc'),
+    wa: getVal('gWa'),
+    sosmed: getVal('gSosmed'),
+    ig: getVal('gSosmed'),
+    footer: getVal('gFooter'),
+    tokoBuka: document.getElementById('gTokoBuka').checked,
+    showBanner: window.bannerAktif,
+    banner: b,
+    home: {
+      judul: getVal('hJudul'),
+      sub: getVal('hSub') || getVal('hSubJudul'),
+      subJudul: getVal('hSubJudul') || getVal('hSub'),
+      desc: getVal('hDesc'),
+      trendingTitle: getVal('hTrendingTitle'),
+      cta: getVal('hCta'),
+      banner: getVal('hBanner'),
+      bannerTeks: getVal('hBanner')
+    },
+    order: {
+      judul: getVal('oJudul'),
+      subJudul: getVal('oSubJudul'),
+      btnText: getVal('oBtnText'),
+      cara: getVal('oCara'),
+      bantuanJudul: getVal('oBantuanJudul'),
+      bantuanDesc: getVal('oBantuanDesc'),
+      note: getVal('oNote'),
+      footer: getVal('oFooterText'),
+      footerText: getVal('oFooterText')
+    },
+    faq: JSON.parse(JSON.stringify(dataFAQ)),
+    about: JSON.parse(JSON.stringify(dataAbout)),
+    update: JSON.parse(JSON.stringify(dataUpdate)),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+// SAMBUNGIN DOANG - SAVE KE 3 DOKUMEN BIAR SEMUA HALAMAN KE-BACA
+async function saveKeSemuaHalaman(data) {
+  let ok = false;
+  try {
+    localStorage.setItem('sadepGeneral', JSON.stringify(data));
+    if (data.banner) {
+      try { localStorage.setItem('sadepBanner', JSON.stringify(data.banner)); } catch (e) {}
+    }
+  } catch (e) {}
+  if (window._fbOk && window._db) {
+    try {
+      await window._setDoc(window._doc(window._db, "settings", "general"), data, { merge: true });
+      ok = true;
+    } catch (e) {}
+    try {
+      await window._setDoc(window._doc(window._db, "settings", "content"), { faq: data.faq, about: data.about, update: data.update, banner: data.banner, home: data.home, order: data.order, updatedAt: data.updatedAt }, { merge: true });
+    } catch (e) {}
+    try {
+      if (data.banner) await window._setDoc(window._doc(window._db, "settings", "banner"), data.banner, { merge: true });
+    } catch (e) {}
+  }
+  return ok;
+}
+
+async function autoSave(pesan) {
+  // SAMBUNGIN DOANG - JANGAN SAVE KALO ITEM LAGI 0 SEMUA, ITU TANDA BELUM KE-LOAD
+  if (dataFAQ.items.length === 0 && dataAbout.items.length === 0 && dataUpdate.items.length === 0) return;
+  try {
+    let data = buildData();
+    let el = document.getElementById('statusSave');
+    if (el) el.innerText = 'NYIMPEN...';
+    let ok = await saveKeSemuaHalaman(data);
+    if (el) {
+      el.innerText = ok ? 'KESIMPEN - SEMUA HALAMAN' : 'KESIMPEN LOKAL';
+      setTimeout(() => { el.innerText = 'ONLINE'; }, 2500);
+    }
+    if (pesan) showToast(pesan);
+  } catch (e) {
+    showToast('Gagal nyimpen', true);
+  }
+}
+
+window.simpanSemua = async function() {
+  await autoSave('Success - kesimpen ke SEMUA halaman store');
+};
+
+let sudahLoadPertama = false;
+let logoBaru = '';
+
+function isiGeneral(g, force) {
+  if (sudahLoadPertama && !force) return;
+  // SAMBUNGIN DOANG - KALO FIREBASE KOSONG / 0, JANGAN TIMPA DEFAULT
+  if (g.faq && (!g.faq.items || g.faq.items.length === 0)) g.faq = null;
+  if (g.about && (!g.about.items || g.about.items.length === 0)) g.about = null;
+  if (g.update && (!g.update.items || g.update.items.length === 0)) g.update = null;
+  if (!force) {
+    try {
+      let lokal = JSON.parse(localStorage.getItem('sadepGeneral') || '{}');
+      if (lokal.faq && lokal.faq.items && lokal.faq.items.length > (g.faq?.items?.length || 0)) g.faq = lokal.faq;
+      if (lokal.about && lokal.about.items && lokal.about.items.length > (g.about?.items?.length || 0)) g.about = lokal.about;
+      if (lokal.update && lokal.update.items && lokal.update.items.length > (g.update?.items?.length || 0)) g.update = lokal.update;
+      if (lokal.banner && lokal.banner.judul && (!g.banner || !g.banner.judul)) g.banner = lokal.banner;
+    } catch (e) {}
+  }
+  sudahLoadPertama = true;
+  // RECOVERY - KALO UDAH KADUNG 0, BALIKIN KE DEFAULT
+  if (!g.faq && dataFAQ.items.length === 0) dataFAQ.items = defaultFAQItems();
+  if (!g.about && dataAbout.items.length === 0) dataAbout.items = defaultAboutItems();
+  if (!g.update && dataUpdate.items.length === 0) dataUpdate.items = defaultUpdateItems();
+  setVal('gNama', g.nama || 'Sadep XS');
+  setVal('gDesc', g.desc || '');
+  setVal('gWa', g.wa || '');
+  setVal('gSosmed', g.sosmed || g.ig || '');
+  setVal('gFooter', g.footer || '');
+  document.getElementById('gTokoBuka').checked = g.tokoBuka !== false;
+  document.getElementById('gShowBanner').checked = g.showBanner !== false;
+  let logo = g.logo || 'assets/logosadep.jpeg';
+  let pl = document.getElementById('previewLogo');
+  if (pl) pl.src = logo;
+  let nl = document.getElementById('navLogo');
+  if (nl) nl.src = logo;
+  let bg = document.getElementById('bgBlur');
+  if (bg) bg.src = logo;
+  setVal('fLogoUrl', g.logo || '');
+  if (g.home) {
+    setVal('hJudul', g.home.judul || '');
+    setVal('hSubJudul', g.home.subJudul || g.home.sub || '');
+    setVal('hSub', g.home.sub || g.home.subJudul || '');
+    setVal('hDesc', g.home.desc || '');
+    setVal('hTrendingTitle', g.home.trendingTitle || '');
+    setVal('hCta', g.home.cta || '');
+    setVal('hBanner', g.home.banner || g.home.bannerTeks || '');
+  }
+  if (g.order) {
+    setVal('oJudul', g.order.judul || '');
+    setVal('oSubJudul', g.order.subJudul || '');
+    setVal('oBtnText', g.order.btnText || '');
+    setVal('oCara', g.order.cara || '');
+    setVal('oBantuanJudul', g.order.bantuanJudul || '');
+    setVal('oBantuanDesc', g.order.bantuanDesc || '');
+    setVal('oNote', g.order.note || '');
+    setVal('oFooterText', g.order.footer || g.order.footerText || '');
+  }
+  if (g.banner && g.banner.judul) {
+    currentBanner = g.banner;
+    isiBannerForm(g.banner);
+  }
+  if (g.faq) {
+    dataFAQ = g.faq;
+    dataFAQ.cats = normalCats(dataFAQ.cats);
+    if (!dataFAQ.items) dataFAQ.items = [];
+    setVal('faqJudul', dataFAQ.judul || '');
+    setVal('faqSub', dataFAQ.sub || '');
+  }
+  if (g.about) {
+    dataAbout = g.about;
+    dataAbout.cats = normalCats(dataAbout.cats);
+    if (!dataAbout.items) dataAbout.items = [];
+    setVal('aboutJudul', dataAbout.judul || '');
+    setVal('aboutSub', dataAbout.sub || '');
+    setVal('aboutTagline', dataAbout.tagline || '');
+    setVal('aboutIsi1', dataAbout.isi1 || '');
+    setVal('aboutIsi2', dataAbout.isi2 || '');
+    setVal('aboutStat1', dataAbout.stat1 || '');
+    setVal('aboutStat2', dataAbout.stat2 || '');
+    setVal('aboutStat3', dataAbout.stat3 || '');
+    setVal('aboutStat4', dataAbout.stat4 || '');
+  }
+  if (g.update) {
+    dataUpdate = g.update;
+    dataUpdate.cats = normalCats(dataUpdate.cats);
+    if (!dataUpdate.items) dataUpdate.items = [];
+    setVal('updateJudul', dataUpdate.judul || '');
+    setVal('updateSub', dataUpdate.sub || '');
+  }
+  ['faq', 'about', 'update'].forEach(j => {
+    window.renderCats(j);
+    window.renderItems(j);
+    renderIconPicker(j);
+  });
+}
+
+window.renderCats = function(jenis) {
+  let d = getData(jenis);
+  let wrap = document.getElementById(jenis + 'Cats');
+  if (!wrap) return;
+  wrap.innerHTML = d.cats.map((c, i) => `<div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><span class="material-icons">label</span><span style="flex:1;font-size:13px">${c.label}</span><span style="font-size:11px;color:#888">${c.id}</span><button type="button" onclick="event.stopPropagation();editKategori('${jenis}',${i})" class="mini-btn">Edit</button><button type="button" onclick="event.stopPropagation();hapusKategori('${jenis}',${i})" class="mini-btn danger">Hapus</button></div>`).join('');
+  let curCat = document.getElementById(jenis + 'ItemCat');
+  let lab = document.getElementById(jenis + 'ItemCatLabel');
+  if (curCat && !curCat.value && d.cats[0]) {
+    curCat.value = d.cats[0].id;
+    if (lab) lab.innerText = d.cats[0].label;
+  }
+};
+
+window.tambahKategori = async function(jenis) {
+  let id = document.getElementById(jenis + 'CatIdBaru').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  let label = document.getElementById(jenis + 'CatLabelBaru').value.trim();
+  if (!id || !label) return showToast('Isi id + label kategori dulu', true);
+  let d = getData(jenis);
+  if (d.cats.find(c => c.id === id)) return showToast('ID udah ada', true);
+  d.cats.push({ id, label });
+  document.getElementById(jenis + 'CatIdBaru').value = '';
+  document.getElementById(jenis + 'CatLabelBaru').value = '';
+  window.renderCats(jenis);
+  await autoSave('Kategori ' + label + ' kesimpen - semua halaman');
+};
+
+window.editKategori = function(jenis, i) {
+  let d = getData(jenis);
+  bukaModalConfirm('Edit label kategori "' + d.cats[i].label + '" jadi apa?', async (baru) => {
+    if (!baru || !baru.trim()) return;
+    d.cats[i].label = baru.trim();
+    window.renderCats(jenis);
+    await autoSave('Kategori diupdate - semua halaman');
+  }, d.cats[i].label, 'Label baru');
+};
+
+window.hapusKategori = function(jenis, i) {
+  let d = getData(jenis);
+  bukaModalConfirm('Hapus kategori ' + d.cats[i].label + ' + semua isi nya?', async () => {
+    let id = d.cats[i].id;
+    d.cats.splice(i, 1);
+    d.items = d.items.filter(it => (it.cat || it.kategori) !== id);
+    window.renderCats(jenis);
+    window.renderItems(jenis);
+    await autoSave('Kategori dihapus - semua halaman');
+  });
+};
+
+window.renderItems = function(jenis) {
+  let d = getData(jenis);
+  if (!d.items) d.items = [];
+  let q = (document.getElementById(jenis + 'Search')?.value || '').toLowerCase().trim();
+  let fil = (document.getElementById(jenis + 'FilterCat')?.value || 'semua').toLowerCase().trim();
+  let wrap = document.getElementById(jenis + 'Items') || document.getElementById(jenis + 'List');
+  if (!wrap) return;
+  let html = '<p style="font-size:11px;color:#888;text-align:center;margin:6px 0 10px">DI BAWAH INI SEMUA MENU YANG UDAH ADA - TOTAL ' + d.items.length + ' ITEM - KE SEMUA HALAMAN</p>';
+  let all = (d.items || []).map((it, oi) => ({ it, oi }));
+  if (q) all = all.filter(x => ((x.it.judul || '') + ' ' + (x.it.isi || '') + ' ' + (x.it.q || '')).toLowerCase().includes(q));
+  if (fil !== 'semua' && fil !== '') {
+    all = all.filter(x => {
+      let c = (x.it.cat || x.it.kategori || '').toString().toLowerCase().trim();
+      return c === fil;
+    });
+  }
+  if (all.length === 0) {
+    wrap.innerHTML = html + '<p style="text-align:center;color:#888;font-size:13px;padding:12px">Belum ada item di filter ini - ganti filter ke Semua. Total di data: ' + d.items.length + '</p>';
+    let alt = document.getElementById(jenis + 'List');
+    if (alt && alt !== wrap) alt.innerHTML = wrap.innerHTML;
+    return;
+  }
+  let cats = d.cats || [];
+  let grouped = {};
+  let tanpa = [];
+  all.forEach(x => {
+    let cid = (x.it.cat || x.it.kategori || '').toString().trim();
+    let c = cats.find(cc => cc.id === cid);
+    if (c) {
+      if (!grouped[c.id]) grouped[c.id] = { label: c.label, list: [] };
+      grouped[c.id].list.push(x);
+    } else {
+      tanpa.push(x);
+    }
+  });
+  Object.keys(grouped).forEach(cid => {
+    let g = grouped[cid];
+    html += `<div style="margin-top:14px"><div onclick="var nx=this.nextElementSibling;nx.style.display=nx.style.display==='none'?'block':'none'" style="cursor:pointer;font-family:Fredoka;font-size:13px;padding:4px 2px">▸ ${g.label} (${g.list.length} item)</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:10px">`;
+    g.list.forEach(x => { html += cardItem(jenis, x.it, x.oi); });
+    html += `</div></div>`;
+  });
+  if (tanpa.length) {
+    html += `<div style="margin-top:14px"><div style="font-family:Fredoka;font-size:13px">▸ Tanpa Kategori (${tanpa.length} item)</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:10px">`;
+    tanpa.forEach(x => { html += cardItem(jenis, x.it, x.oi); });
+    html += `</div></div>`;
+  }
+  wrap.innerHTML = html;
+  let alt2 = document.getElementById(jenis + 'List');
+  if (alt2 && alt2 !== wrap) alt2.innerHTML = html;
+};
+
+function cardItem(jenis, it, idx) {
+  let icon = iconDariTeks(it.icon || it.iconRaw || 'help');
+  let badge = it.badge ? `<span style="background:#fff;color:#000;font-family:Fredoka;font-size:10px;padding:3px 8px;border-radius:999px;font-weight:700">${it.badge}</span>` : '';
+  let img = it.img || it.gambar || '';
+  let kontak = it.kontak ? `<div style="font-size:11px;color:#4ade80;margin-top:6px">${it.kontak}</div>` : '';
+  let linkBtn = it.link ? `<a href="${it.link}" target="_blank" style="display:inline-block;margin-top:8px;background:#fff;color:#000;font-family:Fredoka;font-size:11px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700">${it.linkTeks || 'Buka Link'}</a>` : '';
+  return `<div class="glass-card" style="border-radius:16px;padding:14px;display:flex;gap:12px"><div style="width:42px;height:42px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:22px">${icon}</span></div><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap"><b style="font-family:Fredoka;font-size:15px">${it.judul || it.q || ''}</b>${badge}</div><div style="font-size:11px;color:#888;margin-top:4px">Kategori: ${(getData(jenis).cats || []).find(c => c.id === (it.cat || it.kategori))?.label || it.cat || '-'} • Posisi: ${it.pos || 'tengah'} • Tampilan: ${it.layout || 'accordion'} • Ukuran: ${it.ukuran || 'sedang'}</div><p style="font-size:13px;color:#ddd;margin-top:8px;line-height:1.5">${it.isi || it.a || ''}</p>${kontak}${linkBtn}${img ? `<img src="${img}" style="width:100%;max-height:220px;object-fit:contain!important;object-position:center;background:rgba(0,0,0,.4);border-radius:10px;margin-top:10px;display:block">` : ''}</div><div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><button type="button" onclick="event.stopPropagation();window.editItem('${jenis}',${idx})" class="mini-btn" style="justify-content:center">EDIT</button><button type="button" onclick="event.stopPropagation();window.pindahItem('${jenis}',${idx},-1)" class="mini-btn" style="justify-content:center">ATAS</button><button type="button" onclick="event.stopPropagation();window.pindahItem('${jenis}',${idx},1)" class="mini-btn" style="justify-content:center">BAWAH</button><button type="button" onclick="event.stopPropagation();window.hapusItem('${jenis}',${idx})" class="mini-btn danger" style="justify-content:center">HAPUS</button></div></div>`;
+}
+
+window.pindahItem = async function(jenis, idx, arah) {
+  let d = getData(jenis);
+  let baru = idx + arah;
+  if (baru < 0 || baru >= d.items.length) return showToast('Udah paling atas / bawah', true);
+  let tmp = d.items[idx];
+  d.items[idx] = d.items[baru];
+  d.items[baru] = tmp;
+  window.renderItems(jenis);
+  await autoSave('Item dipindah - semua halaman');
+};
+
+window.editItem = function(jenis, idx) {
+  let d = getData(jenis);
+  let it = d.items[idx];
+  if (!it) return showToast('Item gak ketemu', true);
+  editId[jenis] = idx;
+  document.getElementById(jenis + 'ItemCat').value = it.cat || it.kategori || '';
+  let lab = document.getElementById(jenis + 'ItemCatLabel');
+  if (lab) {
+    let c = (d.cats || []).find(x => x.id === (it.cat || it.kategori));
+    if (c) lab.innerText = c.label;
+  }
+  setVal(jenis + 'ItemJudul', it.judul || it.q || '');
+  setVal(jenis + 'ItemIsi', it.isi || it.a || '');
+  setVal(jenis + 'ItemQ', it.q || it.judul || '');
+  setVal(jenis + 'ItemA', it.a || it.isi || '');
+  setVal(jenis + 'ItemIcon', it.icon || it.iconRaw || '');
+  setVal(jenis + 'ItemKontak', it.kontak || '');
+  setVal(jenis + 'ItemLink', it.link || '');
+  setVal(jenis + 'ItemLinkTeks', it.linkTeks || '');
+  if (document.getElementById(jenis + 'ItemTanggal')) setVal(jenis + 'ItemTanggal', it.tanggal || '');
+  if (document.getElementById(jenis + 'ItemBadge')) {
+    document.getElementById(jenis + 'ItemBadge').value = it.badge || 'NEW';
+    let bl = document.getElementById(jenis + 'ItemBadgeLabel');
+    if (bl) bl.innerText = it.badge || 'NEW';
+  }
+  let posEl = document.getElementById(jenis + 'ItemPos');
+  if (posEl) {
+    posEl.value = it.pos || 'tengah';
+    let pl = document.getElementById(jenis + 'ItemPosLabel');
+    if (pl) pl.innerText = (it.pos || 'tengah');
+  }
+  let layEl = document.getElementById(jenis + 'ItemLayout');
+  if (layEl) {
+    layEl.value = it.layout || 'card';
+    let ll = document.getElementById(jenis + 'ItemLayoutLabel');
+    if (ll) ll.innerText = it.layout || 'card';
+  }
+  let ukEl = document.getElementById(jenis + 'ItemUkuran');
+  if (ukEl) {
+    ukEl.value = it.ukuran || 'sedang';
+    let ul = document.getElementById(jenis + 'ItemUkuranLabel');
+    if (ul) ul.innerText = it.ukuran || 'sedang';
+  }
+  imgTemp[jenis] = it.img || it.gambar || '';
+  if (imgTemp[jenis]) {
+    let w = document.getElementById(jenis + 'ImgWrap');
+    if (w) w.style.display = 'block';
+    let p = document.getElementById(jenis + 'PreviewImg');
+    if (p) {
+      p.src = imgTemp[jenis];
+      p.style.objectFit = 'contain';
+      p.style.objectPosition = 'center';
+    }
+  }
+  let fj = document.getElementById(jenis + 'FormJudul');
+  if (fj) fj.innerText = 'Edit Item - ' + it.judul;
+  renderIconPicker(jenis);
+  document.getElementById('sect-' + jenis).scrollIntoView({ behavior: 'smooth' });
+  showToast('Mode edit - ubah lalu Simpan Item');
+};
+
+window.batalEditItem = function(jenis) {
+  editId[jenis] = null;
+  imgTemp[jenis] = '';
+  ['ItemJudul', 'ItemIsi', 'ItemQ', 'ItemA', 'ItemIcon', 'ItemTanggal', 'ItemKontak', 'ItemLink', 'ItemLinkTeks'].forEach(k => {
+    let el = document.getElementById(jenis + k);
+    if (el) el.value = '';
+  });
+  let w = document.getElementById(jenis + 'ImgWrap');
+  if (w) w.style.display = 'none';
+  let fj = document.getElementById(jenis + 'FormJudul');
+  if (fj) fj.innerText = 'Tambah Item ' + (jenis === 'faq' ? 'FAQ' : jenis === 'about' ? 'About' : 'Update');
+  renderIconPicker(jenis);
+};
+
+window.hapusItem = function(jenis, idx) {
+  let d = getData(jenis);
+  if (!d.items[idx]) return;
+  bukaModalConfirm('Hapus "' + d.items[idx].judul + '"?', async () => {
+    d.items.splice(idx, 1);
+    if (editId[jenis] === idx) window.batalEditItem(jenis);
+    window.renderItems(jenis);
+    await autoSave('Item dihapus - semua halaman');
+  });
+};
+
+window.simpanItem = async function(jenis) {
+  let judul = getVal(jenis + 'ItemJudul');
+  let isi = getVal(jenis + 'ItemIsi');
+  if (!judul) return showToast('Judul wajib diisi', true);
+  let catVal = document.getElementById(jenis + 'ItemCat')?.value || '';
+  let item = {
+    judul: judul,
+    isi: isi,
+    q: getVal(jenis + 'ItemQ') || judul,
+    a: getVal(jenis + 'ItemA') || isi,
+    icon: iconDariTeks(getVal(jenis + 'ItemIcon') || 'help'),
+    iconRaw: getVal(jenis + 'ItemIcon') || 'help',
+    cat: catVal,
+    kategori: catVal,
+    kontak: getVal(jenis + 'ItemKontak') || '',
+    link: getVal(jenis + 'ItemLink') || '',
+    linkTeks: getVal(jenis + 'ItemLinkTeks') || '',
+    pos: document.getElementById(jenis + 'ItemPos')?.value || 'tengah',
+    layout: document.getElementById(jenis + 'ItemLayout')?.value || 'card',
+    ukuran: document.getElementById(jenis + 'ItemUkuran')?.value || 'sedang',
+    img: imgTemp[jenis] || document.getElementById(jenis + 'ItemImgUrl')?.value || '',
+    gambar: imgTemp[jenis] || document.getElementById(jenis + 'ItemImgUrl')?.value || '',
+    tanggal: document.getElementById(jenis + 'ItemTanggal')?.value || '',
+    badge: document.getElementById(jenis + 'ItemBadge')?.value || ''
+  };
+  let d = getData(jenis);
+  if (editId[jenis] !== null) {
+    d.items[editId[jenis]] = item;
+  } else {
+    d.items.push(item);
+  }
+  window.batalEditItem(jenis);
+  window.renderItems(jenis);
+  await autoSave('Item kesimpen - langsung ke SEMUA halaman store');
+};
+
+function setupImg(jenis) {
+  let fileEl = document.getElementById(jenis + 'ItemImgFile');
+  if (!fileEl) return;
+  fileEl.addEventListener('change', e => {
+    let f = e.target.files[0];
+    if (!f) return;
+    let r = new FileReader();
+    r.onload = ev => {
+      imgTemp[jenis] = ev.target.result;
+      let p = document.getElementById(jenis + 'PreviewImg');
+      p.src = imgTemp[jenis];
+      p.style.objectFit = 'contain';
+      p.style.objectPosition = 'center';
+      p.style.width = '100%';
+      p.style.height = 'auto';
+      p.style.maxHeight = '320px';
+      let w = document.getElementById(jenis + 'ImgWrap');
+      if (w) w.style.display = 'block';
+      document.getElementById(jenis + 'LabelImg').innerText = f.name;
+      showToast('Gambar masuk - PAS, gak kepotong');
+    };
+    r.readAsDataURL(f);
+  });
+  window.addEventListener('hapusGambarEvent', e => {
+    if (e.detail.jenis === jenis) imgTemp[jenis] = '';
+  });
+}
+
+setupImg('faq');
+setupImg('about');
+setupImg('update');
+
+try {
+  if (window._fbOk && window._db) {
+    window._onSnapshot(window._doc(window._db, "settings", "general"), snap => {
+      if (!snap.exists()) return;
+      let g = snap.data();
+      try { localStorage.setItem('sadepGeneral', JSON.stringify(g)); } catch (e) {}
+      isiGeneral(g, false);
+    });
+    window._onSnapshot(window._doc(window._db, "settings", "banner"), snap => {
+      if (!snap.exists()) return;
+      let b = snap.data();
+      if (b && b.judul) {
+        currentBanner = b;
+        isiBannerForm(b);
+      }
+    });
+  }
+} catch (e) {}
+
+window.refreshGeneral = async function() {
+  try {
+    let s = await window._getDoc(window._doc(window._db, "settings", "general"));
+    if (s.exists()) {
+      isiGeneral(s.data(), true);
+      showToast('Success General diperbarui - semua halaman');
+    }
+    await loadBanner();
+  } catch (e) {
+    showToast('Gagal refresh', true);
+  }
+};
+
+window.bukaStore = function() {
+    window.location.href = '../store/index.html';
+};
+
+document.getElementById('fLogoFile').addEventListener('change', e => {
+  let f = e.target.files[0];
+  if (!f) return;
+  let r = new FileReader();
+  r.onload = ev => {
+    logoBaru = ev.target.result;
+    document.getElementById('previewLogo').src = logoBaru;
+    document.getElementById('previewLogo').style.objectFit = 'contain';
+    document.getElementById('previewLogo').style.objectPosition = 'center';
+    document.getElementById('labelLogo').innerText = f.name;
+  };
+  r.readAsDataURL(f);
+});
+
+window.pakaiLogoBawaan = function() {
+  logoBaru = 'assets/logosadep.jpeg';
+  document.getElementById('previewLogo').src = logoBaru;
+  document.getElementById('fLogoUrl').value = '';
+  showToast('Logo bawaan dipake');
+};
+
+window.resetGeneralDo = async function() {
+  dataFAQ = {
+    judul: 'Bantuan',
+    sub: 'Yang sering ditanyain soal SadepXS, cari aja di sini',
+    cats: [{ id: 'beli', label: 'Cara Beli' }, { id: 'legal', label: 'Legal & Kualitas' }, { id: 'kirim', label: 'Pengiriman' }, { id: 'app', label: 'App & Logo' }],
+    items: defaultFAQItems()
+  };
+  dataAbout = {
+    judul: 'Tentang Sadep XS',
+    sub: 'Remixer x Editor',
+    tagline: 'The #1 digital marketplace remixer x editor in Indonesia',
+    isi1: 'Sadep Xrisya nyediain lagu remix legal, preset, FLM, logo kawaii, dan app premium dengan kualitas high-resolution, ad-free, dan legal 100%.',
+    isi2: 'Semua produk dibuat langsung oleh Sadep Xrisya, bukan re-upload.',
+    stat1: '100+ Lagu',
+    stat2: '100% Legal',
+    stat3: 'Instant Delivery',
+    stat4: 'Trusted',
+    cats: [{ id: 'tentang', label: 'Tentang' }, { id: 'cara', label: 'Cara Order' }, { id: 'kontak', label: 'Kontak' }, { id: 'kebijakan', label: 'Kebijakan' }],
+    items: defaultAboutItems()
+  };
+  dataUpdate = {
+    judul: 'Update Terbaru',
+    sub: 'Apa yang baru dari SadepXS hari ini?',
+    cats: [{ id: 'update', label: 'Update' }, { id: 'promo', label: 'Promo' }, { id: 'event', label: 'Event' }, { id: 'info', label: 'Info' }],
+    items: defaultUpdateItems()
+  };
+  ['faq', 'about', 'update'].forEach(j => {
+    window.renderCats(j);
+    window.renderItems(j);
+  });
+  await autoSave('Reset selesai - balik ke bawaan, semua halaman');
+};
+
+window.resetGeneral = function() {
+  bukaModalConfirm('Reset FAQ + About + Update + Banner ke bawaan?', () => window.resetGeneralDo());
+};
+
+['faq', 'about', 'update'].forEach(j => {
+  window.renderCats(j);
+  window.renderItems(j);
+  renderIconPicker(j);
+});
+
+renderBannerIconPicker();
+updateBannerPreview();
+loadBanner();
+
+document.querySelectorAll('button').forEach(b => {
+  if ((b.innerText || '').toUpperCase().includes('SIMPAN BANNER')) {
+    b.type = 'button';
+    b.onclick = function() { window.simpanBanner(); };
+  }
+});
+</script>
+</body>
+</html>
