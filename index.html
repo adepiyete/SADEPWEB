@@ -15,18 +15,29 @@
 .logo-ring{border:2px solid rgba(255,255,255,0.35);box-shadow:0 0 0 4px rgba(255,255,255,0.06)}
 .material-icons{font-family:'Material Icons'!important}
 .bottomnav{position:fixed;bottom:0;left:0;width:100%;z-index:1000;display:flex;justify-content:space-around;padding:10px 0 10px;height:64px;background:rgba(5,5,5,0.85)!important;backdrop-filter:blur(22px) saturate(180%)!important;border-top:1px solid rgba(255,255,255,0.12)!important}
-.bottomnav a{flex:1;text-align:center;text-decoration:none;font-size:11px;color:#777;font-family:'Fredoka';display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:color .2s}
-.bottomnav a.active{color:#fff;font-weight:700}
-.bottomnav a.active .pill{width:22px;height:3px;background:#fff;border-radius:99px;margin-top:3px}
-.bottomnav a .material-icons{font-size:22px}
-.menu-grid a{transition:all .2s}
-.menu-grid a:active{transform:scale(0.96)}
+.bottomnav a,.bottomnav button{flex:1;text-align:center;text-decoration:none;font-size:11px;color:#777;font-family:'Fredoka';display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:color .2s;background:none;border:none;cursor:pointer}
+.bottomnav a.active,.bottomnav button.active{color:#fff;font-weight:700}
+.bottomnav a.active .pill,.bottomnav button.active .pill{width:22px;height:3px;background:#fff;border-radius:99px;margin-top:3px}
+.bottomnav a .material-icons,.bottomnav button .material-icons{font-size:22px}
+.menu-grid a{transition:all .2s}.menu-grid a:active{transform:scale(0.96)}
 .pulse-dot{animation:pulseDot 1.5s infinite}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
 .shine{position:relative;overflow:hidden}
 .shine:after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
 @keyframes shine{0%{left:-80%}60%,100%{left:130%}}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:rgba(20,20,35,.95);border:1px solid rgba(255,255,255,.3);padding:11px 18px;border-radius:20px;font-size:12px;font-family:Quicksand;opacity:0;transition:.3s;z-index:2000;max-width:90%;text-align:center}
+#toast.muncul{opacity:1;transform:translateX(-50%) translateY(0)}
+#ariPanel{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:1500;display:none;align-items:flex-end;justify-content:center}
+#ariPanel.muncul{display:flex}
+#ariBox{width:100%;max-width:600px;background:#121212;border-radius:24px 24px 0 0;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.ariMsg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.4}
+#ariMini{width:72px;height:72px;border-radius:50%;position:relative;margin:0 auto;background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 32%,rgba(0,0,0,.48));border:1px solid rgba(255,255,255,.38);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#ariMini .mata{position:absolute;top:22px;width:14px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#ariMini .mata::after{content:'';position:absolute;left:3px;top:4px;width:8px;height:9px;background:#000;border-radius:50%}
+#ariMini .mata.kiri{left:16px}#ariMini .mata.kanan{right:16px}
+#ariMini .mulut{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:10px;height:4px;background:#000;border-radius:0 0 20px 20px}
 </style>
+<script>if(!localStorage.getItem('sadep_login')){location.href='login.html'}</script>
 </head>
 <body style="font-family:'Quicksand';background:#050505;color:#e5e5e5;margin:0;font-weight:600">
 <div class="bg-orb" style="width:320px;height:320px;background:#3b3b3b;top:-90px;left:-90px;opacity:0.85"></div>
@@ -36,28 +47,16 @@
 <nav class="glass-nav" style="position:sticky;top:0;z-index:999;padding:12px 16px">
 <div style="display:flex;align-items:center;gap:10px">
 <img src="assets/logosadep.jpeg" class="logo-ring" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
-<div style="flex:1;line-height:1">
-<h1 style="font-family:'Fredoka';font-size:21px;font-weight:700;margin:0;color:#fff">Sadep<span style="color:#aaa"> ADMIN</span></h1>
-<p style="font-size:9px;color:#888;margin:3px 0 0;letter-spacing:2px">CONTROL CENTER • SADEP XRISYA</p>
-</div>
+<div style="flex:1;line-height:1"><h1 style="font-family:'Fredoka';font-size:21px;font-weight:700;margin:0;color:#fff">Sadep<span style="color:#aaa"> ADMIN</span></h1><p style="font-size:9px;color:#888;margin:3px 0 0;letter-spacing:2px">CONTROL CENTER • SADEP XRISYA</p></div>
+<button onclick="scrollKePerangkat()" style="position:relative;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="material-icons" style="font-size:20px">notifications</span><span id="bellBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;align-items:center;justify-content:center;padding:0 4px">0</span></button>
+<button onclick="mintaIzinNotif()" style="background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" title="Nyalain Notif HP"><span class="material-icons" style="font-size:20px">notifications_active</span></button>
 <span style="background:#22c55e;color:#000;font-weight:800;padding:6px 10px;border-radius:999px;font-size:11px;font-family:Fredoka;display:flex;align-items:center;gap:6px"><span class="pulse-dot" style="width:7px;height:7px;background:#000;border-radius:50%;display:block"></span>LIVE</span>
 <a href="store/index.html" style="color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);padding:9px 12px;border-radius:999px;font-family:Fredoka;font-size:12px;text-decoration:none;display:flex;align-items:center;gap:5px"><span class="material-icons" style="font-size:16px">storefront</span>STORE</a>
 </div>
+<div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span id="infoRole" style="font-size:11px;background:rgba(255,255,255,.08);padding:5px 10px;border-radius:999px">Login sebagai: UTAMA</span><button onclick="logoutAdmin()" style="font-size:11px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#f87171;padding:5px 10px;border-radius:999px;font-family:Fredoka;cursor:pointer">LOGOUT</button><span style="font-size:11px;color:#888;margin-left:auto">Notif HP: <b id="statusNotif" style="color:#facc15">Belum Nyala</b></span></div>
 </nav>
 <div style="flex:1;padding:16px;padding-bottom:85px;max-width:600px;margin:0 auto;width:100%">
-<div class="glass-card shine" style="border-radius:22px;padding:18px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden">
-<div style="flex:1">
-<div style="font-size:10px;letter-spacing:1.5px;color:#aaa;font-weight:800">SELAMAT DATANG, BOS</div>
-<b style="font-family:'Fredoka';font-size:22px;color:#fff;line-height:1.1;display:block;margin-top:5px">Halo, Sadep</b>
-<div style="font-size:12px;opacity:.65;font-weight:600;margin-top:4px">Toko lu lagi jalan, cek ringkasannya</div>
-<div id="jamAdmin" style="font-size:11px;color:#4ade80;font-family:Fredoka;margin-top:8px;display:flex;align-items:center;gap:5px"><span class="material-icons" style="font-size:13px">schedule</span> -</div>
-<button onclick="ariNgomong('Halo bos, ini Ari. Toko lagi aman, semua pesanan udah gua pantau.')" style="margin-top:10px;background:#fff;color:#000;border:none;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><span class="material-icons" style="font-size:16px">volume_up</span> SURUH ARI NGOMONG</button>
-</div>
-<div style="position:relative;flex-shrink:0;margin-left:10px">
-<img src="assets/logosadep.jpeg" class="logo-ring" style="width:62px;height:62px;border-radius:50%;object-fit:cover">
-<span style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;background:#22c55e;border:2px solid #050505;border-radius:50%"></span>
-</div>
-</div>
+<div class="glass-card shine" style="border-radius:22px;padding:18px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden"><div style="flex:1"><div style="font-size:10px;letter-spacing:1.5px;color:#aaa;font-weight:800">SELAMAT DATANG, BOS</div><b style="font-family:'Fredoka';font-size:22px;color:#fff;line-height:1.1;display:block;margin-top:5px">Halo, Sadep</b><div style="font-size:12px;opacity:.65;font-weight:600;margin-top:4px">Toko lu lagi jalan, cek ringkasannya</div><div id="jamAdmin" style="font-size:11px;color:#4ade80;font-family:Fredoka;margin-top:8px;display:flex;align-items:center;gap:5px"><span class="material-icons" style="font-size:13px">schedule</span> -</div><button onclick="ariNgomong('Halo bos, ini Ari. Toko lagi aman, semua pesanan udah gua pantau.')" style="margin-top:10px;background:#fff;color:#000;border:none;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><span class="material-icons" style="font-size:16px">volume_up</span> SURUH ARI NGOMONG</button></div><div style="position:relative;flex-shrink:0;margin-left:10px"><img src="assets/logosadep.jpeg" class="logo-ring" style="width:62px;height:62px;border-radius:50%;object-fit:cover"><span style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;background:#22c55e;border:2px solid #050505;border-radius:50%"></span></div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
 <div class="glass-card" style="border-radius:18px;padding:15px 10px;text-align:center;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#fff,#888)"></div><span class="material-icons" style="font-size:18px;color:#4ade80">account_balance_wallet</span><div style="font-size:9px;opacity:.6;font-weight:800;letter-spacing:1px;margin-top:4px">OMSET</div><b id="omsetVal" style="font-family:'Fredoka';font-size:14px;color:#fff;display:block;margin-top:2px">Rp 0</b><div style="font-size:9px;color:#4ade80;margin-top:3px;background:rgba(74,222,128,.12);padding:3px 6px;border-radius:99px;display:inline-block">ACC semua</div></div>
 <div class="glass-card" style="border-radius:18px;padding:15px 10px;text-align:center;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#fff,#888)"></div><span class="material-icons" style="font-size:18px;color:#fff">receipt_long</span><div style="font-size:9px;opacity:.6;font-weight:800;letter-spacing:1px;margin-top:4px">PESANAN</div><b id="pesananVal" style="font-family:'Fredoka';font-size:18px;color:#fff;display:block;margin-top:2px">0</b><div style="font-size:9px;color:#888;margin-top:3px">Total order</div></div>
@@ -67,36 +66,24 @@
 <div class="glass-card" style="border-radius:18px;padding:14px;display:flex;align-items:center;gap:11px"><span class="material-icons" style="background:#fff;color:#000;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">inventory_2</span><div><b id="produkVal" style="font-family:Fredoka;color:#fff;font-size:17px;line-height:1">0</b><div style="font-size:11px;color:#888;margin-top:2px">Produk / Lagu</div></div><span class="material-icons" style="margin-left:auto;color:#444;font-size:18px">chevron_right</span></div>
 <div class="glass-card" style="border-radius:18px;padding:14px;display:flex;align-items:center;gap:11px"><span class="material-icons" style="background:#facc15;color:#000;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">star</span><div><b id="testiVal" style="font-family:Fredoka;color:#fff;font-size:17px;line-height:1">0</b><div style="font-size:11px;color:#888;margin-top:2px">Testi Pending</div></div><span class="material-icons" style="margin-left:auto;color:#444;font-size:18px">chevron_right</span></div>
 </div>
-<div id="alertAntrian" onclick="location.href='pesanan.html'" style="display:none;margin-top:12px;background:linear-gradient(135deg,#facc15,#fde047);color:#000;border-radius:18px;padding:14px;cursor:pointer;box-shadow:0 8px 25px rgba(250,204,21,.35)">
-<div style="display:flex;align-items:center;gap:11px"><span class="material-icons" style="background:#000;color:#facc15;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">notifications_active</span><div style="flex:1"><b style="font-family:Fredoka;font-size:14px">Ada <span id="alertCount">0</span> pesanan perlu ACC!</b><div style="font-size:12px;opacity:.7;margin-top:1px">Klik buat ACC, biar langsung ijo di checkout pembeli</div></div><span class="material-icons">chevron_right</span></div>
-</div>
-<div class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<b style="font-family:'Fredoka';font-size:16px;color:#fff;display:flex;align-items:center;gap:7px"><span class="material-icons" style="background:#fff;color:#000;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px">grid_view</span> Menu Utama</b>
-<span style="font-size:10px;color:#888;background:rgba(255,255,255,.06);padding:4px 8px;border-radius:99px">YANG SERING DIPAKE</span>
-</div>
-<div class="menu-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px">
+<div id="alertAntrian" onclick="location.href='pesanan.html'" style="display:none;margin-top:12px;background:linear-gradient(135deg,#facc15,#fde047);color:#000;border-radius:18px;padding:14px;cursor:pointer;box-shadow:0 8px 25px rgba(250,204,21,.35)"><div style="display:flex;align-items:center;gap:11px"><span class="material-icons" style="background:#000;color:#facc15;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">notifications_active</span><div style="flex:1"><b style="font-family:Fredoka;font-size:14px">Ada <span id="alertCount">0</span> pesanan perlu ACC!</b><div style="font-size:12px;opacity:.7;margin-top:1px">Klik buat ACC, biar langsung ijo di checkout pembeli</div></div><span class="material-icons">chevron_right</span></div></div>
+<div id="boxPerangkat" class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px;border-color:rgba(239,68,68,.35)!important;display:none"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Fredoka';font-size:15px;color:#fff;display:flex;align-items:center;gap:7px"><span class="material-icons" style="background:#ef4444;color:#fff;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px">phonelink_lock</span> PERSETUJUAN PERANGKAT <span id="badgePerangkat" style="font-size:11px;background:#ef4444;color:#fff;padding:3px 8px;border-radius:999px">0</span></b></div><div style="font-size:12px;color:#aaa;margin-top:6px">Ada HP yang minta masuk Admin. Setujui kalo lu kenal, Tolak kalo gak kenal!</div><div id="listPerangkat" style="margin-top:12px"></div></div>
+<div id="boxLoginGagal" class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px;border-color:rgba(239,68,68,.5)!important;display:none"><b style="font-family:'Fredoka';font-size:15px;color:#f87171;display:flex;align-items:center;gap:7px"><span class="material-icons">warning</span> ADA YANG NYOBA BOBOL! <span id="badgeGagal" style="font-size:11px;background:#ef4444;color:#fff;padding:3px 8px;border-radius:999px">0</span></b><div id="listGagal" style="margin-top:10px;font-size:12px;color:#ddd"></div></div>
+<div class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Fredoka';font-size:16px;color:#fff;display:flex;align-items:center;gap:7px"><span class="material-icons" style="background:#fff;color:#000;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px">grid_view</span> Menu Utama</b><span style="font-size:10px;color:#888;background:rgba(255,255,255,.06);padding:4px 8px;border-radius:99px">YANG SERING DIPAKE</span></div><div class="menu-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px">
 <a href="pesanan.html" style="background:#fff;color:#000;text-decoration:none;padding:16px 10px;border-radius:16px;font-weight:800;text-align:center;font-size:13px;font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;box-shadow:0 8px 20px rgba(255,255,255,.15)"><span class="material-icons" style="font-size:26px">receipt_long</span>PESANAN<span id="badgePesanan" style="font-size:10px;background:#ef4444;color:#fff;padding:3px 9px;border-radius:999px;display:none;position:absolute;top:-6px;right:-4px">0 BARU</span><span style="font-size:10px;opacity:.55;font-weight:600">ACC Order • Cek Pembeli</span></a>
 <a href="produk.html" style="background:rgba(255,255,255,.06);color:#fff;text-decoration:none;padding:16px 10px;border-radius:16px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.12);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:7px"><span class="material-icons" style="font-size:26px">inventory_2</span>PRODUK & LAGU<span style="font-size:10px;color:#888;font-weight:600">Upload • Edit Harga</span></a>
-<a href="general.html" style="background:rgba(255,255,255,.06);color:#fff;text-decoration:none;padding:16px 10px;border-radius:16px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.12);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:7px"><span class="material-icons" style="font-size:26px">tune</span>GENERAL & HOME<span style="font-size:10px;color:#888;font-weight:600">Logo • Judul • WA</span></a>
+<a href="general.html" style="background:rgba(255,255,255,.06);color:#fff;text-decoration:none;padding:16px 10px;border-radius:16px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.12);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:7px"><span class="material-icons" style="font-size:26px">tune</span>GENERAL & HOME<span style="font-size:10px;color:#888;font-weight:600">Logo • Judul • WA • Tampilan</span></a>
 <a href="tampilan.html" style="background:rgba(255,255,255,.06);color:#fff;text-decoration:none;padding:16px 10px;border-radius:16px;font-weight:800;text-align:center;font-size:13px;border:1px solid rgba(255,255,255,.12);font-family:Fredoka;display:flex;flex-direction:column;align-items:center;gap:7px"><span class="material-icons" style="font-size:26px">palette</span>TAMPILAN<span style="font-size:10px;color:#888;font-weight:600">Warna • Layout</span></a>
-</div>
-</div>
-<div class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px">
-<b style="font-family:'Fredoka';font-size:16px;color:#fff;display:flex;align-items:center;gap:7px"><span class="material-icons" style="background:#facc15;color:#000;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px">bolt</span> Menu Toko</b>
-<div class="menu-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:13px">
+</div></div>
+<div class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px"><b style="font-family:'Fredoka';font-size:16px;color:#fff;display:flex;align-items:center;gap:7px"><span class="material-icons" style="background:#facc15;color:#000;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px">bolt</span> Menu Toko</b><div class="menu-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:13px">
 <a href="banner.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 6px;border-radius:15px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.10);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:22px;margin-bottom:5px;color:#facc15">local_offer</span>BANNER<br><span style="font-size:10px;color:#888;font-weight:400">Flash Sale</span></a>
 <a href="testimoni.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 6px;border-radius:15px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.10);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:22px;margin-bottom:5px;color:#facc15">star</span>TESTIMONI<br><span style="font-size:10px;color:#888;font-weight:400">ACC Ulasan</span></a>
 <a href="qris.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 6px;border-radius:15px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.10);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:22px;margin-bottom:5px;color:#4ade80">qr_code</span>QRIS<br><span style="font-size:10px;color:#888;font-weight:400">Pembayaran</span></a>
 <a href="faq.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 6px;border-radius:15px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.10);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:22px;margin-bottom:5px">help</span>FAQ<br><span style="font-size:10px;color:#888;font-weight:400">Bantuan</span></a>
 <a href="about.html" style="background:rgba(255,255,255,.05);color:#fff;text-decoration:none;padding:14px 6px;border-radius:15px;font-weight:700;text-align:center;font-size:12px;border:1px solid rgba(255,255,255,.10);font-family:Fredoka"><span class="material-icons" style="display:block;font-size:22px;margin-bottom:5px">info</span>ABOUT<br><span style="font-size:10px;color:#888;font-weight:400">Tentang</span></a>
 <a href="store/index.html" style="background:#fff;color:#000;text-decoration:none;padding:14px 6px;border-radius:15px;font-weight:700;text-align:center;font-size:12px;font-family:Fredoka"><span class="material-icons" style="display:block;font-size:22px;margin-bottom:5px">storefront</span>LIAT STORE<br><span style="font-size:10px;opacity:.6;font-weight:400">Preview</span></a>
-</div>
-</div>
-<div class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Fredoka';color:#fff;font-size:15px;display:flex;align-items:center;gap:6px"><span class="material-icons" style="font-size:19px">history</span> Pesanan Terbaru</b><a href="pesanan.html" style="color:#fff;font-size:12px;font-family:Fredoka;text-decoration:none;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px">LIAT SEMUA</a></div>
-<div id="recentOrders" style="margin-top:10px;font-size:13px;color:#aaa">Loading...</div>
-</div>
+</div></div>
+<div class="glass-card" style="border-radius:22px;padding:16px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Fredoka';color:#fff;font-size:15px;display:flex;align-items:center;gap:6px"><span class="material-icons" style="font-size:19px">history</span> Pesanan Terbaru</b><a href="pesanan.html" style="color:#fff;font-size:12px;font-family:Fredoka;text-decoration:none;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px">LIAT SEMUA</a></div><div id="recentOrders" style="margin-top:10px;font-size:13px;color:#aaa">Loading...</div></div>
 <p style="text-align:center;font-size:11px;color:#555;margin-top:16px">Sadep Xrisya • Admin v2 • © 2026</p>
 </div>
 </div>
@@ -104,37 +91,118 @@
 <a href="index.html" class="active"><span class="material-icons">home</span>Home<div class="pill"></div></a>
 <a href="pesanan.html"><span class="material-icons">receipt_long</span>Pesanan<div class="pill"></div></a>
 <a href="produk.html"><span class="material-icons">inventory_2</span>Produk<div class="pill"></div></a>
-<a href="tampilan.html"><span class="material-icons">palette</span>Tampilan<div class="pill"></div></a>
+<button onclick="bukaAri()"><span class="material-icons">smart_toy</span>ARI<div class="pill"></div></button>
 <a href="general.html"><span class="material-icons">settings</span>General<div class="pill"></div></a>
 </div>
+
+<div id="ariPanel"><div id="ariBox">
+<div style="padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)"><div id="ariMini"><div class="mata kiri"></div><div class="mata kanan"></div><div class="mulut"></div></div><div style="flex:1"><b style="font-family:Fredoka;color:#fff;font-size:16px">ARI - Asisten Sadep</b><div style="font-size:11px;color:#4ade80">Online • Siap bantu Bos</div></div><button onclick="tutupAri()" style="background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer"><span class="material-icons">close</span></button></div>
+<div id="ariChat" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px"><div class="ariMsg" style="background:rgba(255,255,255,.1);color:#fff">Halo Bos, aku Ari! Tanya apa aja, contoh: "omset hari ini berapa?", "ada pesanan baru gak?", "ada yang minta persetujuan gak?"</div></div>
+<div style="padding:12px;display:flex;gap:8px;border-top:1px solid rgba(255,255,255,.1)"><input id="ariInput" placeholder="Tanya Ari..." onkeydown="if(event.key==='Enter')kirimKeAri()" style="flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;outline:none;font-family:Quicksand"><button onclick="kirimKeAri()" style="background:#fff;color:#000;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer"><span class="material-icons">send</span></button></div>
+<div style="display:flex;gap:6px;padding:0 12px 12px;overflow-x:auto"><button onclick="tanyaCepat('omset')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka">Omset berapa?</button><button onclick="tanyaCepat('pesanan baru')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka">Pesanan baru?</button><button onclick="tanyaCepat('persetujuan')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka">Ada yang minta masuk?</button><button onclick="tanyaCepat('halo')" style="white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:999px;font-size:11px;font-family:Fredoka">Halo Ari</button></div>
+</div></div>
+<div id="toast"></div>
 <script>
+function toast(t){let e=document.getElementById('toast');e.innerText=t;e.classList.add('muncul');setTimeout(()=>e.classList.remove('muncul'),3500)}
 function ariNgomong(teks){try{window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=1;u.pitch=1;window.speechSynthesis.speak(u);}catch(e){}}
-function tesSuaraAri(){ariNgomong('Tes suara berhasil bos. Ini Ari, asisten Sadep. Suara gua udah jalan.');}
+function logoutAdmin(){localStorage.removeItem('sadep_login');localStorage.removeItem('sadep_role');location.href='login.html'}
+function scrollKePerangkat(){let el=document.getElementById('boxPerangkat');if(el&&el.style.display!=='none'){el.scrollIntoView({behavior:'smooth'})}else{toast('Gak ada yang minta persetujuan, aman Bos')}}
+function bukaAri(){document.getElementById('ariPanel').classList.add('muncul')}
+function tutupAri(){document.getElementById('ariPanel').classList.remove('muncul')}
+function kirimKeAri(){let inp=document.getElementById('ariInput');let t=inp.value.trim();if(!t)return;inp.value='';tambahChat(t,'user');setTimeout(()=>{let j=jawabAri(t);tambahChat(j,'ari');ariNgomong(j)},400)}
+function tanyaCepat(t){document.getElementById('ariInput').value=t;kirimKeAri()}
+function tambahChat(teks,siapa){let c=document.getElementById('ariChat');let d=document.createElement('div');d.className='ariMsg';d.style.alignSelf=siapa==='user'?'flex-end':'flex-start';d.style.background=siapa==='user'?'#fff':'rgba(255,255,255,.1)';d.style.color=siapa==='user'?'#000':'#fff';d.innerText=teks;c.appendChild(d);c.scrollTop=c.scrollHeight}
+function jawabAri(t){
+let s=t.toLowerCase();
+let omset=document.getElementById('omsetVal')?.innerText||'Rp 0';
+let pesanan=document.getElementById('pesananVal')?.innerText||'0';
+let antri=document.getElementById('antrianVal')?.innerText||'0';
+let pendingDev=document.getElementById('badgePerangkat')?.innerText||'0';
+if(s.includes('omset')||s.includes('duit')||s.includes('uang'))return 'Omset lu sekarang '+omset+', Bos. Mantap, gas terus!';
+if(s.includes('pesanan')||s.includes('order')||s.includes('baru'))return 'Total pesanan '+pesanan+', yang perlu ACC ada '+antri+' Bos. Cek di halaman Pesanan ya!';
+if(s.includes('setuju')||s.includes('persetujuan')||s.includes('perangkat')||s.includes('masuk'))return pendingDev!=='0' ? 'Ada '+pendingDev+' HP yang minta masuk, Bos. Cek di kotak PERSETUJUAN PERANGKAT ya, tinggal pencet SETUJUI / TOLAK!' : 'Aman Bos, gak ada yang minta persetujuan sekarang.';
+if(s.includes('halo')||s.includes('hai')||s.includes('hei'))return 'Halo Bos! Aku Ari, siap bantu. Toko lagi aman kok.';
+if(s.includes('siapa'))return 'Aku Ari, asisten Bos Sadep. Yang di login itu juga aku, yang di sini juga aku. Satu Ari buat semua!';
+return 'Siap Bos! Coba tanya aku soal omset, pesanan baru, atau persetujuan perangkat. Atau pencet tombol cepat di bawah!';
+}
+async function mintaIzinNotif(){
+try{
+if(!('Notification' in window)){toast('HP lu gak support notif atas');return}
+let p=await Notification.requestPermission();
+if(p==='granted'){document.getElementById('statusNotif').innerText='Nyala';document.getElementById('statusNotif').style.color='#4ade80';localStorage.setItem('notif_hp','on');new Notification('SADEP ADMIN',{body:'Notif HP udah nyala, Bos! Nanti kalo ada pesanan / ada yang minta masuk, langsung muncul di atas HP lu.'});toast('Notif HP udah nyala!')}
+else{toast('Notif ditolak, coba izinin di Setelan Chrome')}
+}catch(e){toast('Gagal nyalain notif')}
+}
+function kirimNotifAtas(judul,isi,jenis){
+try{if(localStorage.getItem('notif_hp')!=='on')return;if('Notification' in window && Notification.permission==='granted'){new Notification(judul,{body:isi})}}catch(e){}
+if(jenis==='pesanan'){try{navigator.vibrate&&navigator.vibrate([200,100,200,100,200])}catch(e){} bunyiTing()}
+else if(jenis==='perangkat'){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){} bunyiTing()}
+else if(jenis==='bobol'){try{navigator.vibrate&&navigator.vibrate([500,100,500,100,500])}catch(e){} bunyiTing()}
+}
+function bunyiTing(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(0.3,ctx.currentTime);o.start();o.stop(ctx.currentTime+0.3)}catch(e){}}
+if(Notification.permission==='granted'){document.getElementById('statusNotif').innerText='Nyala';document.getElementById('statusNotif').style.color='#4ade80'}
+document.getElementById('infoRole').innerText='Login sebagai: '+(localStorage.getItem('sadep_role')||'UTAMA')+' - '+(localStorage.getItem('ariDeviceName')||'HP Ari');
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,onSnapshot,updateDoc,doc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCD011x5LMsSod3rPr09hDTHa5gN1LDY",authDomain:"sadep-xrisya.firebaseapp.com",projectId:"sadep-xrisya",storageBucket:"sadep-xrisya.firebasestorage.app",messagingSenderId:"179131689494",appId:"1:179131689494:web:a20a1d04b9ee6845ada337"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+window.dbFire=db;window.fireTools={updateDoc,doc};
 function fmtJam(){let d=new Date();let h=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let j=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});let el=document.getElementById('jamAdmin');if(el)el.innerHTML='<span class="material-icons" style="font-size:13px">schedule</span> '+h+' • '+j+' WIB';}
 fmtJam();setInterval(fmtJam,30000);
+let pertamaOrders=true, pertamaDevice=true, pertamaGagal=true;
+let omsetGlobal=0;
 onSnapshot(collection(db,"orders"),snap=>{
 let all=snap.docs.map(d=>d.data());
 let done=all.filter(o=>o.status==='Selesai'||o.status==='ACC'||o.status==='done');
-let omset=done.reduce((a,b)=>a+(b.harga||b.total||0),0);
+let omset=done.reduce((a,b)=>a+(b.harga||b.total||0),0);omsetGlobal=omset;
 document.getElementById('omsetVal').textContent='Rp '+omset.toLocaleString('id-ID');
 document.getElementById('pesananVal').textContent=all.length;
 let antri=all.filter(o=>o.status==='pending'||o.status==='Baru').length;
 document.getElementById('antrianVal').textContent=antri;
 let badge=document.getElementById('badgePesanan');
 if(antri>0){badge.style.display='inline-block';badge.textContent=antri+' BARU';document.getElementById('alertAntrian').style.display='block';document.getElementById('alertCount').textContent=antri;}else{badge.style.display='none';document.getElementById('alertAntrian').style.display='none';}
+if(!pertamaOrders && snap.docChanges().some(c=>c.type==='added')){
+let baru=snap.docChanges().find(c=>c.type==='added')?.doc.data();
+if(baru){kirimNotifAtas('PESANAN BARU! 🔥',(baru.customer||baru.pembeli||'Pembeli')+' pesan '+(baru.produk||baru.productName||'lagu')+' Rp '+(baru.harga||baru.total||0).toLocaleString('id-ID'),'pesanan');toast('PESANAN BARU! Cek Pesanan!')}
+}
+pertamaOrders=false;
 let sorted=[...snap.docs].map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,3);
 let el=document.getElementById('recentOrders');
 if(!sorted.length) el.innerHTML='<div style="text-align:center;padding:14px;opacity:.6;font-size:13px">Belum ada pesanan<br><span style="font-size:11px">Nanti muncul di sini kalo ada yang beli</span></div>';
 else el.innerHTML=sorted.map(o=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.10);align-items:center"><div style="flex:1;min-width:0"><b style="color:#fff;font-size:13px">${o.produk||o.productName||o.nama||'Produk'}</b><div style="font-size:11px;opacity:.6;margin-top:2px">${o.customer||o.pembeli||o.namaPembeli||o.nama||'-'} • Rp ${(o.harga||o.total||0).toLocaleString('id-ID')}</div></div><span style="font-size:10px;padding:5px 9px;border-radius:999px;font-weight:800;background:${o.status==='pending'?'#facc15':'#22c55e'};color:#000;height:fit-content;flex-shrink:0">${o.status||'pending'}</span></div>`).join('');
 });
+onSnapshot(collection(db,"pendingOrders"),snap=>{
+if(!pertamaOrders && snap.docChanges().some(c=>c.type==='added')){kirimNotifAtas('PESANAN BARU! 🔥','Ada pesanan baru masuk, cek di Pesanan ya!','pesanan');toast('PESANAN BARU!')}
+});
 onSnapshot(collection(db,"products"),snap=>{document.getElementById('produkVal').textContent=snap.docs.length;});
 onSnapshot(collection(db,"testimoni"),snap=>{let pending=snap.docs.filter(d=>{let dt=d.data();return dt.acc!==true && dt.status!=='acc'}).length;document.getElementById('testiVal').textContent=pending;});
+onSnapshot(collection(db,"deviceRequests"),snap=>{
+let pending=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.status==='pending');
+let bell=document.getElementById('bellBadge');
+let totalPending=pending.length;
+if(totalPending>0){bell.style.display='flex';bell.innerText=totalPending}else{bell.style.display='none'}
+let box=document.getElementById('boxPerangkat');
+if(pending.length>0){
+box.style.display='block';document.getElementById('badgePerangkat').innerText=pending.length;
+document.getElementById('listPerangkat').innerHTML=pending.map(p=>`<div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#fff;font-size:13px">${p.deviceName||p.device||'HP Gak Dikenal'}</b><span style="font-size:10px;background:#facc15;color:#000;padding:3px 8px;border-radius:999px;font-weight:800">PENDING</span></div><div style="font-size:11px;color:#aaa;margin-top:3px">${p.device||''} • ${new Date(p.createdAt||Date.now()).toLocaleString('id-ID')}</div><div style="display:flex;gap:8px;margin-top:10px"><button onclick="setujuiPerangkat('${p.id}')" style="flex:1;background:#22c55e;color:#000;border:none;padding:10px;border-radius:999px;font-family:Fredoka;font-weight:800;cursor:pointer">SETUJUI</button><button onclick="tolakPerangkat('${p.id}')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:10px;border-radius:999px;font-family:Fredoka;font-weight:800;cursor:pointer">TOLAK</button></div></div>`).join('');
+}else{box.style.display='none'}
+if(!pertamaDevice && snap.docChanges().some(c=>c.type==='added')){
+let baru=snap.docChanges().find(c=>c.type==='added')?.doc.data();
+if(baru && baru.status==='pending'){kirimNotifAtas('ADA YANG MAU MASUK ADMIN! 👀',(baru.deviceName||'HP Gak Dikenal')+' minta persetujuan, cek Home!','perangkat');toast('ADA YANG MINTA PERSETUJUAN!')}
+}
+pertamaDevice=false;
+});
+onSnapshot(collection(db,"loginAttempts"),snap=>{
+let gagal=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.status==='gagal'||x.success===false).slice(-3);
+let box=document.getElementById('boxLoginGagal');
+if(gagal.length>0){box.style.display='block';document.getElementById('badgeGagal').innerText=gagal.length;document.getElementById('listGagal').innerHTML=gagal.map(g=>`<div style="padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.1)">• ${g.device||'HP Gak Dikenal'} • ${g.alasan||'Sidik tidak terdaftar / PW salah'} • ${g.createdAt?new Date(g.createdAt).toLocaleString('id-ID'):''}</div>`).join('')}else{box.style.display='none'}
+if(!pertamaGagal && snap.docChanges().some(c=>c.type==='added')){kirimNotifAtas('ADA YANG NYOBA BOBOL! 🚨','Ada yang coba login ke Admin tapi gagal, cek Home!','bobol');toast('ADA YANG NYOBA BOBOL!')}
+pertamaGagal=false;
+});
+window.setujuiPerangkat=async(id)=>{try{await updateDoc(doc(db,'deviceRequests',id),{status:'approved',role:'ADMIN'});toast('Udah disetujui! Dia udah bisa masuk sekarang')}catch(e){toast('Gagal setujui')}};
+window.tolakPerangkat=async(id)=>{try{await updateDoc(doc(db,'deviceRequests',id),{status:'rejected'});toast('Udah ditolak!')}catch(e){toast('Gagal tolak')}};
 </script>
 </body>
 </html>
