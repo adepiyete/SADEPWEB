@@ -47,28 +47,28 @@
 #ariWrap.mini #ari::before{top:6px;left:11px;width:28px;height:14px}
 #ariWrap.mini #ari::after{top:11px;right:13px;width:7px;height:7px}
 #ariWrap.mini .gelombang{margin:8px 0;height:14px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(20,20,35,.95);border:1px solid rgba(255,255,255,.3);padding:11px 18px;border-radius:20px;font-size:12px;font-family:Quicksand;opacity:0;transition:.3s;z-index:99;max-width:90%}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(20,20,35,.95);border:1px solid rgba(255,255,255,.3);padding:11px 18px;border-radius:20px;font-size:12px;font-family:Quicksand;opacity:0;transition:.3s;z-index:99;max-width:90%;text-align:center}
 #toast.muncul{opacity:1;transform:translateX(-50%) translateY(0)}
-.shake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 </head>
 <body style="font-family:'Quicksand';background:#050505;color:#e5e5e5;margin:0;font-weight:600">
 <div class="bg-orb" style="width:320px;height:320px;background:#3b3b3b;top:-90px;left:-90px;opacity:0.85"></div>
 <div class="bg-orb" style="width:260px;height:260px;background:#555;top:45%;right:-110px;opacity:0.55"></div>
-<img src="assets/logosadep.jpeg" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.10;filter:blur(45px);z-index:0;pointer-events:none">
+<img src="logosadep.jpeg" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.10;filter:blur(45px);z-index:0;pointer-events:none">
 <div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">
-<img src="assets/logosadep.jpeg" class="logo-ring" style="width:92px;height:92px;border-radius:50%;object-fit:cover">
+<img src="logosadep.jpeg" class="logo-ring" style="width:92px;height:92px;border-radius:50%;object-fit:cover">
 <h1 style="font-family:'Fredoka';font-size:26px;color:#fff;margin:14px 0 0">Sadep <span style="color:#aaa">LOGIN</span></h1>
-<p style="font-size:11px;color:#888;margin:6px 0 0;letter-spacing:1.5px">PRIVATE • CUMA LU YANG BISA MASUK</p>
+<p style="font-size:11px;color:#888;margin:6px 0 0;letter-spacing:1.5px">PRIVATE • CUMA YANG DISETUJUI BOS</p>
 <div class="glass-card shine" style="width:100%;max-width:360px;border-radius:22px;padding:20px;margin-top:18px;text-align:center">
-<div id="ariWrap" style="cursor:pointer"><div id="ari"><div class="mata kiri"></div><div class="mata kanan"></div><div class="pipi kiri"></div><div class="pipi kanan"></div><div class="mulut"></div></div><div class="gelombang"><span></span><span></span><span></span><span></span><span></span></div></div>
+<div id="ariWrap" onclick="tapAri()" style="cursor:pointer"><div id="ari"><div class="mata kiri"></div><div class="mata kanan"></div><div class="pipi kiri"></div><div class="pipi kanan"></div><div class="mulut"></div></div><div class="gelombang"><span></span><span></span><span></span><span></span><span></span></div></div>
 <div id="teksAri" style="font-family:Fredoka;font-size:17px;color:#fff;min-height:24px">Halo, aku Ari</div>
 <div id="status" style="font-size:12px;color:#aaa;min-height:18px;margin-top:4px">Tap Ari-nya sekali buat mulai</div>
 <div id="tapHint" style="font-size:11px;color:#666;margin-top:4px">Tap Ari-nya</div>
 <div id="boxVerif" style="display:none;margin-top:14px;text-align:left">
 <div style="display:flex;align-items:center;gap:8px"><span class="material-icons" style="background:#fff;color:#000;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center">lock</span><b style="font-family:Fredoka;color:#fff">Verifikasi Terlebih Dahulu</b></div>
 <button id="btnBio" onclick="loginBio()" style="width:100%;margin-top:14px;background:#fff;color:#000;border:none;padding:14px;border-radius:999px;font-family:Fredoka;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="material-icons" id="ikonBio">fingerprint</span><span id="teksBio">LOGIN BIOMETRIK</span></button>
+<button id="btnDaftar" onclick="daftarBio()" style="width:100%;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:13px;border-radius:999px;font-family:Fredoka;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="material-icons">person_add</span> DAFTAR SIDIK JARI / FACE ID</button>
+<div id="boxPending" style="display:none;margin-top:12px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);border-radius:14px;padding:12px;text-align:center"><b style="font-family:Fredoka;color:#facc15;font-size:13px">MENUNGGU PERSETUJUAN BOS</b><div style="font-size:12px;color:#ddd;margin-top:4px">Sidik jari lu udah ke-daftar, tapi belum bisa masuk. Tunggu Bos Sadep SETUJUI dulu ya!</div><button onclick="cekStatusPending()" style="margin-top:10px;background:#facc15;color:#000;border:none;padding:9px 14px;border-radius:999px;font-family:Fredoka;font-weight:800;font-size:12px">CEK APA UDAH DISETUJUI?</button></div>
 <input id="inputPw" type="password" placeholder="Password..." onkeydown="if(event.key==='Enter') loginPw()" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.20);background:rgba(0,0,0,.4);color:#fff;outline:none;margin-top:10px;font-size:15px;font-family:Quicksand;font-weight:600">
 <div id="pesanPw" style="display:none;color:#ef4444;font-size:12px;margin-top:8px">Password salah, coba lagi</div>
 <button onclick="loginPw()" style="width:100%;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:13px;border-radius:999px;font-family:Fredoka;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="material-icons">login</span> LOGIN PAKAI PW</button>
@@ -79,103 +79,124 @@
 <p style="font-size:11px;color:#555;margin-top:16px;text-align:center">Sadep Xrisya • Login Ari • © 2026</p>
 </div>
 <div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,addDoc,getDocs,query,where,updateDoc,doc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCD011x5LMsSod3rPr09hDTHa5gN1LDY",authDomain:"sadep-xrisya.firebaseapp.com",projectId:"sadep-xrisya",storageBucket:"sadep-xrisya.firebasestorage.app",messagingSenderId:"179131689494",appId:"1:179131689494:web:a20a1d04b9ee6845ada337"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+window.dbFire=db;window.fireTools={collection,addDoc,getDocs,query,where,updateDoc,doc};
+</script>
 <script>
-// NANTI NYAMBUNG KE HALAMAN ARI - settingAri
-let settingAri = JSON.parse(localStorage.getItem('settingAri') || 'null') || {
-  kalimatTahap1: ["Apakah mau buka web, Tuan?!"],
-  kalimatTahap2: ["Untuk membuka web, mohon verifikasi terlebih dahulu, Tuan"],
-  kalimatMasuk: ["Selamat datang kembali, Tuan!"],
-  passwords: ['sidik','jadi','tes suara']
-};
+let settingAri = JSON.parse(localStorage.getItem('settingAri') || 'null') || {kalimatTahap1:["Apakah mau buka web, Tuan?!"],kalimatTahap2:["Untuk membuka web, mohon verifikasi terlebih dahulu, Tuan"],kalimatMasuk:["Selamat datang kembali, Tuan!"],passwords:['sidik','jadi','tes suara']};
 function acak(a){return a[Math.floor(Math.random()*a.length)]}
-function toast(t){let e=document.getElementById('toast');e.innerText=t;e.classList.add('muncul');setTimeout(()=>e.classList.remove('muncul'),2600)}
-function ariNgomong(teks,selesai){
-  document.getElementById('teksAri').innerText=teks;
-  let ari=document.getElementById('ari');ari.classList.add('ngomong');
-  try{
-    let u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=1;u.pitch=1;
-    u.onend=()=>{ari.classList.remove('ngomong');if(selesai)selesai()};
-    speechSynthesis.cancel();speechSynthesis.speak(u);
-  }catch(e){if(selesai)selesai()}
-  setTimeout(()=>ari.classList.remove('ngomong'),4000);
-}
-function tesSuaraAri(){ariNgomong('Tes suara berhasil bos. Ini Ari, asisten Sadep. Suara gua udah jalan.')}
-function dengerinLu(cb){
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){cb('');return}
-  let rec=new SR();rec.lang='id-ID';rec.continuous=false;rec.interimResults=false;
-  document.getElementById('ariWrap').classList.add('mendengarkan');
-  document.getElementById('status').innerText='Ari lagi dengerin... ngomong dong';
-  rec.onresult=(e)=>{let h=e.results[0][0].transcript.toLowerCase();document.getElementById('status').innerText='Kamu bilang: "'+h+'"';document.getElementById('ariWrap').classList.remove('mendengarkan');cb(h)};
-  rec.onerror=()=>{document.getElementById('ariWrap').classList.remove('mendengarkan');cb('')};
-  try{rec.start()}catch(e){cb('')}
-}
-let sudahMulai=false;
-document.getElementById('ariWrap').onclick=()=>{if(!sudahMulai){sudahMulai=true;mulaiTahap1()}};
+function toast(t){let e=document.getElementById('toast');e.innerText=t;e.classList.add('muncul');setTimeout(()=>e.classList.remove('muncul'),3000)}
+function ariNgomong(teks,selesai){document.getElementById('teksAri').innerText=teks;let ari=document.getElementById('ari');ari.classList.add('ngomong');try{let u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=1;u.pitch=1;u.onend=()=>{ari.classList.remove('ngomong');if(selesai)selesai()};speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(()=>{ari.classList.remove('ngomong');if(selesai)selesai()},4000)}catch(e){setTimeout(()=>{ari.classList.remove('ngomong');if(selesai)selesai()},1500)}}
 function mulaiTahap1(){
-  document.getElementById('ariWrap').classList.remove('mini');
   document.getElementById('boxVerif').style.display='none';
-  document.getElementById('tapHint').style.display='none';
-  ariNgomong(acak(settingAri.kalimatTahap1),()=>{
-    dengerinLu((hasil)=>{
-      if(hasil.includes('buka')||hasil.includes('iya')||hasil.includes('halo ari')) mulaiTahap2();
-      else if(hasil===''){document.getElementById('status').innerText='Ari gak denger, coba tap Ari-nya lagi';sudahMulai=false;document.getElementById('tapHint').style.display='block'}
-      else ariNgomong('Oke Tuan, jadi mau buka web?',()=>{dengerinLu((h2)=>{if(h2.includes('buka')||h2.includes('iya')) mulaiTahap2();else{document.getElementById('status').innerText='Tap Ari-nya lagi buat coba lagi';sudahMulai=false}})});
-    });
-  });
+  document.getElementById('ariWrap').classList.remove('mini');
+  document.getElementById('status').innerText='Mendengarkan... jawab YA / IYA / MAU';
+  document.getElementById('tapHint').innerText='Jawab YA biar lanjut';
+  document.getElementById('ariWrap').classList.add('mendengarkan');
+  ariNgomong(acak(settingAri.kalimatTahap1),()=>{dengarkanJawaban()});
 }
-function mulaiTahap2(){
+function dengarkanJawaban(){
+  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){document.getElementById('status').innerText='Browser lu gak support suara, tap Ari lagi buat lanjut ke verifikasi';document.getElementById('ariWrap').classList.remove('mendengarkan');return}
+  let rec=new SR();rec.lang='id-ID';rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onresult=(e)=>{let t=e.results[0][0].transcript.toLowerCase();document.getElementById('status').innerText='Lu bilang: '+t;document.getElementById('ariWrap').classList.remove('mendengarkan');if(t.includes('ya')||t.includes('mau')||t.includes('iya')||t.includes('buka')||t.includes('oke')){tahap2()}else{ariNgomong('Oke Tuan, saya tunggu ya',()=>{document.getElementById('status').innerText='Tap Ari-nya kalo udah siap'})}};
+  rec.onerror=()=>{document.getElementById('ariWrap').classList.remove('mendengarkan');document.getElementById('status').innerText='Gak kedengeran, tap Ari-nya lagi atau langsung verifikasi';tahap2()};
+  rec.onend=()=>{document.getElementById('ariWrap').classList.remove('mendengarkan')};
+  try{rec.start()}catch(e){tahap2()}
+}
+function tahap2(){
   document.getElementById('ariWrap').classList.add('mini');
-  document.getElementById('tapHint').style.display='none';
-  aturTombolBio();
-  ariNgomong(acak(settingAri.kalimatTahap2),()=>{
-    document.getElementById('boxVerif').style.display='block';
-    document.getElementById('status').innerText='Silakan verifikasi, Tuan';
-  });
+  document.getElementById('boxVerif').style.display='block';
+  document.getElementById('status').innerText='Verifikasi dulu';
+  document.getElementById('tapHint').innerText='';
+  cekJenisBio();
+  ariNgomong(acak(settingAri.kalimatTahap2));
+}
+function cekJenisBio(){
+  let isIPhone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  let isAndroid = /Android/i.test(navigator.userAgent);
+  if(isIPhone){document.getElementById('ikonBio').innerText='face';document.getElementById('teksBio').innerText='LOGIN FACE ID'}
+  else if(isAndroid){document.getElementById('ikonBio').innerText='fingerprint';document.getElementById('teksBio').innerText='LOGIN SIDIK JARI'}
+  else{document.getElementById('ikonBio').innerText='fingerprint';document.getElementById('teksBio').innerText='LOGIN BIOMETRIK'}
+}
+function tapAri(){if(document.getElementById('boxVerif').style.display==='none'){mulaiTahap1()}else{tahap2()}}
+function tesSuaraAri(){ariNgomong('Halo Tuan, ini suara Ari, sudah kedengeran kan?')}
+function bufToB64(buf){let s='';let b=new Uint8Array(buf);for(let i=0;i<b.byteLength;i++)s+=String.fromCharCode(b[i]);return btoa(s)}
+function b64ToBuf(b64){let s=atob(b64);let b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b.buffer}
+function getDeviceName(){let ua=navigator.userAgent;if(/iPhone/i.test(ua))return 'iPhone';if(/Android/i.test(ua)){let m=ua.match(/Android.*?; (.*?) Build/);return m?m[1]:'Android'}return 'Laptop / PC'}
+async function daftarBio(){
+  try{
+    if(!window.PublicKeyCredential){toast('HP lu gak support biometrik, pake PW aja');return}
+    let nama = prompt('Nama perangkat ini (contoh: HP Ari / HP Mama):', getDeviceName());
+    if(!nama) nama = getDeviceName();
+    let challenge = new Uint8Array(32);crypto.getRandomValues(challenge);
+    let cred = await navigator.credentials.create({publicKey:{challenge:challenge,rp:{name:'Sadep Xrisya',id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:'ari@sadep.id',displayName:'Ari'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000,attestation:'none'}});
+    let credId = bufToB64(cred.rawId);
+    localStorage.setItem('ariCredId', credId);
+    localStorage.setItem('ariDeviceName', nama);
+    let db = window.dbFire, ft = window.fireTools;
+    let q = await ft.getDocs(ft.query(ft.collection(db,'deviceRequests'), ft.where('credId','==',credId)));
+    let isFirst = false;
+    let all = await ft.getDocs(ft.collection(db,'deviceRequests'));
+    if(all.empty) isFirst = true;
+    if(q.empty){
+      await ft.addDoc(ft.collection(db,'deviceRequests'),{credId:credId,deviceName:nama,device:getDeviceName(),status: isFirst ? 'approved' : 'pending',role: isFirst ? 'UTAMA' : 'PENDING',createdAt:Date.now()});
+    }
+    if(isFirst){
+      localStorage.setItem('sadep_login','ok');localStorage.setItem('sadep_role','UTAMA');
+      ariNgomong(acak(settingAri.kalimatMasuk),()=>{location.href='index.html'});
+      toast('Lu jadi UTAMA, langsung masuk!');
+    } else {
+      document.getElementById('boxPending').style.display='block';
+      localStorage.setItem('ariPendingCred', credId);
+      ariNgomong('Sidik jari kamu sudah terdaftar, tapi tunggu Bos setujui dulu ya');
+      toast('Udah ke-daftar, nunggu disetujui Bos');
+    }
+  }catch(e){console.log(e);toast('Gagal daftar: '+e.message)}
+}
+async function loginBio(){
+  try{
+    let credId = localStorage.getItem('ariCredId');
+    if(!credId){toast('Belum daftar di HP ini, pencet DAFTAR dulu');return}
+    let challenge = new Uint8Array(32);crypto.getRandomValues(challenge);
+    let as = await navigator.credentials.get({publicKey:{challenge:challenge,rpId:location.hostname,allowCredentials:[{type:'public-key',id:b64ToBuf(credId)}],userVerification:'required',timeout:60000}});
+    if(!as){toast('Gagal verifikasi');return}
+    let db = window.dbFire, ft = window.fireTools;
+    let q = await ft.getDocs(ft.query(ft.collection(db,'deviceRequests'), ft.where('credId','==',credId)));
+    if(q.empty){toast('Data gak ketemu di Firebase, daftar lagi');return}
+    let data = q.docs[0].data();
+    if(data.status==='approved'){
+      localStorage.setItem('sadep_login','ok');localStorage.setItem('sadep_role', data.role || 'UTAMA');
+      ariNgomong(acak(settingAri.kalimatMasuk),()=>{location.href='index.html'});
+    } else if(data.status==='rejected'){
+      toast('Perangkat lu DITOLAK Bos');document.getElementById('boxPending').style.display='none';
+    } else {
+      document.getElementById('boxPending').style.display='block';localStorage.setItem('ariPendingCred', credId);
+      ariNgomong('Masih menunggu persetujuan Bos ya');
+    }
+  }catch(e){console.log(e);toast('Gagal login biometrik: '+e.message)}
+}
+async function cekStatusPending(){
+  let credId = localStorage.getItem('ariPendingCred') || localStorage.getItem('ariCredId');
+  if(!credId){toast('Belum daftar');return}
+  let db = window.dbFire, ft = window.fireTools;
+  let q = await ft.getDocs(ft.query(ft.collection(db,'deviceRequests'), ft.where('credId','==',credId)));
+  if(q.empty){toast('Belum ketemu');return}
+  let data = q.docs[0].data();
+  if(data.status==='approved'){localStorage.setItem('sadep_login','ok');localStorage.setItem('sadep_role',data.role||'UTAMA');toast('UDAH DISETUJUI! Masuk...');location.href='index.html'}
+  else if(data.status==='rejected'){toast('DITOLAK Bos')}
+  else{toast('Masih PENDING, tunggu Bos setujui')}
 }
 function loginPw(){
-  let pw=(document.getElementById('inputPw').value||'').trim().toLowerCase();
-  if(settingAri.passwords.includes(pw)){sessionStorage.setItem('sadepAdminLogin','ok');masukBerhasil(pw)}
-  else{
-    let b=document.getElementById('boxVerif');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-    document.getElementById('pesanPw').style.display='block';document.getElementById('inputPw').value='';
-    if(navigator.vibrate) navigator.vibrate(200);
-    ariNgomong('Password salah, Tuan. Coba lagi ya.');
-  }
+  let v=document.getElementById('inputPw').value.trim().toLowerCase();
+  if(settingAri.passwords.includes(v)){localStorage.setItem('sadep_login','ok');localStorage.setItem('sadep_role','UTAMA');ariNgomong(acak(settingAri.kalimatMasuk),()=>{location.href='index.html'})}
+  else{document.getElementById('pesanPw').style.display='block';document.getElementById('inputPw').value=''}
 }
-// OTOMATIS NYESUAIN HP - IPHONE / ANDROID / LAINNYA
-function aturTombolBio(){
-  let btn=document.getElementById('btnBio'),ikon=document.getElementById('ikonBio'),teks=document.getElementById('teksBio');
-  if(!window.PublicKeyCredential){btn.style.display='none';return}
-  let ua=navigator.userAgent.toLowerCase();
-  if(/iphone|ipad|ipod/.test(ua)){ikon.innerText='face';teks.innerText='LOGIN FACE ID'}
-  else if(/android/.test(ua)){ikon.innerText='fingerprint';teks.innerText='LOGIN SIDIK JARI'}
-  else{ikon.innerText='fingerprint';teks.innerText='LOGIN BIOMETRIK'}
-}
-aturTombolBio();
-async function loginBio(){
-  if(!window.PublicKeyCredential){toast('HP ini belum support biometrik. Pakai PW dulu ya, Tuan.');return}
-  try{
-    document.getElementById('status').innerText='Verifikasi biometrik ya, Tuan...';
-    let credId=localStorage.getItem('ariCredId');
-    if(!credId){
-      let ch=new Uint8Array(32);crypto.getRandomValues(ch);
-      let cred=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:"Sadep Ari",id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:"tuan",displayName:"Tuan"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});
-      localStorage.setItem('ariCredId',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
-      sessionStorage.setItem('sadepAdminLogin','ok');masukBerhasil('bio');
-    }else{
-      let ch=new Uint8Array(32);crypto.getRandomValues(ch);
-      let rawId=Uint8Array.from(atob(credId),c=>c.charCodeAt(0));
-      await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{id:rawId,type:"public-key"}],userVerification:"required",timeout:60000}});
-      sessionStorage.setItem('sadepAdminLogin','ok');masukBerhasil('bio');
-    }
-  }catch(e){document.getElementById('status').innerText='Biometrik gagal / dibatalin. Coba lagi atau pakai PW.';toast('Biometrik dibatalin, coba lagi atau pakai PW')}
-}
-function masukBerhasil(pw){
-  document.getElementById('boxVerif').style.display='none';
-  let kalimat=pw==='tes suara'?'Tes suara berhasil bos. Ini Ari, asisten Sadep.':pw==='sidik'?'Selamat datang bos Sadep. Admin kebuka.':pw==='jadi'?'Siap bos, admin udah jadi, bisa dipake sekarang.':acak(settingAri.kalimatMasuk);
-  ariNgomong(kalimat,()=>{window.location.href='index.html'});
-}
+window.tapAri=tapAri;window.mulaiTahap1=mulaiTahap1;window.tesSuaraAri=tesSuaraAri;window.loginBio=loginBio;window.daftarBio=daftarBio;window.loginPw=loginPw;window.cekStatusPending=cekStatusPending;
 </script>
 </body>
 </html>
